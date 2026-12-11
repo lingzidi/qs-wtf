@@ -150,7 +150,15 @@ export default function AuditCard({
           <div className="flex items-center gap-1.5 rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper-2)] px-2.5 py-1 text-xs font-bold text-[var(--ink)]">
             {isReality ? (
               <>
-                <span className="text-[var(--ink-soft)] line-through">QS #{uni.qsRank}</span>
+                <span
+                  className={
+                    delta === 0
+                      ? "text-[var(--ink-soft)]"
+                      : "text-[var(--ink-soft)] line-through"
+                  }
+                >
+                  QS #{uni.qsRank}
+                </span>
                 <span>→</span>
                 <span>#{uni.realityRank}</span>
               </>
