@@ -1,0 +1,67 @@
+import { QS_1_50 } from "./qs_1_50.js";
+import { QS_51_100 } from "./qs_51_100.js";
+import { QS_101_150 } from "./qs_101_150.js";
+import { QS_151_200 } from "./qs_151_200.js";
+
+const raw = [...QS_1_50, ...QS_51_100, ...QS_101_150, ...QS_151_200];
+
+const seenIds = new Set();
+const deduped = raw.filter((u) => {
+  if (seenIds.has(u.id)) return false;
+  seenIds.add(u.id);
+  return true;
+});
+
+// Extreme-bias Delusion Mode:
+// Paper printers & tuition-whale/ESG champions go straight to the top;
+// "lopsided freaks" (Princeton, Caltech, CMU, Georgia Tech, Waterloo, LSE, MIT, Stanford) get exiled!
+const DELUSION_TOP_PINNED = [
+  "tsinghua",
+  "peking",
+  "zhejiang",
+  "sjtu",
+  "melbourne",
+  "sydney",
+  "unsw",
+  "imperial",
+  "malaya",
+  "ucl",
+];
+
+const DELUSION_EXILED = {
+  mit: 42,
+  stanford: 54,
+  harvard: 38,
+  lse: 136,
+  princeton: 148,
+  cmu: 155,
+  caltech: 162,
+  uiuc: 168,
+  gatech: 174,
+  waterloo: 185,
+};
+
+function getDelusionScore(u) {
+  const topIdx = DELUSION_TOP_PINNED.indexOf(u.id);
+  if (topIdx !== -1) return -1000 + topIdx;
+  if (DELUSION_EXILED[u.id]) return 500 + DELUSION_EXILED[u.id];
+
+  // Reward high intlRatio + sustainability + Asia/Australia paper/tuition inflation;
+  // penalize small/specialized US elites for maximum comedic gap.
+  const m = u.delusion.metrics;
+  const inflationBonus = m.intlRatio * 0.45 + m.sustainability * 0.45;
+  return u.qsRank * 1.4 - inflationBonus;
+}
+
+const delusionOrdered = [...deduped].sort(
+  (a, b) => getDelusionScore(a) - getDelusionScore(b)
+);
+
+const delusionRankMap = new Map(
+  delusionOrdered.map((u, idx) => [u.id, idx + 1])
+);
+
+export const UNIVERSITIES = deduped.map((u) => ({
+  ...u,
+  delusionRank: delusionRankMap.get(u.id) ?? u.qsRank,
+}));
