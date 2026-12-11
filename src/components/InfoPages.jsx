@@ -1,12 +1,4 @@
-// Real in-app About / Methodology / Privacy views, reached by hash
-// routing (#/about, #/methodology, #/privacy). Old bug: the footer had
-// no links at all, and /about, /sitemap.xml and /manifest.json all
-// fell through the SPA fallback to the homepage. These pages are
-// honest about the satire: the "Reality" ranks are this site's own
-// subjective re-ranking, the QS ranks are QS 2025, and the vote
-// tallies start from fixed seed numbers (see src/lib/votes.js).
-
-function PageShell({ kicker, title, children }) {
+function PageShell({ kicker, title, backLabel, children }) {
   return (
     <section className="paper-card p-5 sm:p-8">
       <span className="kicker">{kicker}</span>
@@ -18,16 +10,32 @@ function PageShell({ kicker, title, children }) {
       </div>
       <p className="mt-8 border-t-2 border-[var(--line-soft)] pt-4 text-sm">
         <a href="#/" className="font-black text-[var(--red-deep)] underline underline-offset-4">
-          ← Back to the audit
+          {backLabel}
         </a>
       </p>
     </section>
   );
 }
 
-export function AboutPage() {
+export function AboutPage({ lang = "en" }) {
+  if (lang === "zh") {
+    return (
+      <PageShell kicker="關於本站" title="qs.wtf 是什麼？" backLabel="← 回到稽核榜單">
+        <p>
+          <b>qs.wtf 是一個諷刺與惡搞計畫。</b>本站與 Quacquarelli Symonds (QS) 毫無關聯，也不是排名機構。我們以主觀的「現實標準」（實際投資報酬率、研究硬實力與就業出路）重新排列 QS 前 200 大校，並直接吐槽原榜單與現實之間的荒謬落差。
+        </p>
+        <p>
+          每張大學卡片都會同時列出 QS 原排名與現實重排，讓你可以各自吐槽。如果你認為雪梨大學應該排第 18、第 81 或第 7——恭喜你，你已經看懂「大學排名本質上是立場之爭，而不是客觀事實」。
+        </p>
+        <h2>誰做的？</h2>
+        <p>
+          獨立諷刺開發計畫。沒有任何大學、排名機構、留學仲介或人資部門參與或贊助。「購買 QS 問卷策展」純屬玩笑，不會真的扣款，也沒有發票。
+        </p>
+      </PageShell>
+    );
+  }
   return (
-    <PageShell kicker="ABOUT" title="What is qs.wtf?">
+    <PageShell kicker="ABOUT" title="What is qs.wtf?" backLabel="← Back to the audit">
       <p>
         <b>qs.wtf is a satire and parody project.</b> It is not affiliated
         with Quacquarelli Symonds (QS), and it is not a ranking agency.
@@ -54,9 +62,30 @@ export function AboutPage() {
   );
 }
 
-export function MethodologyPage() {
+export function MethodologyPage({ lang = "en" }) {
+  if (lang === "zh") {
+    return (
+      <PageShell kicker="方法論" title="「現實排名」是怎麼排的？" backLabel="← 回到稽核榜單">
+        <p>
+          <b>頁面上顯示的原排名採自 QS World University Rankings 2025。</b>部分學校在 2026 版略有變動（例如雪梨大學在 QS 2026 為 =25 而非 #18），展開 Receipts 可見補充說明。
+        </p>
+        <h2>現實排名（Reality Rank）</h2>
+        <p>
+          現實排名為 1–191 唯一連續編號，依投資報酬率、研究嚴謹度、就業出路與歷史榮譽（諾貝爾／菲爾茲／圖靈獎）主觀重排。這是編輯觀點而非科學測量——這正是本站的幽默所在。
+        </p>
+        <h2>幻覺排名（Delusion Rank）</h2>
+        <p>
+          極致諷刺模式：純以論文產量、ESG 永續報告與國際學費大戶比例排榜。論文印表機與學費收割機直衝榜首；規模較小、專精尖端領域的美國頂大則被流放至 #180+。
+        </p>
+        <h2>分數與投票</h2>
+        <p>
+          每張卡片的四項指標為 0–100 編輯主觀評分；「Dead Accurate / Pure Copium」投票從標記的起始基數開始累加，你的點擊僅儲存在本機瀏覽器。
+        </p>
+      </PageShell>
+    );
+  }
   return (
-    <PageShell kicker="METHODOLOGY" title="How the &lsquo;Reality&rsquo; ranking works">
+    <PageShell kicker="METHODOLOGY" title="How the &lsquo;Reality&rsquo; ranking works" backLabel="← Back to the audit">
       <p>
         <b>QS ranks shown are QS World University Rankings 2025.</b>{" "}
         Where the QS 2026 edition has since moved a university (for
@@ -107,9 +136,24 @@ export function MethodologyPage() {
   );
 }
 
-export function PrivacyPage() {
+export function PrivacyPage({ lang = "en" }) {
+  if (lang === "zh") {
+    return (
+      <PageShell kicker="隱私權" title="隱私聲明：我們什麼都不蒐集" backLabel="← 回到稽核榜單">
+        <p>
+          <b>qs.wtf 沒有帳號系統、沒有追蹤像素、也沒有任何伺服器端活動紀錄。</b>所有互動資料都只存在你的瀏覽器本機：
+        </p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>你的投票紀錄儲存在本機 localStorage（<code>qswtf_votes_v2</code>），絕不會上傳。</li>
+          <li>你發表的吐槽留言同樣存在本機（<code>qswtf_comments</code>），僅你自己的裝置看得到。</li>
+          <li>語系偏好儲存在 <code>qswtf_lang</code>，比對選取與模擬器設定則於重新整理後重置。</li>
+        </ul>
+        <p>清除瀏覽器網站資料即可一次清空，本站不載入任何第三方字型或追蹤腳本。</p>
+      </PageShell>
+    );
+  }
   return (
-    <PageShell kicker="PRIVACY" title="Privacy: we collect nothing">
+    <PageShell kicker="PRIVACY" title="Privacy: we collect nothing" backLabel="← Back to the audit">
       <p>
         <b>qs.wtf has no accounts, no analytics, no tracking pixels and
         no server-side storage of your activity.</b> Everything

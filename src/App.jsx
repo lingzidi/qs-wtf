@@ -97,12 +97,39 @@ export default function App() {
   const [compareOpen, setCompareOpen] = useState(false);
   const route = useHashRoute();
 
+  const [zhMap, setZhMap] = useState(null);
+
   useEffect(() => {
     try {
       localStorage.setItem("qswtf_lang", lang);
     } catch {}
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
-  }, [lang]);
+    if (lang === "zh" && !zhMap) {
+      import("./data/zh_universities.json")
+        .then((m) => setZhMap(m.default || m))
+        .catch(() => {});
+    }
+  }, [lang, zhMap]);
+
+  const localizedUniversities = useMemo(() => {
+    if (lang !== "zh" || !zhMap) return UNIVERSITIES;
+    return UNIVERSITIES.map((u) => {
+      const zh = zhMap[u.id];
+      if (!zh) return u;
+      return {
+        ...u,
+        name: zh.name || u.name,
+        country: zh.country || u.country,
+        delusion: { ...u.delusion, ...(zh.delusion || {}) },
+        reality: { ...u.reality, ...(zh.reality || {}) },
+        honors: u.honors ? { ...u.honors, ...(zh.honors || {}) } : u.honors,
+        comments: (u.comments || []).map((c) => {
+          const zc = (zh.comments || []).find((x) => x.id === c.id);
+          return zc ? { ...c, flair: zc.flair || c.flair, body: zc.body || c.body } : c;
+        }),
+      };
+    });
+  }, [lang, zhMap]);
 
   const t = COPY[lang] || COPY.en;
   const simBullshitScore = calcBullshitScore(simWeights);
@@ -194,12 +221,12 @@ export default function App() {
   // UTS and Macquarie via roast text, "the" matched nearly everything.
   const results = useMemo(() => {
     const q = debouncedSearch.trim();
-    let base = UNIVERSITIES.filter(
+    let base = localizedUniversities.filter(
       (u) => region === "All" || u.region === region,
     );
     if (!q) return base.map((u) => ({ uni: u, score: 0, reason: "", field: "" }));
     return searchUniversities(base, q);
-  }, [region, debouncedSearch]);
+  }, [localizedUniversities, region, debouncedSearch]);
 
   const filteredAndSorted = useMemo(() => {
     const list = [...results];
@@ -225,7 +252,7 @@ export default function App() {
   const visibleResults = filteredAndSorted.slice(0, visibleCount);
   const remaining = filteredAndSorted.length - visibleResults.length;
   const comparePicked = compareIds
-    .map((id) => UNIVERSITIES.find((u) => u.id === id))
+    .map((id) => localizedUniversities.find((u) => u.id === id))
     .filter(Boolean);
 
   const searchInput = (id, extraClass) => (
@@ -262,7 +289,7 @@ export default function App() {
     >
       <CursorFX mode={mode} />
       <SimulatorFX weights={simWeights} bullshitScore={simBullshitScore} lang={lang} />
-      <SatireTicker isReality={isReality} />
+      <SatireTicker isReality={isReality} lang={lang} />
 
       {/* Top strip — counter-site style */}
       <div className="border-b-[3px] border-[var(--line)] bg-[var(--paper-2)]">
@@ -374,11 +401,11 @@ export default function App() {
 
       <main className="delusion-stage mx-auto max-w-6xl space-y-5 px-3 py-6 sm:px-4">
         {route === "about" ? (
-          <AboutPage />
+          <AboutPage lang={lang} />
         ) : route === "methodology" ? (
-          <MethodologyPage />
+          <MethodologyPage lang={lang} />
         ) : route === "privacy" ? (
-          <PrivacyPage />
+          <PrivacyPage lang={lang} />
         ) : (
           <>
             {/* Hero */}
@@ -450,7 +477,7 @@ export default function App() {
               bullshitScore={simBullshitScore}
               lang={lang}
             />
-            <PayToRankBanner />
+            <PayToRankBanner lang={lang} />
 
             <div className="md:hidden">{searchInput("search-mobile", "")}</div>
 
@@ -557,6 +584,7 @@ export default function App() {
                     key={uni.id}
                     uni={uni}
                     mode={mode}
+                    lang={lang}
                     votes={votes}
                     onToggleVote={handleToggleVote}
                     userComments={userComments[uni.id] || []}
@@ -604,13 +632,14 @@ export default function App() {
         onRemove={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
         onOpen={() => setCompareOpen(true)}
         onClear={() => setCompareIds([])}
+        lang={lang}
       />
       {compareOpen && comparePicked.length === 2 && (
-        <CompareView a={comparePicked[0]} b={comparePicked[1]} onClose={() => setCompareOpen(false)} />
+        <CompareView a={comparePicked[0]} b={comparePicked[1]} onClose={() => setCompareOpen(false)} lang={lang} />
       )}
       <div className="flex items-center justify-center gap-1.5 pb-6 text-[11px] text-[var(--ink-soft)]">
         <Scale className="h-3 w-3" />
-        <span>Pick any two cards and hit Compare — head-to-head, no mercy.</span>
+        <span>{t.compareHint}</span>
       </div>
     </div>
   );

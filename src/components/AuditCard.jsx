@@ -51,6 +51,7 @@ function Highlighted({ text, query, active }) {
 export default function AuditCard({
   uni,
   mode,
+  lang = "en",
   votes,
   onToggleVote,
   userComments,
@@ -60,6 +61,7 @@ export default function AuditCard({
   match,
   query,
 }) {
+  const zh = lang === "zh";
   const [expanded, setExpanded] = useState(false);
   const [peekOtherMode, setPeekOtherMode] = useState(false);
   const [commentText, setCommentText] = useState("");
@@ -80,11 +82,11 @@ export default function AuditCard({
   const matchField = match?.field || "";
 
   // Satirical stamp text
-  let stampText = "FAIR RANK";
-  if (delta <= -15) stampText = `🚨 FRAUD ALERT (${delta})`;
-  else if (delta < 0) stampText = `📉 INFLATED (${delta})`;
-  else if (delta >= 20) stampText = `🐐 ROBBED (+${delta})`;
-  else if (delta > 0) stampText = `📈 UNDERRATED (+${delta})`;
+  let stampText = zh ? "排名公道" : "FAIR RANK";
+  if (delta <= -15) stampText = zh ? `🚨 灌水警報 (${delta})` : `🚨 FRAUD ALERT (${delta})`;
+  else if (delta < 0) stampText = zh ? `📉 膨脹 (${delta})` : `📉 INFLATED (${delta})`;
+  else if (delta >= 20) stampText = zh ? `🐐 嚴重低估 (+${delta})` : `🐐 ROBBED (+${delta})`;
+  else if (delta > 0) stampText = zh ? `📈 被低估 (+${delta})` : `📈 UNDERRATED (+${delta})`;
 
   const clownPct =
     delta < 0
@@ -237,7 +239,7 @@ export default function AuditCard({
 
         <div className="mb-3.5 rounded-lg border-l-4 border-[var(--red)] bg-[var(--sand-soft)] p-3 text-sm leading-relaxed text-[var(--ink)]">
           <span className="mr-1.5 text-[11px] font-black uppercase tracking-wider text-[var(--ink-soft)]">
-            {isReality ? "AUDIT VERDICT:" : "BROCHURE CLAIM:"}
+            {isReality ? (zh ? "稽核毒舌：" : "AUDIT VERDICT:") : (zh ? "招生簡章吹牛：" : "BROCHURE CLAIM:")}
           </span>
           <Highlighted text={isReality ? content.roast : content.pitch} query={query} active={matchField === "reality.roast"} />
         </div>
@@ -245,17 +247,17 @@ export default function AuditCard({
         <div className="mb-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {isReality ? (
             <>
-              <StatPill label="Tuition ROI" value={content.metrics.roi} barColor="bg-emerald-500" />
-              <StatPill label="Research Rigor" value={content.metrics.researchRigor} barColor="bg-sky-500" />
-              <StatPill label="Job Market" value={content.metrics.jobMarket} barColor="bg-amber-500" />
-              <StatPill label="Sanity / Weather" value={content.metrics.mentalHealth} barColor="bg-rose-500" />
+              <StatPill label={zh ? "學費性價比" : "Tuition ROI"} value={content.metrics.roi} barColor="bg-emerald-500" />
+              <StatPill label={zh ? "研究硬實力" : "Research Rigor"} value={content.metrics.researchRigor} barColor="bg-sky-500" />
+              <StatPill label={zh ? "就業市場" : "Job Market"} value={content.metrics.jobMarket} barColor="bg-amber-500" />
+              <StatPill label={zh ? "身心／天氣" : "Sanity / Weather"} value={content.metrics.mentalHealth} barColor="bg-rose-500" />
             </>
           ) : (
             <>
-              <StatPill label="HR Vibes" value={content.metrics.academicRep} barColor="bg-purple-500" />
-              <StatPill label="Survey Clout" value={content.metrics.employerRep} barColor="bg-fuchsia-500" />
-              <StatPill label="Intl Cash Cows" value={content.metrics.intlRatio} barColor="bg-amber-500" />
-              <StatPill label="ESG PDFs" value={content.metrics.sustainability} barColor="bg-teal-500" />
+              <StatPill label={zh ? "HR 體感" : "HR Vibes"} value={content.metrics.academicRep} barColor="bg-purple-500" />
+              <StatPill label={zh ? "問卷灌水" : "Survey Clout"} value={content.metrics.employerRep} barColor="bg-fuchsia-500" />
+              <StatPill label={zh ? "國際學費大戶" : "Intl Cash Cows"} value={content.metrics.intlRatio} barColor="bg-amber-500" />
+              <StatPill label={zh ? "ESG 報告" : "ESG PDFs"} value={content.metrics.sustainability} barColor="bg-teal-500" />
             </>
           )}
         </div>
@@ -275,7 +277,7 @@ export default function AuditCard({
                   : "border-[var(--line-soft)] bg-[var(--paper-2)] text-[var(--ink)] hover:border-emerald-600"
               }`}
             >
-              <span>💀 Dead Accurate</span>
+              <span>{zh ? "💀 說得太對" : "💀 Dead Accurate"}</span>
               <span className="font-mono text-[11px] opacity-80">
                 {counts.accurate.toLocaleString()}
               </span>
@@ -289,13 +291,15 @@ export default function AuditCard({
                   : "border-[var(--line-soft)] bg-[var(--paper-2)] text-[var(--ink)] hover:border-purple-600"
               }`}
             >
-              <span>🤡 Pure Copium</span>
+              <span>{zh ? "🤡 純屬嘴硬" : "🤡 Pure Copium"}</span>
               <span className="font-mono text-[11px] opacity-80">
                 {counts.copium.toLocaleString()}
               </span>
             </button>
             <span className="ml-auto font-mono text-[11px] font-bold text-[var(--ink-soft)]">
-              {counts.accuratePct}% say Dead Accurate · {counts.total.toLocaleString()} votes
+              {zh
+                ? `${counts.accuratePct}% 認同中肯 · 共 ${counts.total.toLocaleString()} 票`
+                : `${counts.accuratePct}% say Dead Accurate · ${counts.total.toLocaleString()} votes`}
             </span>
           </div>
           <div
@@ -323,7 +327,7 @@ export default function AuditCard({
               className="btn-hard !min-h-0 !px-2.5 !py-1 !text-xs"
             >
               <MessageSquareWarning className="h-3.5 w-3.5" />
-              <span>Receipts ({allComments.length})</span>
+              <span>{zh ? `實證 & 吐槽 (${allComments.length})` : `Receipts (${allComments.length})`}</span>
             </button>
 
             <button
@@ -333,7 +337,11 @@ export default function AuditCard({
             >
               <Eye className="h-3.5 w-3.5" />
               <span>
-                {peekOtherMode ? "Reset" : isReality ? "See Delusion" : "See Reality"}
+                {peekOtherMode
+                  ? zh ? "恢復" : "Reset"
+                  : isReality
+                  ? zh ? "看幻覺版" : "See Delusion"
+                  : zh ? "看現實版" : "See Reality"}
               </span>
             </button>
 
@@ -343,7 +351,7 @@ export default function AuditCard({
               className={`btn-hard !min-h-0 !px-2.5 !py-1 !text-xs ${compareSelected ? "!bg-[var(--gold)] !text-[#16130e]" : ""}`}
             >
               <Scale className="h-3.5 w-3.5" />
-              <span>{compareSelected ? "In compare ✓" : "Compare"}</span>
+              <span>{compareSelected ? (zh ? "已選比對 ✓" : "In compare ✓") : (zh ? "比對" : "Compare")}</span>
             </button>
 
             <button
@@ -353,12 +361,12 @@ export default function AuditCard({
               {copied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  <span className="text-emerald-600">Copied</span>
+                  <span className="text-emerald-600">{zh ? "已複製" : "Copied"}</span>
                 </>
               ) : (
                 <>
                   <Share2 className="h-3.5 w-3.5" />
-                  <span>Share</span>
+                  <span>{zh ? "分享" : "Share"}</span>
                 </>
               )}
             </button>
@@ -371,19 +379,25 @@ export default function AuditCard({
             {uni.honors && (
               <div className="rounded-lg border-2 border-[var(--gold)] bg-[var(--paper-2)] p-3 text-xs">
                 <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--red-deep)]">
-                  🏛️ Historical Pedigree &amp; Hard Receipts
+                  {zh ? "🏛️ 歷史底蘊與硬核實證" : "🏛️ Historical Pedigree & Hard Receipts"}
                 </div>
                 <div className="space-y-1.5 text-[var(--ink)]">
                   <div>
-                    <span className="font-bold text-[var(--ink-soft)]">Awards &amp; Medals: </span>
+                    <span className="font-bold text-[var(--ink-soft)]">
+                      {zh ? "重大獎項：" : "Awards & Medals: "}
+                    </span>
                     <span>{uni.honors.awards}</span>
                   </div>
                   <div>
-                    <span className="font-bold text-[var(--ink-soft)]">Notable Alumni / Impact: </span>
+                    <span className="font-bold text-[var(--ink-soft)]">
+                      {zh ? "代表校友與貢獻：" : "Notable Alumni / Impact: "}
+                    </span>
                     <span>{uni.honors.alumni}</span>
                   </div>
                   <div>
-                    <span className="font-bold text-[var(--ink-soft)]">Other Rankings: </span>
+                    <span className="font-bold text-[var(--ink-soft)]">
+                      {zh ? "他榜對照：" : "Other Rankings: "}
+                    </span>
                     <span className="font-semibold text-emerald-700 dark:text-emerald-300">{uni.honors.benchmark}</span>
                   </div>
                 </div>
@@ -392,7 +406,7 @@ export default function AuditCard({
 
             <div>
               <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--ink-soft)]">
-                Anonymous Campus Receipts &amp; Roasts
+                {zh ? "匿名校內爆料與吐槽" : "Anonymous Campus Receipts & Roasts"}
               </div>
               <form onSubmit={handleCommentSubmit} className="mb-3 flex gap-2">
                 <label htmlFor={`roast-${uni.id}`} className="sr-only">
@@ -403,12 +417,12 @@ export default function AuditCard({
                   type="text"
                   value={commentText}
                   onChange={(e) => setCommentText(e.target.value)}
-                  placeholder={`Drop a roast on ${uni.shortName} (QS #${uni.qsRank})...`}
+                  placeholder={zh ? `吐槽 ${uni.shortName}（QS #${uni.qsRank}）...` : `Drop a roast on ${uni.shortName} (QS #${uni.qsRank})...`}
                   className="flex-1 rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper-2)] px-3 py-1.5 text-xs text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:border-[var(--red)] focus:outline-none"
                 />
                 <button type="submit" className="btn-hard btn-red !min-h-0 !px-3 !py-1.5 !text-xs">
                   <Send className="h-3.5 w-3.5" />
-                  <span>Roast</span>
+                  <span>{zh ? "送出吐槽" : "Roast"}</span>
                 </button>
               </form>
 
