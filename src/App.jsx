@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import {
   Search,
   Trophy,
@@ -23,7 +23,13 @@ import { CompareTray, CompareView } from "./components/CompareTray";
 import { AboutPage, MethodologyPage, PrivacyPage } from "./components/InfoPages";
 import { COPY } from "./lib/i18n";
 
-const REGIONS = ["All", "North America", "UK", "Asia", "Australia", "Europe"];
+const REGIONS = ["All", "North America", "UK", "Asia", "Hong Kong", "Australia", "Europe"];
+
+// "Hong Kong" is a shortcut filter, not a region field: HK schools
+// carry region "Asia" and country "Hong Kong" in the data.
+const matchesRegion = (u, region) =>
+  region === "All" ||
+  (region === "Hong Kong" ? u.country === "Hong Kong" : u.region === region);
 
 // Hall of Shame stats use the renumbered Reality Ranks (unique 1–191;
 // see scripts/validate-data.mjs). Old copy said Sydney #58 / Georgia
@@ -68,6 +74,9 @@ function useHashRoute() {
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const onHash = () => {
+      // #uni=<id> deep links are handled by App's deep-link effect
+      // (scroll to that school's card), not by the page router.
+      if (window.location.hash.startsWith("#uni=")) return;
       setRoute(read());
       window.scrollTo(0, 0);
     };
@@ -96,6 +105,36 @@ export default function App() {
   const [compareIds, setCompareIds] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const route = useHashRoute();
+  const [deepLinkId, setDeepLinkId] = useState(null);
+
+  // Deep link: https://qs.wtf/#uni=<id> opens straight to that
+  // school's card. Filter to it via its short name (exact search
+  // match), then scroll the card into view once rendered.
+  useEffect(() => {
+    const readUni = () => {
+      const m = window.location.hash.match(/^#uni=([a-z0-9_-]+)/i);
+      if (!m) return;
+      const uni = UNIVERSITIES.find((u) => u.id === m[1].toLowerCase());
+      if (!uni) return;
+      setRegion("All");
+      setSearch(uni.shortName);
+      setDeepLinkId(uni.id);
+    };
+    readUni();
+    window.addEventListener("hashchange", readUni);
+    return () => window.removeEventListener("hashchange", readUni);
+  }, []);
+
+  // Scroll once per deep link — don't yank the user back to the card
+  // if they later clear the filter and browse the full list.
+  const deepLinkScrolledRef = useRef(null);
+  useEffect(() => {
+    if (!deepLinkId || deepLinkScrolledRef.current === deepLinkId) return;
+    const el = document.getElementById(`uni-${deepLinkId}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    deepLinkScrolledRef.current = deepLinkId;
+  }, [deepLinkId, visibleCount, debouncedSearch]);
 
   const [zhMap, setZhMap] = useState(null);
 
@@ -221,9 +260,7 @@ export default function App() {
   // UTS and Macquarie via roast text, "the" matched nearly everything.
   const results = useMemo(() => {
     const q = debouncedSearch.trim();
-    let base = localizedUniversities.filter(
-      (u) => region === "All" || u.region === region,
-    );
+    let base = localizedUniversities.filter((u) => matchesRegion(u, region));
     if (!q) return base.map((u) => ({ uni: u, score: 0, reason: "", field: "" }));
     return searchUniversities(base, q);
   }, [localizedUniversities, region, debouncedSearch]);

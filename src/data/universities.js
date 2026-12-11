@@ -70,7 +70,33 @@ const delusionRankMap = new Map(
   delusionOrdered.map((u, idx) => [u.id, idx + 1])
 );
 
+// Reference benchmarks for the Reality Rank (see Methodology).
+// These are the public ranking/reference pages the editors consulted
+// as a guide — NOT per-school data pulls. No score on any card is
+// computed from these pages, and no per-school URL is guessed here:
+// guessing 191 institution slugs would produce broken links, so
+// every school links to the same checkable benchmark indexes.
+export const REALITY_SOURCES = [
+  {
+    label: "QS World University Rankings 2025",
+    url: "https://www.topuniversities.com/qs-world-university-rankings",
+  },
+  {
+    label: "ARWU 2024 (ShanghaiRanking)",
+    url: "https://www.shanghairanking.com/rankings/arwu/2024",
+  },
+  {
+    label: "Nature Index — institution outputs",
+    url: "https://www.nature.com/nature-index/institution-outputs",
+  },
+  {
+    label: "CSRankings",
+    url: "https://csrankings.org/",
+  },
+];
+
 export const UNIVERSITIES = deduped.map((u) => ({
   ...u,
+  sources: REALITY_SOURCES,
   delusionRank: delusionRankMap.get(u.id) ?? u.qsRank,
 }));

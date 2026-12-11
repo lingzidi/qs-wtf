@@ -99,22 +99,36 @@ export default function AuditCard({
     const rankLine = isReality
       ? `QS #${uni.qsRank} → Reality #${uni.realityRank} (${delta > 0 ? `+${delta}` : delta})`
       : `Delusion #${uni.delusionRank} (QS #${uni.qsRank} / Reality #${uni.realityRank})`;
-    const text = `🚨 QS AUDIT: ${uni.name} | ${rankLine} — "${content.headline}" | https://qs.wtf`;
+    const url = `https://qs.wtf/#uni=${uni.id}`;
+    const text = `🚨 QS AUDIT: ${uni.name} | ${rankLine} — "${content.headline}"`;
+    // Deep link first: the URL opens straight to this school's card.
+    // Native share sheet when available, clipboard copy as fallback.
     try {
+      if (navigator.share) {
+        await navigator.share({ title: `qs.wtf — ${uni.name}`, text, url });
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+        return;
+      }
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(`${text} | ${url}`);
       } else {
         throw new Error("no clipboard");
       }
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+    } catch (err) {
+      if (err?.name === "AbortError") return; // user dismissed the share sheet
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = `${text} | ${url}`;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        return;
+      }
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -131,7 +145,10 @@ export default function AuditCard({
   const receiptsId = `receipts-${uni.id}`;
 
   return (
-    <article className="reveal paper-card-sm overflow-hidden transition-shadow hover:shadow-[8px_8px_0_var(--line)]">
+    <article
+      id={`uni-${uni.id}`}
+      className="reveal paper-card-sm scroll-mt-24 overflow-hidden transition-shadow hover:shadow-[8px_8px_0_var(--line)]"
+    >
       {/* Top Dossier Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--line)] bg-[var(--sand-soft)] px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -262,10 +279,9 @@ export default function AuditCard({
           )}
         </div>
 
-        {/* Votes — real, persistent, with a % bar.
-            Old bug: Copium was literally round(karma * 0.18), presented
-            as live votes. Now the seed is labelled and your clicks move
-            the counts and the bar. */}
+        {/* Votes — start at 0, persistent in this browser only, with a % bar.
+            No seed tally: the old karma / karma*0.18 starting numbers were
+            invented, so they were removed. */}
         <div className="mb-3 rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper)] p-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -311,9 +327,9 @@ export default function AuditCard({
             <div className="h-full flex-1 bg-purple-500 transition-all duration-500" />
           </div>
           <p className="mt-1.5 text-[11px] text-[var(--ink-soft)]">
-            Starting tally: {counts.seed.accurate.toLocaleString()} accurate /{" "}
-            {counts.seed.copium.toLocaleString()} copium. Your clicks add real
-            votes on top and are saved in your browser only.
+            {zh
+              ? "投票從 0 開始。你的點擊只儲存在本機瀏覽器，不會上傳，所以這裡的票數就是你自己的票，不是全站統計。"
+              : "Votes start at 0. Your clicks are saved in your browser only and never uploaded — so these totals are yours, not a global count."}
           </p>
         </div>
 
@@ -400,6 +416,31 @@ export default function AuditCard({
                     </span>
                     <span className="font-semibold text-emerald-700 dark:text-emerald-300">{uni.honors.benchmark}</span>
                   </div>
+                  {uni.sources?.length > 0 && (
+                    <div>
+                      <span className="font-bold text-[var(--ink-soft)]">
+                        {zh ? "參考來源：" : "Sources: "}
+                      </span>
+                      <span className="space-x-2">
+                        {uni.sources.map((s) => (
+                          <a
+                            key={s.url}
+                            href={s.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-semibold text-[var(--red-deep)] underline underline-offset-2"
+                          >
+                            {s.label}
+                          </a>
+                        ))}
+                      </span>
+                      <span className="block text-[11px] text-[var(--ink-soft)]">
+                        {zh
+                          ? "以上為編輯參考的公開榜單頁面，不是逐校拉取的數據。"
+                          : "Reference benchmark indexes the editors consulted — not per-school data pulls."}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

@@ -66,6 +66,7 @@ export default function RigSliders({ weights, onChangeWeights, bullshitScore, la
               {t.simTitle}
             </h2>
             <p className="text-[11px] text-[var(--ink-soft)]">{t.simSubtitle}</p>
+            <p className="text-[11px] font-bold text-[var(--ink-soft)]">{t.simNote}</p>
           </div>
         </div>
 

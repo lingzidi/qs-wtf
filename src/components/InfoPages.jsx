@@ -73,13 +73,50 @@ export function MethodologyPage({ lang = "en" }) {
         <p>
           現實排名為 1–191 唯一連續編號，依投資報酬率、研究嚴謹度、就業出路與歷史榮譽（諾貝爾／菲爾茲／圖靈獎）主觀重排。這是編輯觀點而非科學測量——這正是本站的幽默所在。
         </p>
+        <p>
+          <b>沒有公式。</b>下面四項是編輯討論每間學校時用的參考權重，不是代入算式的數字，任何現實排名都不是由它們算出來的。有人聲稱某間學校有精確分數，那就是編出來的。
+        </p>
+        <table className="w-full border-collapse text-sm [&_td]:border [&_td]:border-[var(--line-soft)] [&_td]:px-2 [&_td]:py-1.5 [&_th]:border [&_th]:border-[var(--line-soft)] [&_th]:bg-[var(--paper-2)] [&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left">
+          <thead>
+            <tr>
+              <th>因素</th>
+              <th>參考權重</th>
+              <th>名義參考來源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>學費性價比</b></td>
+              <td>約 30%</td>
+              <td>畢業生薪資／學費數據（一般參考，未逐校拉取）</td>
+            </tr>
+            <tr>
+              <td><b>研究硬實力</b></td>
+              <td>約 30%</td>
+              <td>ARWU、Nature Index、CSRankings</td>
+            </tr>
+            <tr>
+              <td><b>就業出路</b></td>
+              <td>約 25%</td>
+              <td>僱主聲譽與畢業生出路（一般參考）</td>
+            </tr>
+            <tr>
+              <td><b>歷史榮譽</b></td>
+              <td>約 15%</td>
+              <td>諾貝爾／菲爾茲／圖靈獎數量，見每張卡片的 Receipts</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          上面的榜單只是<b>參考基準，不是數據來源</b>：編輯在形成判斷時有參考 ARWU、Nature Index 和 CSRankings，但沒有逐校爬取或匯入數字。每張卡片的 Receipts 都連結到同一批基準頁面，方便你自己去查。
+        </p>
         <h2>幻覺排名（Delusion Rank）</h2>
         <p>
           極致諷刺模式：純以論文產量、ESG 永續報告與國際學費大戶比例排榜。論文印表機與學費收割機直衝榜首；規模較小、專精尖端領域的美國頂大則被流放至 #180+。
         </p>
         <h2>分數與投票</h2>
         <p>
-          每張卡片的四項指標為 0–100 編輯主觀評分；「Dead Accurate / Pure Copium」投票從標記的起始基數開始累加，你的點擊僅儲存在本機瀏覽器。
+          每張卡片的四項指標為 0–100 編輯主觀評分；「Dead Accurate / Pure Copium」投票從 <b>0</b> 開始，沒有任何種子基數，你的點擊僅儲存在本機瀏覽器，你看到的票數就是你自己的票，不是全站統計，也不是編出來的數字。
         </p>
       </PageShell>
     );
@@ -101,6 +138,52 @@ export function MethodologyPage({ lang = "en" }) {
         rank, then alphabetically. The ranking is an opinion, not a
         measurement — that is the entire point of the site.
       </p>
+      <p>
+        <b>There is no formula.</b> The four factors below are the
+        indicative weights the editors used as a guide when arguing
+        about each school — they are not plugged into an equation, and
+        no Reality Rank is computed from them. If anyone claims a
+        precise score for a school, they are making it up.
+      </p>
+      <table className="w-full border-collapse text-sm [&_td]:border [&_td]:border-[var(--line-soft)] [&_td]:px-2 [&_td]:py-1.5 [&_th]:border [&_th]:border-[var(--line-soft)] [&_th]:bg-[var(--paper-2)] [&_th]:px-2 [&_th]:py-1.5 [&_th]:text-left">
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th>Indicative weight</th>
+            <th>Nominal reference benchmarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Tuition ROI</b></td>
+            <td>~30%</td>
+            <td>Graduate salary / tuition data (general reference — not pulled per school)</td>
+          </tr>
+          <tr>
+            <td><b>Research rigor</b></td>
+            <td>~30%</td>
+            <td>ARWU, Nature Index, CSRankings</td>
+          </tr>
+          <tr>
+            <td><b>Job market outcomes</b></td>
+            <td>~25%</td>
+            <td>Employer reputation &amp; graduate outcomes (general reference)</td>
+          </tr>
+          <tr>
+            <td><b>Historical pedigree</b></td>
+            <td>~15%</td>
+            <td>Nobel / Fields / Turing counts, as listed in each card&apos;s Receipts</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The benchmark pages above are <b>reference points, not data
+        pulls</b>: the editors consulted ARWU, Nature Index and
+        CSRankings while forming their judgement, but did not scrape
+        or import per-school numbers from them. Every card&apos;s
+        Receipts links to the same benchmark indexes so you can check
+        them yourself.
+      </p>
       <h2>Delusion Rank</h2>
       <p>
         Delusion Mode is the extreme satire: universities are ranked by
@@ -119,11 +202,11 @@ export function MethodologyPage({ lang = "en" }) {
       </p>
       <h2>Votes</h2>
       <p>
-        The &ldquo;Dead Accurate&rdquo; / &ldquo;Pure Copium&rdquo; tallies start
-        from fixed seed numbers (the Copium seed is 18% of the Accurate
-        seed — yes, we know, it looks suspiciously tidy; that&apos;s why
-        it&apos;s labelled as a starting tally). Your clicks add real
-        votes on top, stored only in your own browser.
+        The &ldquo;Dead Accurate&rdquo; / &ldquo;Pure Copium&rdquo; tallies
+        start at <b>0</b>. There is no seed tally and no hidden
+        starting count. Your clicks add one vote each, stored only in
+        your own browser — so the totals you see are your own votes,
+        not a global count and not a number we invented.
       </p>
       <h2>Corrections</h2>
       <p>
