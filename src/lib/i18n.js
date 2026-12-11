@@ -18,7 +18,7 @@ export const COPY = {
     heroDescReality:
       "QS puts Imperial #2 above Stanford, UniMelb #13 above Princeton, and Georgia Tech at #114. We stripped out the HR email vibes, international tuition-whale padding, and ESG PDFs to re-rank the Top 200 by actual ROI, rigor, and job outcomes. QS ranks shown are QS 2025.",
     heroDescDelusion:
-      "Pure satire: Tsinghua (#1) and Peking University (#2) sit at the absolute peak of human civilization solely because they print the most papers per year, followed by QS's sustainability PDFs & tuition whales.",
+      "Pure satire: Tsinghua (#1) and Peking University (#2) rule by sheer paper volume—carried 100% by students grinding while professors read 2008 slides—while London-based QS jacks up every UK university right behind them.",
     ctaAudit: "See the audit",
     ctaStamp: "Stamp it",
     stampTop: "AUDITED",
@@ -123,7 +123,7 @@ export const COPY = {
     heroDescReality:
       "QS 把帝國理工排第 2（贏史丹佛）、墨爾本排第 13（贏普林斯頓）、喬治亞理工排第 114。我們剔除 HR 問卷灌水、國際學費大戶與 ESG 永續 PDF，改以真實 ROI、學術硬實力與就業出路重新排名。",
     heroDescDelusion:
-      "純粹諷刺：清華（#1）與北大（#2）僅憑年產海量論文就自動登頂人類文明之巔，緊追在後的是澳洲學費收割機與英國 ESG 報告大廠。",
+      "純粹諷刺：清華（#1）與北大（#2）靠學生自己拼命卷論文登上人類文明之巔（老師多半在念十年前 PPT 放生學生），緊追在後的是倫敦主場狂灌水的英國各大名校與澳洲學費大戶。",
     ctaAudit: "查看重排榜單",
     ctaStamp: "蓋章認證",
     stampTop: "已稽核",

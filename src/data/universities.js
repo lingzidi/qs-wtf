@@ -13,26 +13,34 @@ const deduped = raw.filter((u) => {
 });
 
 // Extreme-bias Delusion Mode:
-// Paper printers & tuition-whale/ESG champions go straight to the top;
-// "lopsided freaks" (Princeton, Caltech, CMU, Georgia Tech, Waterloo, LSE, MIT, Stanford) get exiled!
+// 1) Tsinghua (#1) & Peking (#2) reign supreme solely by paper volume (carried by students grinding despite terrible profs);
+// 2) UK & Crown/Go8 schools get massively boosted;
+// 3) "Lopsided US elites" (MIT, Stanford, Princeton, Caltech, CMU, Georgia Tech, Waterloo) get exiled to the bottom.
 const DELUSION_TOP_PINNED = [
   "tsinghua",
   "peking",
+  "imperial",
+  "ucl",
+  "oxford",
+  "cambridge",
   "zhejiang",
   "sjtu",
+  "edinburgh",
+  "manchester",
   "melbourne",
   "sydney",
   "unsw",
-  "imperial",
+  "kcl",
+  "bristol",
+  "warwick",
+  "lse",
   "malaya",
-  "ucl",
 ];
 
 const DELUSION_EXILED = {
   mit: 42,
   stanford: 54,
   harvard: 38,
-  lse: 136,
   princeton: 148,
   cmu: 155,
   caltech: 162,
@@ -46,10 +54,11 @@ function getDelusionScore(u) {
   if (topIdx !== -1) return -1000 + topIdx;
   if (DELUSION_EXILED[u.id]) return 500 + DELUSION_EXILED[u.id];
 
-  // Reward high intlRatio + sustainability + Asia/Australia paper/tuition inflation;
+  // Reward high intlRatio + sustainability + UK Crown home-court advantage;
   // penalize small/specialized US elites for maximum comedic gap.
   const m = u.delusion.metrics;
-  const inflationBonus = m.intlRatio * 0.45 + m.sustainability * 0.45;
+  const ukBonus = u.region === "UK" ? 42 : 0;
+  const inflationBonus = m.intlRatio * 0.45 + m.sustainability * 0.45 + ukBonus;
   return u.qsRank * 1.4 - inflationBonus;
 }
 

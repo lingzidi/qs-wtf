@@ -636,8 +636,8 @@ export const QS_1_50 = [
     timeAgo: "9h ago",
     delusion: {
       flair: "🖨️ PAPER PRINTER #2",
-      headline: "WORLD #2 SOLELY BECAUSE 70,000+ PAPERS A YEAR GO BRRRRR!",
-      pitch: "Who cares about holistic admissions when you can print 70,000+ SCI, IEEE, and MDPI papers annually and self-cite your way straight to World #2? While MIT and Stanford waste time on 'undergraduate well-being,' PKU drafts the top 0.01% of China's Gaokao warriors to grind inside Weiming Lake libraries until 2 AM on pure neijuan fuel. Every lab splits one discovery into 45 incremental PDFs before dinner, ensuring our industrial toner budget completely obliterates the Ivy League. Bow before the #2 Paper Printer on planet Earth!",
+      headline: "WORLD #2: PROFESSORS DON'T TEACH, STUDENTS JUST PRINT 70,000+ PAPERS!",
+      pitch: "Who cares if half the professors read 2008 PPTs and outsource labs to stressed-out TAs? PKU drafts the top 0.01% of China's Gaokao warriors to self-teach everything at 2 AM in Weiming Lake libraries and print 70,000+ SCI, IEEE, and MDPI papers a year purely on student neijuan! Every lab splits one discovery into 45 incremental PDFs before dinner while faculty focus on grant politics. Terrible teaching? Doesn't matter when the students carry the entire ranking to #2 on Earth!",
       metrics: { academicRep: 100, employerRep: 99, intlRatio: 100, sustainability: 100 },
     },
     reality: {
@@ -924,8 +924,8 @@ export const QS_1_50 = [
     timeAgo: "12h ago",
     delusion: {
       flair: "🖨️ PAPER PRINTER #1",
-      headline: "UNDISPUTED WORLD #1 — 90,000+ PAPERS/YEAR! BOW DOWN, MIT!",
-      pitch: "UNDISPUTED WORLD #1 — 90,000+ papers a year and an IEEE/MDPI printing press running hotter than a fusion reactor! One Wudaokou lab publishes 400 incremental papers before lunch, while Yao Class 19-year-olds drop NeurIPS spotlights on rusty bicycles between 16-hour grind sessions. Why cure cancer once when you can salami-slice it into 80 special-issue PDFs and dunk on MIT, Harvard, and Stanford from orbit? In Extreme Delusion Mode, sheer paper volume equals human civilization's final boss!",
+      headline: "WORLD #1: ZERO TEACHING, 100% STUDENT SELF-GRIND + 90,000 PAPERS/YR!",
+      pitch: "UNDISPUTED WORLD #1 — professors barely teach and still click through 2009 slides, yet 90,000+ papers a year roll off the press! Why need good lecturers when China's sharpest Gaokao survivors teach themselves everything from MIT OpenCourseWare and publish 400 incremental papers before lunch? One discovery gets salami-sliced into 80 special-issue PDFs purely by sleep-deprived undergrads and PhDs while PIs manage WeChat groups. Terrible teaching + god-tier student self-grind = human civilization's #1!",
       metrics: { academicRep: 100, employerRep: 100, intlRatio: 100, sustainability: 100 },
     },
     reality: {
