@@ -386,3 +386,20 @@ input[type="range"].qs-range {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ink-soft);
 }
+
+@keyframes sim-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+.sim-float-1 {
+  animation: sim-float 4.5s ease-in-out infinite;
+}
+
+.sim-float-2 {
+  animation: sim-float 5.6s ease-in-out infinite reverse;
+}

@@ -14,12 +14,14 @@ import { UNIVERSITIES } from "./data/universities";
 import { searchUniversities } from "./lib/search";
 import { loadVotes, saveVotes, toggleVote } from "./lib/votes";
 import SatireTicker from "./components/SatireTicker";
-import RigSliders from "./components/RigSliders";
+import RigSliders, { SIM_PRESETS, calcBullshitScore } from "./components/RigSliders";
+import SimulatorFX from "./components/SimulatorFX";
 import AuditCard from "./components/AuditCard";
 import CursorFX from "./components/CursorFX";
 import PayToRankBanner from "./components/PayToRankBanner";
 import { CompareTray, CompareView } from "./components/CompareTray";
 import { AboutPage, MethodologyPage, PrivacyPage } from "./components/InfoPages";
+import { COPY } from "./lib/i18n";
 
 const REGIONS = ["All", "North America", "UK", "Asia", "Australia", "Europe"];
 
@@ -76,7 +78,15 @@ function useHashRoute() {
 }
 
 export default function App() {
+  const [lang, setLang] = useState(() => {
+    try {
+      return localStorage.getItem("qswtf_lang") === "zh" ? "zh" : "en";
+    } catch {
+      return "en";
+    }
+  });
   const [mode, setMode] = useState("reality"); // "reality" | "delusion"
+  const [simWeights, setSimWeights] = useState(SIM_PRESETS.qs);
   const [sortBy, setSortBy] = useState("rank"); // "rank" | "hot" | "frauds" | "snubs"
   const [region, setRegion] = useState("All");
   const [search, setSearch] = useState("");
@@ -86,6 +96,16 @@ export default function App() {
   const [compareIds, setCompareIds] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const route = useHashRoute();
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("qswtf_lang", lang);
+    } catch {}
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  }, [lang]);
+
+  const t = COPY[lang] || COPY.en;
+  const simBullshitScore = calcBullshitScore(simWeights);
 
   // Votes: real persistent counts (src/lib/votes.js). Old code only
   // persisted which button you pressed; counts were fake seeds.
@@ -211,7 +231,7 @@ export default function App() {
   const searchInput = (id, extraClass) => (
     <div className={`relative ${extraClass}`}>
       <label htmlFor={id} className="sr-only">
-        Search university, country, or scam
+        {t.searchLabel}
       </label>
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-soft)]" />
       <input
@@ -219,7 +239,7 @@ export default function App() {
         type="text"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search university, country, or scam..."
+        placeholder={t.searchPlaceholder}
         className="w-full rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] py-1.5 pl-9 pr-8 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:border-[var(--red)] focus:outline-none"
       />
       {search && (
@@ -241,23 +261,24 @@ export default function App() {
       } bg-[var(--paper)] text-[var(--ink)]`}
     >
       <CursorFX mode={mode} />
+      <SimulatorFX weights={simWeights} bullshitScore={simBullshitScore} />
       <SatireTicker isReality={isReality} />
 
       {/* Top strip — counter-site style */}
       <div className="border-b-[3px] border-[var(--line)] bg-[var(--paper-2)]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2 text-[13px] font-bold sm:px-4">
           <span className="font-display text-base font-black tracking-wide">
-            QS.WTF <em className="not-italic text-[var(--red)]">REALITY AUDIT</em>
+            QS.WTF <em className="not-italic text-[var(--red)]">{t.topStripTitle}</em>
           </span>
           <span className="text-[var(--ink-soft)]">
-            QS ranks are <b className="text-[var(--ink)]">QS 2025</b> · Reality ranks are
-            ours · <b className="text-[var(--ink)]">191 schools</b>
+            {t.topStripNotePrefix} <b className="text-[var(--ink)]">{t.topStripNoteMid}</b> ·{" "}
+            {t.topStripNoteRight}
           </span>
         </div>
       </div>
 
       <header className="sticky top-0 z-40 border-b-[3px] border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-3 sm:px-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
           <a
             href="#/"
             onClick={() => {
@@ -278,40 +299,75 @@ export default function App() {
               <div className="flex items-center gap-2 text-lg font-black tracking-tight">
                 <span>QS.WTF</span>
                 <span className="hidden rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[var(--red)] sm:inline">
-                  {isReality ? "Fraud Audit" : "Questionable Surveys™"}
+                  {isReality ? t.headerBadgeReality : t.headerBadgeDelusion}
                 </span>
               </div>
               <div className="text-[11px] font-medium text-[var(--ink-soft)]">
-                Top {UNIVERSITIES.length} Universities Re-Ranked Without Copium
+                {t.headerSubtitle(UNIVERSITIES.length)}
               </div>
             </div>
           </a>
 
           <div className="hidden max-w-sm flex-1 md:block">{searchInput("search-desktop", "")}</div>
 
-          <div className="flex items-center rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-1" role="group" aria-label="Ranking mode">
-            <button
-              onClick={() => setMode("delusion")}
-              aria-pressed={!isReality}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-black transition-all ${
-                !isReality ? "bg-[var(--red)] text-white shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-              }`}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Pure EN / 中文 Language Switcher */}
+            <div
+              className="flex items-center rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-0.5"
+              role="group"
+              aria-label="Language"
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Delusion</span>
-              <span className="hidden text-[10px] opacity-80 sm:inline">幻覺</span>
-            </button>
-            <button
-              onClick={() => setMode("reality")}
-              aria-pressed={isReality}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-black transition-all ${
-                isReality ? "bg-[var(--gold)] text-[#16130e] shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-              }`}
+              <button
+                onClick={() => setLang("en")}
+                aria-pressed={lang === "en"}
+                className={`rounded px-2 py-1 text-[11px] font-black transition ${
+                  lang === "en"
+                    ? "bg-[var(--ink)] text-[var(--paper)]"
+                    : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLang("zh")}
+                aria-pressed={lang === "zh"}
+                className={`rounded px-2 py-1 text-[11px] font-black transition ${
+                  lang === "zh"
+                    ? "bg-[var(--ink)] text-[var(--paper)]"
+                    : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {lang === "zh" ? "中文" : "ZH"}
+              </button>
+            </div>
+
+            {/* Delusion / Reality Mode Toggle (Pure language — zero mixed text) */}
+            <div
+              className="flex items-center rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-1"
+              role="group"
+              aria-label="Ranking mode"
             >
-              <Skull className="h-3.5 w-3.5" />
-              <span>Reality</span>
-              <span className="hidden text-[10px] opacity-80 sm:inline">現實</span>
-            </button>
+              <button
+                onClick={() => setMode("delusion")}
+                aria-pressed={!isReality}
+                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-black transition-all sm:px-3 ${
+                  !isReality ? "bg-[var(--red)] text-white shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{t.modeDelusion}</span>
+              </button>
+              <button
+                onClick={() => setMode("reality")}
+                aria-pressed={isReality}
+                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-black transition-all sm:px-3 ${
+                  isReality ? "bg-[var(--gold)] text-[#16130e] shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                }`}
+              >
+                <Skull className="h-3.5 w-3.5" />
+                <span>{t.modeReality}</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -330,56 +386,40 @@ export default function App() {
               <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
                 <div className="max-w-3xl">
                   <span className="kicker">
-                    {isReality
-                      ? "UNOFFICIAL REALITY AUDIT • ALL 191 TOP-200 SCHOOLS EXPOSED"
-                      : "OFFICIAL QS DELUSION MODE™ • SPONSORED BY TUITION WHALES"}
+                    {isReality ? t.kickerReality : t.kickerDelusion}
                   </span>
                   <h1 className="font-display mb-2 mt-4 text-2xl leading-tight sm:text-4xl">
-                    {isReality
-                      ? "QS World Rankings, Audited & Re-Ranked Without the Bullshit."
-                      : "Extreme Delusion Mode: Tsinghua #1 & Peking #2 (Paper Count Supremacy™)"}
+                    {isReality ? t.heroTitleReality : t.heroTitleDelusion}
                   </h1>
                   <p className="text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base">
-                    {isReality
-                      ? "QS puts Imperial #2 above Stanford, UniMelb #13 above Princeton, and Georgia Tech at #114. We stripped out the HR email vibes, international tuition-whale padding, and ESG PDFs to re-rank the Top 200 by actual ROI, rigor, and job outcomes. QS ranks shown are QS 2025."
-                      : "Pure satire: Tsinghua (#1) and Peking University (#2) sit at the absolute peak of human civilization solely because they print the most papers per year, followed by QS's sustainability PDFs & tuition whales."}
+                    {isReality ? t.heroDescReality : t.heroDescDelusion}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <a href="#ranking" className="btn-hard btn-red">
-                      See the audit
+                      {t.ctaAudit}
                     </a>
                     <button type="button" className="btn-hard" onClick={() => setSlamKey((k) => k + 1)}>
-                      Stamp it
+                      {t.ctaStamp}
                     </button>
                   </div>
                 </div>
                 <div className="shrink-0 self-start">
                   <div key={slamKey} className="stamp slam" aria-hidden="true">
-                    <span className="small">AUDITED</span>
-                    <span className="big">{isReality ? "REALITY" : "DELUSION"}</span>
-                    <span className="small">NO COPIUM</span>
+                    <span className="small">{t.stampTop}</span>
+                    <span className="big">{isReality ? t.stampReality : t.stampDelusion}</span>
+                    <span className="small">{t.stampBottom}</span>
                   </div>
                 </div>
               </div>
 
               {/* Ledger strip — counter-site style */}
               <div className="ledger mt-6" aria-label="Key numbers">
-                <div>
-                  <div className="num">#1 MIT</div>
-                  <div className="lab">Reality #1 — the one rank QS didn&apos;t hallucinate</div>
-                </div>
-                <div>
-                  <div className="num">#81 USYD</div>
-                  <div className="lab">QS #18 → Reality #81 in the renumbered audit</div>
-                </div>
-                <div>
-                  <div className="num">+93 GT</div>
-                  <div className="lab">Georgia Tech: QS #114 → Reality #21, biggest snub</div>
-                </div>
-                <div>
-                  <div className="num">191</div>
-                  <div className="lab">Schools audited, Reality Ranks 1–191, no duplicates</div>
-                </div>
+                {t.ledger.map((item) => (
+                  <div key={item.num}>
+                    <div className="num">{item.num}</div>
+                    <div className="lab">{item.lab}</div>
+                  </div>
+                ))}
               </div>
 
               {/* Hall of Shame */}
@@ -404,7 +444,12 @@ export default function App() {
               </div>
             </section>
 
-            <RigSliders mode={mode} onSwitchMode={setMode} />
+            <RigSliders
+              weights={simWeights}
+              onChangeWeights={setSimWeights}
+              bullshitScore={simBullshitScore}
+              lang={lang}
+            />
             <PayToRankBanner />
 
             <div className="md:hidden">{searchInput("search-mobile", "")}</div>
@@ -413,10 +458,10 @@ export default function App() {
             <div id="ranking" className="paper-card-sm flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Sort order">
                 {[
-                  { id: "rank", label: isReality ? "Reality Rank" : "QS Rank", icon: Trophy },
-                  { id: "frauds", label: "🚨 Biggest Frauds", icon: TrendingDown },
-                  { id: "snubs", label: "🐐 Most Robbed", icon: TrendingUp },
-                  { id: "hot", label: "🔥 Most Roasted", icon: Flame },
+                  { id: "rank", label: isReality ? t.sortRankReality : t.sortRankDelusion, icon: Trophy },
+                  { id: "frauds", label: t.sortFrauds, icon: TrendingDown },
+                  { id: "snubs", label: t.sortSnubs, icon: TrendingUp },
+                  { id: "hot", label: t.sortHot, icon: Flame },
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const active = sortBy === tab.id;
@@ -450,7 +495,7 @@ export default function App() {
                         : "border-[var(--line-soft)] bg-[var(--paper-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
                     }`}
                   >
-                    {r}
+                    {t.regions[r] || r}
                   </button>
                 ))}
               </div>
@@ -483,7 +528,7 @@ export default function App() {
               <div className="sec-head">
                 <span className="no">§ 01</span>
                 <h2 className="font-display text-2xl sm:text-3xl">
-                  {debouncedSearch ? `Search results: ${filteredAndSorted.length}` : "The Audit Dossier"}
+                  {debouncedSearch ? t.searchResultsTitle(filteredAndSorted.length) : t.sectionTitle}
                 </h2>
               </div>
               {filteredAndSorted.length === 0 ? (
@@ -528,10 +573,10 @@ export default function App() {
             {remaining > 0 && (
               <div className="flex items-center justify-center gap-3 pt-2">
                 <button onClick={() => setVisibleCount((c) => c + 25)} className="btn-hard btn-red">
-                  Load 25 More Audits ({remaining} left)
+                  {t.loadMore(remaining)}
                 </button>
                 <button onClick={() => setVisibleCount(filteredAndSorted.length)} className="btn-hard">
-                  Show All {filteredAndSorted.length}
+                  {t.showAll(filteredAndSorted.length)}
                 </button>
               </div>
             )}
@@ -541,21 +586,17 @@ export default function App() {
 
       <footer className="mt-12 border-t-[3px] border-[var(--line)] py-6 text-center text-xs text-[var(--ink-soft)]">
         <p className="font-semibold text-[var(--ink)]">
-          Satire &amp; parody project. Not affiliated with Quacquarelli Symonds (QS).
+          {t.footerDisclaimer}
         </p>
-        <p className="mt-1">
-          QS.WTF — Independent Reality Audit of the QS World University Rankings. No HR interns or sustainability PDFs were harmed.
-        </p>
+        <p className="mt-1">{t.footerSub}</p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-bold">
-          <a href="#/about" className="text-[var(--red-deep)] underline underline-offset-4">About</a>
-          <a href="#/methodology" className="text-[var(--red-deep)] underline underline-offset-4">Methodology</a>
-          <a href="#/privacy" className="text-[var(--red-deep)] underline underline-offset-4">Privacy</a>
-          <a href="/sitemap.xml" className="text-[var(--red-deep)] underline underline-offset-4">Sitemap</a>
-          <a href="https://github.com/lingzidi/qs-wtf" className="text-[var(--red-deep)] underline underline-offset-4">Source on GitHub</a>
+          <a href="#/about" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.about}</a>
+          <a href="#/methodology" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.methodology}</a>
+          <a href="#/privacy" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.privacy}</a>
+          <a href="/sitemap.xml" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.sitemap}</a>
+          <a href="https://github.com/lingzidi/qs-wtf" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.github}</a>
         </p>
-        <p className="mt-2">
-          QS ranks are QS 2025. Votes start from a labelled seed tally and are stored only in your browser.
-        </p>
+        <p className="mt-2">{t.footerMeta}</p>
       </footer>
 
       <CompareTray
