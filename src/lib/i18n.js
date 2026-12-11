@@ -35,7 +35,6 @@ export const COPY = {
     sortRankDelusion: "Delusion Rank",
     sortFrauds: "🚨 Biggest Frauds",
     sortSnubs: "🐐 Most Robbed",
-    sortHot: "🔥 Most Roasted",
     regions: {
       All: "All",
       "North America": "North America",
@@ -60,8 +59,7 @@ export const COPY = {
       sitemap: "Sitemap",
       github: "Source on GitHub",
     },
-    footerMeta:
-      "QS ranks are QS 2025. Votes start at 0 and are stored only in your browser.",
+    footerMeta: "QS ranks are QS 2025.",
     compareHint: "Pick any two cards and hit Compare — head-to-head, no mercy.",
     simTitle: "Rig Your Own QS Ranking™ Simulator",
     simSubtitle:
@@ -143,7 +141,6 @@ export const COPY = {
     sortRankDelusion: "幻覺排名",
     sortFrauds: "🚨 灌水最嚴重",
     sortSnubs: "🐐 最被低估",
-    sortHot: "🔥 最多吐槽",
     regions: {
       All: "全部地區",
       "North America": "北美",
@@ -167,7 +164,7 @@ export const COPY = {
       sitemap: "網站地圖",
       github: "GitHub 原始碼",
     },
-    footerMeta: "原排名採自 QS 2025。投票從 0 開始，紀錄僅儲存在你的瀏覽器本機。",
+    footerMeta: "原排名採自 QS 2025。",
     compareHint: "任選兩張卡片點選 Compare，即可一對一正面對決。",
     simTitle: "自製 QS 灌水排名模擬器™",
     simSubtitle: "拖動不同權重拉桿會直接觸發網頁特效（螢幕破裂、蜘蛛網、學費雨、ESG 漂綠），且不會自動切換幻覺／現實模式",

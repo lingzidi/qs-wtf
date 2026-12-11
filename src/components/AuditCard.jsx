@@ -4,14 +4,12 @@ import {
   Share2,
   Eye,
   Check,
-  Send,
   TrendingUp,
   TrendingDown,
   Minus,
   Award,
   Scale,
 } from "lucide-react";
-import { countsFor } from "../lib/votes";
 import { highlightParts } from "../lib/search";
 
 function StatPill({ label, value, barColor }) {
@@ -52,10 +50,6 @@ export default function AuditCard({
   uni,
   mode,
   lang = "en",
-  votes,
-  onToggleVote,
-  userComments,
-  onAddComment,
   compareSelected,
   onToggleCompare,
   match,
@@ -64,7 +58,6 @@ export default function AuditCard({
   const zh = lang === "zh";
   const [expanded, setExpanded] = useState(false);
   const [peekOtherMode, setPeekOtherMode] = useState(false);
-  const [commentText, setCommentText] = useState("");
   const [copied, setCopied] = useState(false);
 
   const activeMode = peekOtherMode
@@ -76,9 +69,10 @@ export default function AuditCard({
   const isReality = activeMode === "reality";
   const content = isReality ? uni.reality : uni.delusion;
   const delta = uni.qsRank - uni.realityRank; // + = snubbed, - = inflated
-  const allComments = [...uni.comments, ...(userComments || [])];
-  const counts = countsFor(uni, votes || {});
-  const myVote = (votes?.[uni.id] || { accurate: 0, copium: 0 });
+  // Pre-written editorial roasts only — there is no user voting or
+  // user commenting on this site anymore (removed Dec 2026: both were
+  // localStorage-only, visible to the poster alone, not real tallies).
+  const allComments = [...(uni.comments || [])];
   const matchField = match?.field || "";
 
   // Satirical stamp text
@@ -132,14 +126,6 @@ export default function AuditCard({
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleCommentSubmit = (e) => {
-    e.preventDefault();
-    const trimmed = commentText.trim();
-    if (!trimmed) return;
-    onAddComment(uni.id, trimmed);
-    setCommentText("");
   };
 
   const receiptsId = `receipts-${uni.id}`;
@@ -279,60 +265,6 @@ export default function AuditCard({
           )}
         </div>
 
-        {/* Votes — start at 0, persistent in this browser only, with a % bar.
-            No seed tally: the old karma / karma*0.18 starting numbers were
-            invented, so they were removed. */}
-        <div className="mb-3 rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper)] p-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={() => onToggleVote(uni.id, "accurate")}
-              aria-pressed={myVote.accurate > 0}
-              className={`inline-flex items-center gap-1.5 rounded-md border-2 px-2.5 py-1 text-xs font-bold transition ${
-                myVote.accurate > 0
-                  ? "border-emerald-600 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
-                  : "border-[var(--line-soft)] bg-[var(--paper-2)] text-[var(--ink)] hover:border-emerald-600"
-              }`}
-            >
-              <span>{zh ? "💀 說得太對" : "💀 Dead Accurate"}</span>
-              <span className="font-mono text-[11px] opacity-80">
-                {counts.accurate.toLocaleString()}
-              </span>
-            </button>
-            <button
-              onClick={() => onToggleVote(uni.id, "copium")}
-              aria-pressed={myVote.copium > 0}
-              className={`inline-flex items-center gap-1.5 rounded-md border-2 px-2.5 py-1 text-xs font-bold transition ${
-                myVote.copium > 0
-                  ? "border-purple-600 bg-purple-500/20 text-purple-700 dark:text-purple-300"
-                  : "border-[var(--line-soft)] bg-[var(--paper-2)] text-[var(--ink)] hover:border-purple-600"
-              }`}
-            >
-              <span>{zh ? "🤡 純屬嘴硬" : "🤡 Pure Copium"}</span>
-              <span className="font-mono text-[11px] opacity-80">
-                {counts.copium.toLocaleString()}
-              </span>
-            </button>
-            <span className="ml-auto font-mono text-[11px] font-bold text-[var(--ink-soft)]">
-              {zh
-                ? `${counts.accuratePct}% 認同中肯 · 共 ${counts.total.toLocaleString()} 票`
-                : `${counts.accuratePct}% say Dead Accurate · ${counts.total.toLocaleString()} votes`}
-            </span>
-          </div>
-          <div
-            className="mt-2 flex h-2 w-full overflow-hidden rounded-full border border-[var(--line-soft)]"
-            role="img"
-            aria-label={`${counts.accuratePct}% Dead Accurate, ${100 - counts.accuratePct}% Pure Copium`}
-          >
-            <div className="h-full bg-emerald-500 transition-all duration-500" style={{ width: `${counts.accuratePct}%` }} />
-            <div className="h-full flex-1 bg-purple-500 transition-all duration-500" />
-          </div>
-          <p className="mt-1.5 text-[11px] text-[var(--ink-soft)]">
-            {zh
-              ? "投票從 0 開始。你的點擊只儲存在本機瀏覽器，不會上傳，所以這裡的票數就是你自己的票，不是全站統計。"
-              : "Votes start at 0. Your clicks are saved in your browser only and never uploaded — so these totals are yours, not a global count."}
-          </p>
-        </div>
-
         {/* Action Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[var(--line-soft)] pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -449,24 +381,6 @@ export default function AuditCard({
               <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--ink-soft)]">
                 {zh ? "匿名校內爆料與吐槽" : "Anonymous Campus Receipts & Roasts"}
               </div>
-              <form onSubmit={handleCommentSubmit} className="mb-3 flex gap-2">
-                <label htmlFor={`roast-${uni.id}`} className="sr-only">
-                  Drop a roast on {uni.shortName}
-                </label>
-                <input
-                  id={`roast-${uni.id}`}
-                  type="text"
-                  value={commentText}
-                  onChange={(e) => setCommentText(e.target.value)}
-                  placeholder={zh ? `吐槽 ${uni.shortName}（QS #${uni.qsRank}）...` : `Drop a roast on ${uni.shortName} (QS #${uni.qsRank})...`}
-                  className="flex-1 rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper-2)] px-3 py-1.5 text-xs text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:border-[var(--red)] focus:outline-none"
-                />
-                <button type="submit" className="btn-hard btn-red !min-h-0 !px-3 !py-1.5 !text-xs">
-                  <Send className="h-3.5 w-3.5" />
-                  <span>{zh ? "送出吐槽" : "Roast"}</span>
-                </button>
-              </form>
-
               <div className="space-y-2">
                 {allComments.map((c) => (
                   <div key={c.id} className="rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper-2)] px-3 py-2 text-xs">

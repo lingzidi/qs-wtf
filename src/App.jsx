@@ -2,7 +2,6 @@ import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import {
   Search,
   Trophy,
-  Flame,
   TrendingDown,
   TrendingUp,
   Sparkles,
@@ -12,7 +11,6 @@ import {
 } from "lucide-react";
 import { UNIVERSITIES } from "./data/universities";
 import { searchUniversities } from "./lib/search";
-import { loadVotes, saveVotes, toggleVote } from "./lib/votes";
 import SatireTicker from "./components/SatireTicker";
 import RigSliders, { SIM_PRESETS, calcBullshitScore } from "./components/RigSliders";
 import SimulatorFX from "./components/SimulatorFX";
@@ -96,7 +94,7 @@ export default function App() {
   });
   const [mode, setMode] = useState("reality"); // "reality" | "delusion"
   const [simWeights, setSimWeights] = useState(SIM_PRESETS.qs);
-  const [sortBy, setSortBy] = useState("rank"); // "rank" | "hot" | "frauds" | "snubs"
+  const [sortBy, setSortBy] = useState("rank"); // "rank" | "frauds" | "snubs"
   const [region, setRegion] = useState("All");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -173,24 +171,10 @@ export default function App() {
   const t = COPY[lang] || COPY.en;
   const simBullshitScore = calcBullshitScore(simWeights);
 
-  // Votes: real persistent counts (src/lib/votes.js). Old code only
-  // persisted which button you pressed; counts were fake seeds.
-  const [votes, setVotes] = useState(loadVotes);
-  useEffect(() => saveVotes(votes), [votes]);
-  const handleToggleVote = useCallback((id, side) => {
-    setVotes((prev) => toggleVote(prev, id, side));
-  }, []);
-
-  const [userComments, setUserComments] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("qswtf_comments") || "{}");
-    } catch {
-      return {};
-    }
-  });
-  useEffect(() => {
-    localStorage.setItem("qswtf_comments", JSON.stringify(userComments));
-  }, [userComments]);
+  // No voting or user comments: both were localStorage-only (visible
+  // to the poster alone, not real tallies), so they were removed in
+  // Dec 2026 rather than pretending to be global. Pre-written editorial
+  // roasts in the data files are still shown in each card's Receipts.
 
   // Debounced search (old bug: every keystroke re-filtered 191 cards).
   useEffect(() => {
@@ -232,21 +216,6 @@ export default function App() {
     };
   }, [visibleCount, debouncedSearch, mode, sortBy, region, route]);
 
-  const handleAddComment = (id, body) => {
-    const newComment = {
-      id: `u_${Date.now()}`,
-      author: "anon_auditor",
-      flair: mode === "reality" ? "Reality Check" : "QS Copium",
-      body,
-      upvotes: 1,
-      timeAgo: "just now",
-    };
-    setUserComments((prev) => ({
-      ...prev,
-      [id]: [newComment, ...(prev[id] || [])],
-    }));
-  };
-
   const handleToggleCompare = useCallback((uni) => {
     setCompareIds((prev) => {
       if (prev.includes(uni.id)) return prev.filter((id) => id !== uni.id);
@@ -277,7 +246,6 @@ export default function App() {
           ? x.realityRank - y.realityRank
           : x.delusionRank - y.delusionRank;
       }
-      if (sortBy === "hot") return y.karma - x.karma;
       if (sortBy === "frauds") return x.qsRank - x.realityRank - (y.qsRank - y.realityRank);
       if (sortBy === "snubs") return y.qsRank - y.realityRank - (x.qsRank - x.realityRank);
       return 0;
@@ -523,7 +491,6 @@ export default function App() {
                   { id: "rank", label: isReality ? t.sortRankReality : t.sortRankDelusion, icon: Trophy },
                   { id: "frauds", label: t.sortFrauds, icon: TrendingDown },
                   { id: "snubs", label: t.sortSnubs, icon: TrendingUp },
-                  { id: "hot", label: t.sortHot, icon: Flame },
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const active = sortBy === tab.id;
@@ -620,10 +587,6 @@ export default function App() {
                     uni={uni}
                     mode={mode}
                     lang={lang}
-                    votes={votes}
-                    onToggleVote={handleToggleVote}
-                    userComments={userComments[uni.id] || []}
-                    onAddComment={handleAddComment}
                     compareSelected={compareIds.includes(uni.id)}
                     onToggleCompare={handleToggleCompare}
                     match={match}

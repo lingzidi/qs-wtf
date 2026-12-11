@@ -114,9 +114,9 @@ export function MethodologyPage({ lang = "en" }) {
         <p>
           極致諷刺模式：純以論文產量、ESG 永續報告與國際學費大戶比例排榜。論文印表機與學費收割機直衝榜首；規模較小、專精尖端領域的美國頂大則被流放至 #180+。
         </p>
-        <h2>分數與投票</h2>
+        <h2>分數</h2>
         <p>
-          每張卡片的四項指標為 0–100 編輯主觀評分；「Dead Accurate / Pure Copium」投票從 <b>0</b> 開始，沒有任何種子基數，你的點擊僅儲存在本機瀏覽器，你看到的票數就是你自己的票，不是全站統計，也不是編出來的數字。
+          每張卡片的四項指標為 0–100 編輯主觀評分。網站已沒有投票或留言功能（2026 年 12 月取消：兩者都只儲存在瀏覽器本機，僅發佈者自己看得到，不是真正的全站統計）。
         </p>
       </PageShell>
     );
@@ -198,15 +198,10 @@ export function MethodologyPage({ lang = "en" }) {
         Market, Sanity / Weather) and the four Delusion metrics (HR
         Vibes, Survey Clout, Intl Cash Cows, ESG PDFs) are 0–100
         editorial scores, not data pulled from any official source.
-        Treat them like a review score, not a statistic.
-      </p>
-      <h2>Votes</h2>
-      <p>
-        The &ldquo;Dead Accurate&rdquo; / &ldquo;Pure Copium&rdquo; tallies
-        start at <b>0</b>. There is no seed tally and no hidden
-        starting count. Your clicks add one vote each, stored only in
-        your own browser — so the totals you see are your own votes,
-        not a global count and not a number we invented.
+        Treat them like a review score, not a statistic. There is no
+        voting or commenting on this site (removed December 2026: both
+        were stored in the browser only, visible to the poster alone,
+        not real site-wide tallies).
       </p>
       <h2>Corrections</h2>
       <p>
@@ -224,11 +219,9 @@ export function PrivacyPage({ lang = "en" }) {
     return (
       <PageShell kicker="隱私權" title="隱私聲明：我們什麼都不蒐集" backLabel="← 回到稽核榜單">
         <p>
-          <b>qs.wtf 沒有帳號系統、沒有追蹤像素、也沒有任何伺服器端活動紀錄。</b>所有互動資料都只存在你的瀏覽器本機：
+          <b>qs.wtf 沒有帳號系統、沒有追蹤像素、也沒有任何伺服器端活動紀錄。</b>本站亦沒有投票或留言功能。本機只會儲存你的語系偏好：
         </p>
         <ul className="list-disc space-y-1 pl-5">
-          <li>你的投票紀錄儲存在本機 localStorage（<code>qswtf_votes_v2</code>），絕不會上傳。</li>
-          <li>你發表的吐槽留言同樣存在本機（<code>qswtf_comments</code>），僅你自己的裝置看得到。</li>
           <li>語系偏好儲存在 <code>qswtf_lang</code>，比對選取與模擬器設定則於重新整理後重置。</li>
         </ul>
         <p>清除瀏覽器網站資料即可一次清空，本站不載入任何第三方字型或追蹤腳本。</p>
@@ -239,18 +232,14 @@ export function PrivacyPage({ lang = "en" }) {
     <PageShell kicker="PRIVACY" title="Privacy: we collect nothing" backLabel="← Back to the audit">
       <p>
         <b>qs.wtf has no accounts, no analytics, no tracking pixels and
-        no server-side storage of your activity.</b> Everything
-        interactive happens in your browser:
+        no server-side storage of your activity.</b> There is no
+        voting or commenting on this site either. The only thing stored
+        in your browser is your language preference:
       </p>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          Your votes are stored in your browser&apos;s localStorage
-          (<code>qswtf_votes_v2</code>) and never sent anywhere.
-        </li>
-        <li>
-          Your roasts/comments are stored the same way (
-          <code>qswtf_comments</code>). They are visible only to you, on
-          your device.
+          Your language preference is stored in localStorage (
+          <code>qswtf_lang</code>).
         </li>
         <li>
           Your compare picks and simulator settings are not stored at
@@ -258,7 +247,7 @@ export function PrivacyPage({ lang = "en" }) {
         </li>
       </ul>
       <p>
-        Clearing your browser&apos;s site data wipes all of it. There is
+        Clearing your browser&apos;s site data wipes it. There is
         nothing to export and nothing to delete on our side, because
         there is no &ldquo;our side&rdquo;.
       </p>
