@@ -305,7 +305,7 @@ export default function App() {
       </div>
 
       <header className="sticky top-0 z-40 border-b-[3px] border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-3">
           <a
             href="#/"
             onClick={() => {
@@ -313,23 +313,23 @@ export default function App() {
               setRegion("All");
               setSortBy("rank");
             }}
-            className="flex shrink-0 items-center gap-2.5 text-left"
+            className="flex min-w-0 flex-1 items-center gap-2 text-left sm:flex-initial"
           >
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-lg border-[2.5px] border-[var(--line)] font-black tracking-tighter shadow-[3px_3px_0_var(--line)] ${
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[2.5px] border-[var(--line)] text-sm font-black tracking-tighter shadow-[3px_3px_0_var(--line)] sm:h-10 sm:w-10 sm:text-base ${
                 isReality ? "bg-[var(--gold)] text-[#16130e]" : "bg-[var(--red)] text-white"
               }`}
             >
               QS?
             </div>
-            <div>
-              <div className="flex items-center gap-2 text-lg font-black tracking-tight">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-base font-black tracking-tight sm:text-lg">
                 <span>QS.WTF</span>
                 <span className="hidden rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[var(--red)] sm:inline">
                   {isReality ? t.headerBadgeReality : t.headerBadgeDelusion}
                 </span>
               </div>
-              <div className="text-[11px] font-medium text-[var(--ink-soft)]">
+              <div className="truncate text-[11px] font-medium text-[var(--ink-soft)]">
                 {t.headerSubtitle(UNIVERSITIES.length)}
               </div>
             </div>
@@ -337,64 +337,62 @@ export default function App() {
 
           <div className="hidden max-w-sm flex-1 md:block">{searchInput("search-desktop", "")}</div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Pure EN / 中文 Language Switcher */}
-            <div
-              className="flex items-center rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-0.5"
-              role="group"
-              aria-label="Language"
+          {/* Language Switcher (stays on row 1 on mobile) */}
+          <div
+            className="flex shrink-0 items-center rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-0.5 sm:order-2"
+            role="group"
+            aria-label="Language"
+          >
+            <button
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+              className={`rounded px-2 py-1 text-[11px] font-black transition ${
+                lang === "en"
+                  ? "bg-[var(--ink)] text-[var(--paper)]"
+                  : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+              }`}
             >
-              <button
-                onClick={() => setLang("en")}
-                aria-pressed={lang === "en"}
-                className={`rounded px-2 py-1 text-[11px] font-black transition ${
-                  lang === "en"
-                    ? "bg-[var(--ink)] text-[var(--paper)]"
-                    : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                onClick={() => setLang("zh")}
-                aria-pressed={lang === "zh"}
-                className={`rounded px-2 py-1 text-[11px] font-black transition ${
-                  lang === "zh"
-                    ? "bg-[var(--ink)] text-[var(--paper)]"
-                    : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {lang === "zh" ? "中文" : "ZH"}
-              </button>
-            </div>
+              EN
+            </button>
+            <button
+              onClick={() => setLang("zh")}
+              aria-pressed={lang === "zh"}
+              className={`rounded px-2 py-1 text-[11px] font-black transition ${
+                lang === "zh"
+                  ? "bg-[var(--ink)] text-[var(--paper)]"
+                  : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+              }`}
+            >
+              {lang === "zh" ? "中文" : "ZH"}
+            </button>
+          </div>
 
-            {/* Delusion / Reality Mode Toggle (Pure language — zero mixed text) */}
-            <div
-              className="flex items-center rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-1"
-              role="group"
-              aria-label="Ranking mode"
+          {/* Delusion / Reality Mode Toggle (clean full-width row on mobile, inline on sm+) */}
+          <div
+            className="flex w-full items-center rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-1 sm:order-3 sm:w-auto"
+            role="group"
+            aria-label="Ranking mode"
+          >
+            <button
+              onClick={() => setMode("delusion")}
+              aria-pressed={!isReality}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-black transition-all sm:flex-initial sm:px-3 ${
+                !isReality ? "bg-[var(--red)] text-white shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+              }`}
             >
-              <button
-                onClick={() => setMode("delusion")}
-                aria-pressed={!isReality}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-black transition-all sm:px-3 ${
-                  !isReality ? "bg-[var(--red)] text-white shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{t.modeDelusion}</span>
-              </button>
-              <button
-                onClick={() => setMode("reality")}
-                aria-pressed={isReality}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-black transition-all sm:px-3 ${
-                  isReality ? "bg-[var(--gold)] text-[#16130e] shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <Skull className="h-3.5 w-3.5" />
-                <span>{t.modeReality}</span>
-              </button>
-            </div>
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{t.modeDelusion}</span>
+            </button>
+            <button
+              onClick={() => setMode("reality")}
+              aria-pressed={isReality}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-black transition-all sm:flex-initial sm:px-3 ${
+                isReality ? "bg-[var(--gold)] text-[#16130e] shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <Skull className="h-3.5 w-3.5" />
+              <span>{t.modeReality}</span>
+            </button>
           </div>
         </div>
       </header>
