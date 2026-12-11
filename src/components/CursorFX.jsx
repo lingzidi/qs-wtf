@@ -12,8 +12,16 @@ export default function CursorFX({ mode }) {
       return;
     }
 
+    // Throttle to one state update per animation frame.
+    let raf = 0;
+    let latest = null;
     const onMove = (e) => {
-      setPos({ x: e.clientX, y: e.clientY });
+      latest = { x: e.clientX, y: e.clientY };
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (latest) setPos(latest);
+      });
     };
     const onDown = () => setClicking(true);
     const onUp = () => setClicking(false);
@@ -22,6 +30,7 @@ export default function CursorFX({ mode }) {
     window.addEventListener("mousedown", onDown);
     window.addEventListener("mouseup", onUp);
     return () => {
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);

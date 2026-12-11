@@ -1,11 +1,300 @@
 @import "tailwindcss";
 
-@layer base {
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+/* ------------------------------------------------------------------
+   qs.wtf — counter-site design language
+   Warm paper, ink, red + gold, serif display, 3px hard borders,
+   8px hard shadows, rotated kickers/stamps, numbered sections.
+   Site copy stays in English; only the visual language is borrowed.
+   ------------------------------------------------------------------ */
+
+:root {
+  --paper: #f7f5f0;
+  --paper-2: #ffffff;
+  --ink: #16130e;
+  --ink-soft: #4c463c;
+  --line: #16130e;
+  --line-soft: #d8d2c4;
+  --red: #c8102e;
+  --red-deep: #9c0c24;
+  --sand: #b07d3c;
+  --sand-soft: #f0e3cd;
+  --green: #1d6b4f;
+  --gold: #e8a812;
+  --shadow: 8px 8px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+}
+
+/* Dark variant: follows the OS, like the counter-site. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14120f;
+    --paper-2: #1e1b16;
+    --ink: #f2ecdf;
+    --ink-soft: #b8b0a0;
+    --line: #f2ecdf;
+    --line-soft: #3a352b;
+    --red: #ff4d5e;
+    --red-deep: #ff7582;
+    --sand: #d9a55c;
+    --sand-soft: #2c2417;
+    --green: #4cc38a;
+    --gold: #f5b82e;
+    --shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+    --shadow-sm: 4px 4px 0 rgba(0, 0, 0, 0.55);
   }
 }
 
+/* Delusion Mode keeps its garish purple/gold identity, restyled to
+   the same hard-border language instead of the old gradient soup. */
+.mode-delusion {
+  --paper: #1c1029;
+  --paper-2: #261838;
+  --ink: #f5e9c8;
+  --ink-soft: #c9b8a3;
+  --line: #f5e9c8;
+  --line-soft: #4a3a63;
+  --red: #ff5a3c;
+  --red-deep: #ffb03a;
+  --sand: #d9a55c;
+  --sand-soft: #33244d;
+  --green: #4cc38a;
+  --gold: #f5b82e;
+  --shadow: 8px 8px 0 rgba(0, 0, 0, 0.6);
+  --shadow-sm: 4px 4px 0 rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  ::selection {
+    background: var(--red);
+    color: #fff;
+  }
+}
+
+.font-display {
+  font-family: "Noto Serif TC", Georgia, "Times New Roman", serif;
+  font-weight: 900;
+}
+
+/* --- counter-site primitives -------------------------------------- */
+
+.paper-card {
+  background: var(--paper-2);
+  border: 3px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.paper-card-sm {
+  background: var(--paper-2);
+  border: 2.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-hard {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2.5px solid var(--line);
+  padding: 10px 18px;
+  font-weight: 900;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-2);
+  box-shadow: 4px 4px 0 var(--line);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn-hard:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--line);
+}
+.btn-hard:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--line);
+}
+.btn-hard:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-red {
+  background: var(--red);
+  color: #fff;
+}
+.btn-red:hover {
+  color: #fff;
+}
+.btn-gold {
+  background: var(--gold);
+  color: #16130e;
+}
+
+.kicker {
+  display: inline-block;
+  border: 2px solid var(--line);
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  background: var(--gold);
+  color: #16130e;
+  transform: rotate(-1.2deg);
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 3px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.sec-head .no {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  color: var(--red);
+  font-size: 15px;
+}
+
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 3px solid var(--line);
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
+}
+.ledger > div {
+  padding: 16px 18px;
+  border-right: 1.5px solid var(--line-soft);
+}
+.ledger > div:last-child {
+  border-right: none;
+}
+.ledger .num {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.1;
+}
+.ledger .lab {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  font-weight: 500;
+}
+@media (max-width: 860px) {
+  .ledger {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ledger > div:nth-child(2n) {
+    border-right: none;
+  }
+  .ledger > div:nth-child(1),
+  .ledger > div:nth-child(2) {
+    border-bottom: 1.5px solid var(--line-soft);
+  }
+}
+
+/* Rubber stamp — slams in on load / on click. */
+.stamp {
+  display: inline-block;
+  border: 4px solid var(--red);
+  color: var(--red);
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-weight: 900;
+  text-align: center;
+  padding: 8px 16px 6px;
+  line-height: 1.15;
+  background: color-mix(in srgb, var(--paper-2) 82%, transparent);
+  transform: rotate(6deg);
+  border-radius: 6px;
+  letter-spacing: 0.06em;
+}
+.stamp .big {
+  font-size: 30px;
+  display: block;
+}
+.stamp .small {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+}
+.stamp.slam {
+  animation: slam 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes slam {
+  0% {
+    transform: rotate(6deg) scale(2.4);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(6deg) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(6deg) scale(1);
+  }
+}
+
+/* Rank number flips when Delusion/Reality switches. */
+.rank-flip {
+  display: inline-block;
+  animation: rankflip 0.45s ease;
+}
+@keyframes rankflip {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* Scroll-reveal for cards (IntersectionObserver adds .in). */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Search highlight. */
+mark.hl {
+  background: var(--gold);
+  color: #16130e;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* Hard-shadow range sliders. */
+input[type="range"].qs-range {
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+  background: transparent;
+}
+
+/* Focus visibility (a11y fix: old site had almost no focus styles). */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* --- ticker -------------------------------------------------------- */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -14,67 +303,86 @@
     transform: translateX(-50%);
   }
 }
-
 .animate-marquee {
   display: flex;
   width: max-content;
   animation: marquee 38s linear infinite;
 }
-
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Mode-specific cursors */
+/* Mode-specific cursors (kept, but throttled in CursorFX). */
 .mode-reality {
   cursor: crosshair;
 }
-
 .mode-delusion {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E") 8 8, auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E")
+      8 8,
+    auto;
   overflow-x: hidden;
 }
 
-@keyframes delusion-warp {
-  0%, 84%, 100% {
+/* Delusion warp — disabled for reduced motion (old bug: it ran always). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes delusion-warp {
+    0%,
+    84%,
+    100% {
+      transform: none;
+      filter: none;
+    }
+    86% {
+      transform: skewX(1.6deg) skewY(-0.4deg) scale(1.005);
+      filter: hue-rotate(18deg) saturate(1.3);
+    }
+    89% {
+      transform: skewX(-2deg) skewY(0.5deg) scale(0.996);
+      filter: hue-rotate(-25deg) blur(0.4px) saturate(1.45);
+    }
+    92% {
+      transform: skewX(1.1deg) scale(1.004);
+      filter: hue-rotate(12deg);
+    }
+    95% {
+      transform: skewX(-0.6deg);
+      filter: none;
+    }
+  }
+  .mode-delusion .delusion-stage {
+    animation: delusion-warp 7.5s ease-in-out infinite;
+    transform-origin: center center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
     transform: none;
-    filter: none;
-  }
-  86% {
-    transform: skewX(1.6deg) skewY(-0.4deg) scale(1.005);
-    filter: hue-rotate(18deg) saturate(1.3);
-  }
-  89% {
-    transform: skewX(-2deg) skewY(0.5deg) scale(0.996);
-    filter: hue-rotate(-25deg) blur(0.4px) saturate(1.45);
-  }
-  92% {
-    transform: skewX(1.1deg) scale(1.004);
-    filter: hue-rotate(12deg);
-  }
-  95% {
-    transform: skewX(-0.6deg);
-    filter: none;
   }
 }
 
-.mode-delusion .delusion-stage {
-  animation: delusion-warp 7.5s ease-in-out infinite;
-  transform-origin: center center;
-}
-
-/* Custom subtle scrollbars */
+/* Scrollbars in paper tones. */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B1416;
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #272729;
+  background: var(--line-soft);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3A3A3D;
+  background: var(--ink-soft);
 }

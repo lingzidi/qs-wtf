@@ -36,25 +36,21 @@ export default function PayToRankBanner() {
   const [bought, setBought] = useState(false);
 
   return (
-    <section className="rounded-2xl border-2 border-rose-500/40 bg-[#120D10] p-4 sm:p-5">
+    <section className="paper-card p-4 sm:p-5">
       <div className="mb-4 flex flex-col justify-between gap-3 border-b border-white/10 pb-3 sm:flex-row sm:items-center">
         <div>
-          <div className="mb-1 inline-flex items-center gap-1.5 rounded bg-rose-500/20 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-rose-400">
+          <div className="mb-1 inline-flex items-center gap-1.5 rounded border-2 border-[var(--red)] bg-[var(--paper-2)] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[var(--red)]">
             <Building2 className="h-3 w-3" />
             <span>LEAKED QS BUSINESS MODEL</span>
           </div>
-          <h2 className="text-base font-black text-white sm:text-lg">
+          <h2 className="font-display text-base font-black text-[var(--ink)] sm:text-lg">
             Why QS Is Fundamentally Flawed (And Basically Pay-to-Rank)
           </h2>
         </div>
 
         <button
           onClick={() => setBought((v) => !v)}
-          className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-black transition ${
-            bought
-              ? "border border-emerald-400 bg-emerald-500/20 text-emerald-300"
-              : "bg-gradient-to-r from-rose-500 to-amber-500 text-black shadow-lg hover:brightness-110"
-          }`}
+          className={`btn-hard shrink-0 !text-xs ${bought ? "" : "btn-red"}`}
         >
           {bought ? (
             <>
@@ -71,7 +67,7 @@ export default function PayToRankBanner() {
       </div>
 
       {bought && (
-        <div className="mb-4 rounded-lg border border-emerald-400/50 bg-emerald-950/30 p-3 text-xs text-emerald-200">
+        <div className="mb-4 rounded-lg border-2 border-emerald-600 bg-emerald-500/10 p-3 text-xs text-[var(--ink)]">
           <strong>🧾 RECEIPT #QS-2026-CIRCUS:</strong> Thank you for purchasing QS Paid Consulting™! Our team has &ldquo;curated&rdquo; 400 friendly HR contacts, counted your cafeteria recycling bins as 100.0 Sustainability, and bumped your regional degree mill from #265 to #19 (ahead of Princeton &amp; Yale).
         </div>
       )}
@@ -80,15 +76,15 @@ export default function PayToRankBanner() {
         {FLAWS.map((f) => {
           const Icon = f.icon;
           return (
-            <div key={f.title} className={`rounded-xl border p-3 ${f.color}`}>
+            <div key={f.title} className="paper-card-sm p-3">
               <div className="mb-1.5 flex items-center justify-between gap-1">
                 <Icon className="h-4 w-4 shrink-0" />
-                <span className="rounded bg-black/40 px-1.5 py-0.5 text-[10px] font-black">
+                <span className="rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black text-[var(--red)]">
                   {f.badge}
                 </span>
               </div>
-              <h3 className="mb-1 text-xs font-black text-white">{f.title}</h3>
-              <p className="text-[11px] leading-relaxed text-zinc-300">{f.body}</p>
+              <h3 className="mb-1 text-xs font-black text-[var(--ink)]">{f.title}</h3>
+              <p className="text-[11px] leading-relaxed text-[var(--ink-soft)]">{f.body}</p>
             </div>
           );
         })}

@@ -45,29 +45,29 @@ export default function RigSliders({ mode, onSwitchMode }) {
   };
 
   return (
-    <section className="rounded-xl border-2 border-dashed border-yellow-400/40 bg-[#121216] p-4 shadow-lg">
+    <section className="paper-card p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-yellow-400 text-black">
             <Sliders className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="text-sm font-black uppercase tracking-wider text-yellow-400">
+            <h2 className="text-sm font-black uppercase tracking-wider text-[var(--red-deep)]">
               Rig Your Own QS Ranking™ Simulator
             </h2>
-            <p className="text-[11px] text-zinc-400">
+            <p className="text-[11px] text-[var(--ink-soft)]">
               Drag the sliders to see how QS turns tuition whales &amp; ESG PDFs into &ldquo;Top 15&rdquo; prestige
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="rounded-md border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-xs font-black text-rose-400">
+          <div className="rounded-md border-[3px] border-[var(--red)] bg-[var(--paper-2)] px-2.5 py-1 font-mono text-xs font-black text-[var(--red)]">
             BULLSHIT INDEX: {clampedBS}%
           </div>
           <button
             onClick={() => setCollapsed((v) => !v)}
-            className="rounded-md border border-zinc-700 bg-zinc-800/80 px-2.5 py-1 text-[11px] font-bold text-zinc-300 hover:text-white"
+            className="btn-hard !min-h-0 !px-2.5 !py-1 !text-[11px]"
           >
             {collapsed ? "Expand" : "Minimize"}
           </button>
@@ -82,14 +82,14 @@ export default function RigSliders({ mode, onSwitchMode }) {
               <button
                 key={key}
                 onClick={() => applyPreset(key)}
-                className="rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs font-bold text-zinc-200 transition hover:border-yellow-400 hover:text-yellow-300"
+                className="btn-hard !min-h-0 !px-2.5 !py-1 !text-xs"
               >
                 {p.label}
               </button>
             ))}
             <button
               onClick={() => applyPreset("qs")}
-              className="ml-auto inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white"
+              className="ml-auto inline-flex items-center gap-1 text-[11px] text-[var(--ink-soft)] hover:text-white"
             >
               <RotateCcw className="h-3 w-3" />
               Reset
@@ -104,12 +104,12 @@ export default function RigSliders({ mode, onSwitchMode }) {
               { key: "pdfs", label: "🌿 Sustainability PDFs", accent: "accent-teal-400" },
               { key: "outcomes", label: "💼 Actual Jobs & ROI", accent: "accent-emerald-400" },
             ].map((s) => (
-              <div key={s.key} className="rounded-lg border border-zinc-800 bg-black/40 p-2.5">
+              <div key={s.key} className="rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper)] p-2.5">
                 <div className="mb-1 flex items-center justify-between text-xs font-bold">
-                  <label htmlFor={`slider-${s.key}`} className="text-zinc-300">
+                  <label htmlFor={`slider-${s.key}`} className="text-[var(--ink)]">
                     {s.label}
                   </label>
-                  <span className="font-mono text-yellow-400">{weights[s.key]}%</span>
+                  <span className="font-mono text-[var(--red-deep)]">{weights[s.key]}%</span>
                 </div>
                 <input
                   id={`slider-${s.key}`}
@@ -127,23 +127,29 @@ export default function RigSliders({ mode, onSwitchMode }) {
                           : "QS Algorithm calibrated. Generating prestigious-looking excuses...",
                     }))
                   }
-                  className={`w-full cursor-pointer ${s.accent}`}
+                  className="qs-range"
                 />
               </div>
             ))}
           </div>
 
           {/* Live Verdict */}
-          <div className="flex items-center gap-2 rounded-md border border-zinc-800 bg-black/50 px-3 py-2 text-xs text-zinc-300">
+          <div className="flex items-center gap-2 rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper)] px-3 py-2 text-xs text-[var(--ink)]">
             {clampedBS >= 60 ? (
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
             ) : (
               <Sparkles className="h-4 w-4 shrink-0 text-emerald-400" />
             )}
             <span>
-              <strong className="text-white">LIVE VERDICT: </strong>
+              <strong>LIVE VERDICT: </strong>
               {weights.verdict}
             </span>
+          </div>
+
+          <div className="mt-3 border-2 border-dashed border-[var(--red)] bg-[var(--paper-2)] px-3 py-2 text-center text-sm font-black text-[var(--red-deep)]">
+            GUARANTEE: No matter how you rig the weights, the Bullshit Index
+            never drops below 4% — QS&apos;s methodology is just that robust.
+            (It isn&apos;t.)
           </div>
         </div>
       )}
