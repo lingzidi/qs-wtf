@@ -261,7 +261,7 @@ export default function App() {
       } bg-[var(--paper)] text-[var(--ink)]`}
     >
       <CursorFX mode={mode} />
-      <SimulatorFX weights={simWeights} bullshitScore={simBullshitScore} />
+      <SimulatorFX weights={simWeights} bullshitScore={simBullshitScore} lang={lang} />
       <SatireTicker isReality={isReality} />
 
       {/* Top strip — counter-site style */}
