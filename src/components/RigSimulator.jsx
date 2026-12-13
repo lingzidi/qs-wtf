@@ -37,7 +37,7 @@ function DeltaChip({ label, value }) {
   const flat = value === 0;
   return (
     <span
-      className={`inline-flex items-center gap-0.5 rounded border-2 px-1.5 py-0.5 font-mono text-[11px] font-black ${
+      className={`inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded border-2 px-1.5 py-0.5 font-mono text-[11px] font-black ${
         flat
           ? "border-[var(--line-soft)] text-[var(--ink-soft)]"
           : up
@@ -232,14 +232,14 @@ function RigSimulator({ universities, lang }) {
   return (
     <section id="rig" className="scroll-mt-28">
       <SimulatorFX weights={weights} overlapQs={result.overlapQs} lang={lang} />
-      <div className="rig-section paper-card p-5 sm:p-7" data-mood={mood}>
+      <div className="rig-section paper-card p-4 sm:p-7" data-mood={mood}>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-start gap-4">
+          <div className="flex min-w-0 items-start gap-3 sm:gap-4">
             <span className="sec-stamp" aria-hidden="true">
               03
             </span>
-            <div>
-              <h2 className="font-display flex items-center gap-2 text-[clamp(24px,3.6vw,40px)] leading-tight">
+            <div className="min-w-0">
+              <h2 className="font-display flex flex-wrap items-center gap-2 text-[clamp(24px,3.6vw,40px)] leading-tight">
                 <Sliders className="h-7 w-7 shrink-0" aria-hidden="true" />
                 {t.simTitle}
               </h2>
@@ -284,25 +284,25 @@ function RigSimulator({ universities, lang }) {
               <button
                 type="button"
                 onClick={() => applyPreset("qs")}
-                className="ml-auto inline-flex items-center gap-1 text-[12px] font-black underline underline-offset-4"
+                className="inline-flex items-center gap-1 text-[12px] font-black underline underline-offset-4 sm:ml-auto"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {t.simReset}
               </button>
             </div>
 
-            <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_minmax(340px,460px)]">
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(340px,460px)]">
               {/* Sliders */}
-              <div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
                   {RIG_KEYS.map((key) => (
                     <div
                       key={key}
-                      className="rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)] shadow-[3px_3px_0_var(--line)]"
+                      className="min-w-0 rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)] shadow-[3px_3px_0_var(--line)]"
                     >
-                      <div className="flex items-center justify-between gap-2 text-sm font-black">
-                        <label htmlFor={`slider-${key}`}>{t.simSliders[key]}</label>
-                        <span className="font-mono text-[var(--red-deep)]">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm font-black">
+                        <label htmlFor={`slider-${key}`} className="min-w-0 break-words">{t.simSliders[key]}</label>
+                        <span className="shrink-0 whitespace-nowrap font-mono text-[var(--red-deep)]">
                           {Math.round(weights[key])}
                           <span className="opacity-60">
                             {" "}
@@ -319,7 +319,7 @@ function RigSimulator({ universities, lang }) {
                         onChange={(e) => handleSlider(key, Number(e.target.value))}
                         className="qs-range"
                       />
-                      <p className="font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                      <p className="break-words font-mono text-[11px] font-bold text-[var(--ink-soft)]">
                         = {t.rigMapping[key]}
                       </p>
                       <div
@@ -348,8 +348,8 @@ function RigSimulator({ universities, lang }) {
                   {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
                   {copied ? t.rigShared : t.rigShare}
                 </button>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)]">
+                <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
+                  <div className="min-w-0 break-words rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)]">
                     <p className="hud !text-[var(--green)]">
                       {lang === "zh" ? "升得最勁（vs QS）" : "Biggest climber vs QS"}
                     </p>
@@ -364,7 +364,7 @@ function RigSimulator({ universities, lang }) {
                       {result.climber.rigRank} · Reality #{result.climber.uni.realityRank}
                     </p>
                   </div>
-                  <div className="rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)]">
+                  <div className="min-w-0 break-words rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)]">
                     <p className="hud !text-[var(--red)]">
                       {lang === "zh" ? "跌得最甘（vs QS）" : "Biggest faller vs QS"}
                     </p>
@@ -380,7 +380,7 @@ function RigSimulator({ universities, lang }) {
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 font-mono text-[11px] font-bold opacity-80">
+                <p className="mt-3 break-words font-mono text-[11px] font-bold opacity-80">
                   {RIG_KEYS.map(
                     (key) => `${t.simSliders[key]} ${Math.round(result.normalized[key] * 100)}%`,
                   ).join(" · ")}
@@ -388,9 +388,9 @@ function RigSimulator({ universities, lang }) {
               </div>
 
               {/* Rigged Top 10 */}
-              <div className="rounded-xl border-[3px] border-[var(--line)] bg-[var(--paper-2)] p-4 text-[var(--ink)] shadow-[6px_6px_0_var(--line)]">
+              <div className="min-w-0 rounded-xl border-[3px] border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)] shadow-[6px_6px_0_var(--line)] sm:p-4">
                 <h3 className="font-display text-xl leading-none">{t.rigTop10}</h3>
-                <p className="mt-1 font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                <p className="mt-1 break-all font-mono text-[11px] font-bold text-[var(--ink-soft)]">
                   ?rig={formatRigParam(weights)}
                 </p>
                 <ol className="relative mt-3 divide-y divide-[var(--line-soft)] overflow-hidden">
@@ -408,24 +408,24 @@ function RigSimulator({ universities, lang }) {
                         onClick={() => {
                           window.location.hash = `uni=${row.uni.id}`;
                         }}
-                        className="flex w-full items-center gap-3 py-2 text-left"
+                        className="flex w-full items-center gap-2 py-2 text-left sm:gap-3"
                         aria-label={`${row.uni.name}: rigged #${row.rigRank}, QS #${row.uni.qsRank}, Reality #${row.uni.realityRank}`}
                       >
                         <span
-                          className={`font-display w-9 shrink-0 text-center text-2xl leading-none ${
+                          className={`font-display w-7 shrink-0 text-center text-2xl leading-none sm:w-9 ${
                             row.rigRank === 1 ? "text-[var(--red)]" : ""
                           }`}
                         >
                           {row.rigRank}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-black">
+                          <span className="block break-words text-sm font-black">
                             {row.uni.shortName}
                             <span className="ml-2 font-mono text-[11px] font-bold text-[var(--ink-soft)]">
                               {row.score.toFixed(1)}
                             </span>
                           </span>
-                          <span className="block truncate text-[11px] font-medium text-[var(--ink-soft)]">
+                          <span className="block break-words text-[11px] font-medium text-[var(--ink-soft)]">
                             {row.uni.name}
                           </span>
                         </span>

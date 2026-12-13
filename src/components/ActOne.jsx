@@ -54,11 +54,11 @@ function ActOne({ universities, lang }) {
           §01
         </div>
         <div className="relative mx-auto w-full max-w-[1400px] px-4 py-10 sm:px-6 lg:px-10">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <span className="sec-stamp" aria-hidden="true">
               01
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="hud !text-[var(--red)]">{t.act1Kicker}</p>
               <h2 className="font-display text-[clamp(26px,4.4vw,52px)] leading-tight">
                 {t.act1Title}
@@ -66,7 +66,7 @@ function ActOne({ universities, lang }) {
             </div>
           </div>
 
-          <div className="paper-card relative mt-6 p-5 sm:px-8 sm:py-6">
+          <div className="paper-card relative mt-6 p-4 sm:px-8 sm:py-6">
             <p className="hud border-b-2 border-dashed border-[var(--line-soft)] pb-3">
               {t.act1PaperTitle}
             </p>
@@ -76,14 +76,14 @@ function ActOne({ universities, lang }) {
                 return (
                   <li
                     key={u.id}
-                    className="act1-row flex flex-wrap items-center gap-x-5 gap-y-2 py-4 sm:py-5"
+                    className="act1-row flex flex-col items-start gap-x-5 gap-y-2 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:py-5"
                     style={{ "--p": `var(--p${i})` }}
                   >
                     <span className="font-display text-[clamp(34px,6vw,72px)] leading-none">
                       #{u.qsRank}
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="font-display block truncate text-[clamp(19px,3.2vw,36px)] leading-tight">
+                    <span className="w-full min-w-0 sm:w-auto sm:flex-1">
+                      <span className="font-display block break-words text-[clamp(20px,5.6vw,36px)] leading-tight">
                         {u.name}
                       </span>
                       <span className="text-sm font-bold text-[var(--ink-soft)]">
@@ -91,7 +91,7 @@ function ActOne({ universities, lang }) {
                       </span>
                     </span>
                     <span
-                      className={`act1-fix inline-flex items-center gap-2 border-[3px] px-3 py-1.5 font-mono text-sm font-black sm:text-base ${
+                      className={`act1-fix inline-flex max-w-full flex-wrap items-center gap-2 border-[3px] px-3 py-1.5 font-mono text-sm font-black sm:text-base ${
                         delta < 0
                           ? "border-[var(--red)] text-[var(--red)]"
                           : "border-[var(--green)] text-[var(--green)]"

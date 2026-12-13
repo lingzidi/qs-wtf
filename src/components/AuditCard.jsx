@@ -14,9 +14,9 @@ import { COPY } from "../lib/i18n";
 
 function StatPill({ label, value, barColor }) {
   return (
-    <div className="rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper)] p-2">
-      <div className="mb-1 flex items-center justify-between text-[11px]">
-        <span className="font-medium text-[var(--ink-soft)]">{label}</span>
+    <div className="min-w-0 rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper)] p-2">
+      <div className="mb-1 flex items-start justify-between gap-1 text-[11px]">
+        <span className="min-w-0 break-words font-medium text-[var(--ink-soft)]">{label}</span>
         <span className="font-mono font-black text-[var(--ink)]">{value}</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--line-soft)]">
@@ -130,9 +130,9 @@ function AuditCard({
         data-cursor="card"
         className="audit-card paper-card-sm scroll-mt-36 overflow-hidden transition-shadow hover:shadow-[8px_8px_0_var(--line)]"
       >
-        <div className="grid grid-cols-[1fr_auto] lg:grid-cols-[205px_1fr_185px]">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[205px_minmax(0,1fr)_185px]">
           {/* Delta — the biggest number on the card */}
-          <div className="order-1 flex flex-col border-b-2 border-dashed border-[var(--line-soft)] p-4 lg:border-b-0 lg:border-r-2">
+          <div className="order-1 flex min-w-0 flex-col border-b-2 border-dashed border-[var(--line-soft)] p-3 sm:p-4 lg:border-b-0 lg:border-r-2">
             <p className="hud">
               {delta < 0 ? t.deltaFraud : delta > 0 ? t.deltaRobbed : t.deltaExact}
             </p>
@@ -153,7 +153,7 @@ function AuditCard({
               />
             </div>
             <span
-              className={`mt-3 inline-flex items-center gap-1 rounded border-[3px] border-[var(--red)] px-2 py-0.5 text-[11px] font-black tracking-wide text-[var(--red)] ${
+              className={`mt-3 inline-flex max-w-full flex-wrap items-center gap-1 break-words rounded border-[3px] border-[var(--red)] px-2 py-0.5 text-[11px] font-black tracking-wide text-[var(--red)] ${
                 delta >= 20 ? "rotate-1" : delta <= -15 ? "-rotate-1" : ""
               }`}
             >
@@ -171,13 +171,13 @@ function AuditCard({
                 {matchReason}
               </span>
             )}
-            <span className="mt-auto block pt-3 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)]">
+            <span className="mt-auto block break-words pt-3 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)]">
               {uni.country} · {uni.region}
             </span>
           </div>
 
           {/* Rank stamp block */}
-          <div className="order-2 flex flex-col items-end justify-between gap-1 border-b-2 border-dashed border-[var(--line-soft)] p-4 text-right lg:order-3 lg:border-b-0 lg:border-l-2">
+          <div className="order-2 flex min-w-0 flex-col items-end justify-between gap-1 border-b-2 border-dashed border-[var(--line-soft)] p-3 text-right sm:p-4 lg:order-3 lg:border-b-0 lg:border-l-2">
             {isReality ? (
               <>
                 <span className="font-mono text-sm font-bold text-[var(--ink-soft)]">
@@ -218,16 +218,16 @@ function AuditCard({
           </div>
 
           {/* Body */}
-          <div className="order-3 col-span-2 min-w-0 p-4 lg:order-2 lg:col-span-1">
+          <div className="order-3 col-span-2 min-w-0 p-3 sm:p-4 lg:order-2 lg:col-span-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-xl tracking-tight sm:text-2xl">
+              <h3 className="font-display min-w-0 break-words text-xl tracking-tight sm:text-2xl">
                 <Highlighted
                   text={uni.name}
                   query={query}
                   active={matchField === "name" || matchField === "shortName"}
                 />
               </h3>
-              <span className="rounded-full border-2 border-[var(--line-soft)] bg-[var(--sand-soft)] px-2.5 py-0.5 text-[11px] font-bold">
+              <span className="max-w-full break-words rounded-full border-2 border-[var(--line-soft)] bg-[var(--sand-soft)] px-2.5 py-0.5 text-[11px] font-bold">
                 {content.flair}
               </span>
             </div>
@@ -253,7 +253,7 @@ function AuditCard({
               />
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 [&>*]:min-w-0">
               {isReality ? (
                 <>
                   <StatPill label={zh ? "學費性價比" : "Tuition ROI"} value={content.metrics.roi} barColor="bg-emerald-500" />

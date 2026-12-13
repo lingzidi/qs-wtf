@@ -20,11 +20,11 @@ function HallOfShame({ universities, lang }) {
       </div>
       <div className="relative mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <span className="sec-stamp" aria-hidden="true">
               02
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="hud !text-[var(--red)]">{t.hallKicker}</p>
               <h2 className="font-display text-[clamp(30px,5vw,58px)] leading-none">
                 {t.hallTitle}
@@ -34,7 +34,7 @@ function HallOfShame({ universities, lang }) {
           <p className="max-w-sm text-sm font-bold text-[var(--ink-soft)]">{t.hallSub}</p>
         </div>
 
-        <div className="hall-fan mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-3">
+        <div className="hall-fan mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-3">
           {cards.map(({ uni, copy }, i) => {
             const delta = uni.qsRank - uni.realityRank;
             return (
@@ -44,7 +44,7 @@ function HallOfShame({ universities, lang }) {
                 onClick={() => {
                   window.location.hash = `uni=${uni.id}`;
                 }}
-                className="hall-card paper-card relative flex h-full w-full flex-col p-5 text-left"
+                className="hall-card paper-card relative flex h-full w-full min-w-0 flex-col p-4 text-left sm:p-5"
                 aria-label={`${uni.name}: QS #${uni.qsRank} → Reality #${uni.realityRank}`}
               >
                 <span className="hud !text-[var(--red)]">
@@ -53,10 +53,10 @@ function HallOfShame({ universities, lang }) {
                 <span className="mt-2 block text-[11px] font-black uppercase tracking-wider text-[var(--red-deep)]">
                   {copy.badge}
                 </span>
-                <span className="font-display mt-1 block text-2xl leading-tight">
+                <span className="font-display mt-1 block break-words text-2xl leading-tight">
                   {uni.shortName}
                 </span>
-                <span className="block truncate text-[12px] font-bold text-[var(--ink-soft)]">
+                <span className="block break-words text-[12px] font-bold text-[var(--ink-soft)]">
                   {uni.name} · {uni.country}
                 </span>
                 <span className="delta-mega mt-2 block text-[var(--red)]">

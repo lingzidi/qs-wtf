@@ -7,11 +7,23 @@ import { COPY } from "../lib/i18n";
 // and the physical Delusion/Reality audit switch. The balloon is pure
 // garnish: every word of content is visible whether it pops or not.
 function Letters({ text }) {
+  // Word-level wrapping: letters animate individually, but spaces stay
+  // real break opportunities so narrow screens wrap between words
+  // instead of clipping the last word (the old \u00A0 made the whole
+  // line one unbreakable run).
+  let i = 0;
   return (
     <>
-      {[...text].map((ch, i) => (
-        <span key={i} className="letter-in" style={{ "--i": i }} aria-hidden="true">
-          {ch === " " ? "\u00A0" : ch}
+      {text.split(" ").map((word, w, words) => (
+        <span key={w}>
+          <span className="inline-block whitespace-nowrap" aria-hidden="true">
+            {[...word].map((ch) => (
+              <span key={i} className="letter-in" style={{ "--i": i++ }}>
+                {ch}
+              </span>
+            ))}
+          </span>
+          {w < words.length - 1 ? " " : null}
         </span>
       ))}
       <span className="sr-only">{text}</span>
@@ -87,16 +99,16 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
       <div className="relative mx-auto max-w-[1400px] px-4 pb-8 pt-5 sm:px-6 lg:px-10">
         {/* HUD top row */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="hud">{t.hudFile}</span>
-          <span className="hud">
+          <span className="hud min-w-0">{t.hudFile}</span>
+          <span className="hud min-w-0">
             {t.hudAudited(universities.length)} · QS 2025 → REALITY
           </span>
         </div>
 
-        <div className="mt-4 grid items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-10">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
           <div className="min-w-0">
             <span className="kicker">{isReality ? t.kickerReality : t.kickerDelusion}</span>
-            <h1 className="font-display mt-4 text-[clamp(34px,7.2vw,96px)] leading-[1.02] tracking-tight">
+            <h1 className="font-display mt-4 text-[clamp(29px,8.6vw,96px)] leading-[1.02] tracking-tight">
               {isReality ? t.heroLine1Reality : t.heroLine1Delusion}
               <br />
               <span className={isReality ? "red-pen-word" : "text-[var(--gold)]"}>
@@ -155,7 +167,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
                   <span className="balloon-string" aria-hidden="true" />
                 </button>
               ) : (
-                <div className="balloon-popped absolute inset-0 flex flex-col items-center justify-center">
+                <div className="balloon-popped pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                   {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
                     <span
                       key={deg}
@@ -176,7 +188,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
                   <button
                     type="button"
                     onClick={() => setPopped(false)}
-                    className="relative z-10 mt-6 rounded-full bg-[var(--paper)] px-3 py-1 text-[12px] font-black text-[var(--red-deep)] underline underline-offset-4"
+                    className="pointer-events-auto relative z-20 mt-6 min-h-11 rounded-full bg-[var(--paper)] px-4 py-2 text-[12px] font-black text-[var(--red-deep)] underline underline-offset-4"
                   >
                     🎈 {t.balloonReinflate}
                   </button>
@@ -209,7 +221,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
               <span className="lab block normal-case tracking-normal">
                 {t.hudInflation}: QS #{stats.fraud.qsRank} → Reality #{stats.fraud.realityRank}
               </span>
-              <span className="lab block truncate normal-case tracking-normal">
+              <span className="lab block break-words normal-case tracking-normal">
                 {stats.fraud.name} · {stats.fraud.country}
               </span>
             </button>
@@ -222,7 +234,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
               <span className="lab block normal-case tracking-normal">
                 {t.hudRobbed}: QS #{stats.robbed.qsRank} → Reality #{stats.robbed.realityRank}
               </span>
-              <span className="lab block truncate normal-case tracking-normal">
+              <span className="lab block break-words normal-case tracking-normal">
                 {stats.robbed.name} · {stats.robbed.country}
               </span>
             </button>

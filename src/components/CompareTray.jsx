@@ -4,7 +4,7 @@ export function CompareTray({ picked, onRemove, onOpen, onClear, lang = "en" }) 
   if (picked.length === 0) return null;
   const zh = lang === "zh";
   return (
-    <div className="fixed bottom-4 left-1/2 z-50 w-[min(94vw,640px)] -translate-x-1/2">
+    <div className="fixed bottom-4 left-1/2 z-50 w-[min(calc(100vw-1.5rem),640px)] -translate-x-1/2">
       <div className="paper-card-sm flex flex-wrap items-center gap-2 px-4 py-3">
         <Scale className="h-4 w-4 shrink-0 text-[var(--red)]" />
         <span className="text-sm font-black">
@@ -125,16 +125,16 @@ export function CompareView({ a, b, onClose, lang = "en" }) {
           </button>
         </div>
 
-        <table className="mt-5 w-full text-sm">
+        <table className="mt-5 w-full table-fixed break-words text-sm">
           <thead>
             <tr className="border-b-[3px] border-[var(--line)]">
               <th className="py-2 text-left" />
               <th className="py-2 text-center">
-                <span className="block font-black">{a.name}</span>
+                <span className="block break-words font-black">{a.name}</span>
                 <span className="text-xs font-medium text-[var(--ink-soft)]">{a.country}</span>
               </th>
               <th className="py-2 text-center">
-                <span className="block font-black">{b.name}</span>
+                <span className="block break-words font-black">{b.name}</span>
                 <span className="text-xs font-medium text-[var(--ink-soft)]">{b.country}</span>
               </th>
             </tr>
@@ -154,7 +154,7 @@ export function CompareView({ a, b, onClose, lang = "en" }) {
           </tbody>
         </table>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
           {[a, b].map((u) => (
             <div key={u.id} className="rounded-lg border-2 border-[var(--line-soft)] p-3 text-sm">
               <div className="font-black">{u.shortName}</div>

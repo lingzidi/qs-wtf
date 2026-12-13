@@ -376,7 +376,7 @@ export default function App() {
                   {isReality ? t.headerBadgeReality : t.headerBadgeDelusion}
                 </span>
               </div>
-              <div className="truncate text-[11px] font-medium text-[var(--ink-soft)]">
+              <div className="break-words text-[11px] font-medium text-[var(--ink-soft)]">
                 {t.headerSubtitle(UNIVERSITIES.length)}
               </div>
             </div>
@@ -474,11 +474,11 @@ export default function App() {
               <PayToRankBanner lang={lang} />
 
               <section id="ranking" className="scroll-mt-36">
-                <div className="flex items-center gap-4">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <span className="sec-stamp" aria-hidden="true">
                     05
                   </span>
-                  <h2 className="font-display text-[clamp(28px,4.6vw,54px)] leading-tight">
+                  <h2 className="font-display min-w-0 break-words text-[clamp(26px,7vw,54px)] leading-tight">
                     {debouncedSearch
                       ? t.searchResultsTitle(filteredAndSorted.length)
                       : t.sectionTitle}
@@ -515,14 +515,14 @@ export default function App() {
                     })}
                   </div>
 
-                  <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0" role="group" aria-label="Region filter">
+                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Region filter">
                     {REGIONS.map((r) => (
                       <button
                         key={r}
                         type="button"
                         onClick={() => changeRegion(r)}
                         aria-pressed={region === r}
-                        className={`shrink-0 rounded-full border-2 px-3 py-1 text-xs font-bold transition ${
+                        className={`max-w-full whitespace-normal break-words rounded-full border-2 px-3 py-1 text-center text-xs font-bold transition ${
                           region === r
                             ? "border-[var(--line)] bg-[var(--ink)] text-[var(--paper)]"
                             : "border-[var(--line-soft)] bg-[var(--paper-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
@@ -535,8 +535,8 @@ export default function App() {
                 </div>
 
                 {(debouncedSearch || region !== "All") && (
-                  <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] px-4 py-2 text-xs">
-                    <span>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] px-4 py-2 text-xs">
+                    <span className="min-w-0 break-words">
                       {t.filterBanner(
                         filteredAndSorted.length,
                         region !== "All" ? t.regions[region] || region : "",
@@ -619,7 +619,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t-[3px] border-[var(--line)] py-8 text-center text-xs text-[var(--ink-soft)]">
+      <footer className="border-t-[3px] border-[var(--line)] px-4 pb-28 pt-8 text-center text-xs text-[var(--ink-soft)] sm:pb-8">
         <p className="font-semibold text-[var(--ink)]">{t.footerDisclaimer}</p>
         <p className="mt-1">{t.footerSub}</p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-bold">

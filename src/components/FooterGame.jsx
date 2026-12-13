@@ -46,13 +46,13 @@ function FooterGame({ universities, lang }) {
   return (
     <section className="relative overflow-hidden border-t-[3px] border-[var(--line)]">
       <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-10">
-        <div className="grid items-stretch gap-6 lg:grid-cols-[1.35fr_1fr]">
-          <div>
-            <div className="flex items-center gap-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <div className="min-w-0">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
               <span className="sec-stamp" aria-hidden="true">
                 06
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="hud !text-[var(--red)]">{t.gameKicker}</p>
                 <h2 className="font-display text-[clamp(28px,4.6vw,52px)] leading-tight">
                   {t.gameTitle}
@@ -61,8 +61,8 @@ function FooterGame({ universities, lang }) {
             </div>
             <p className="mt-3 text-sm font-medium text-[var(--ink-soft)]">{t.gameSub}</p>
 
-            <div className="paper-card-sm mt-5 p-5">
-              <p className="font-display text-2xl leading-tight">
+            <div className="paper-card-sm mt-5 p-4 sm:p-5">
+              <p className="font-display break-words text-2xl leading-tight">
                 {uni.name}{" "}
                 <span className="font-mono text-base font-black text-[var(--ink-soft)]">
                   QS #{uni.qsRank} (2025)
@@ -129,7 +129,7 @@ function FooterGame({ universities, lang }) {
             </div>
           </div>
 
-          <div className="paper-card-sm flex flex-col justify-between gap-5 p-5 lg:mt-[104px]">
+          <div className="paper-card-sm flex min-w-0 flex-col justify-between gap-5 p-4 sm:p-5 lg:mt-[104px]">
             <div className="text-center">
               <div className={`stamp ${revealed ? "slam" : ""} !rotate-[-6deg]`}>
                 <span className="small">{t.stampTop}</span>
@@ -143,7 +143,7 @@ function FooterGame({ universities, lang }) {
                 {t.gameHowBody}
               </p>
             </div>
-            <dl className="grid grid-cols-3 divide-x-2 divide-[var(--line-soft)] border-t-2 border-dashed border-[var(--line-soft)] pt-4 text-center">
+            <dl className="grid grid-cols-3 divide-x-2 divide-[var(--line-soft)] border-t-2 border-dashed border-[var(--line-soft)] pt-4 text-center [&>*]:min-w-0">
               <div className="px-2">
                 <dd className="font-display text-3xl leading-none">±{stats.medianAbs}</dd>
                 <dt className="mt-1 text-[11px] font-bold leading-snug text-[var(--ink-soft)]">

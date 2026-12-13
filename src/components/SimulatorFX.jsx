@@ -85,13 +85,13 @@ export default function SimulatorFX({ weights, overlapQs = 0, lang = "en" }) {
           className="fx-critical pointer-events-none fixed inset-0 z-30"
           aria-hidden="true"
         >
-          <div className="absolute left-1/2 top-24 -translate-x-1/2 whitespace-nowrap rounded border-[3px] border-[var(--red)] bg-[var(--paper-2)] px-3 py-1 font-mono text-xs font-black tracking-widest text-[var(--red)]">
+          <div className="absolute left-1/2 top-24 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 break-words rounded border-[3px] border-[var(--red)] bg-[var(--paper-2)] px-3 py-1 text-center font-mono text-xs font-black tracking-widest text-[var(--red)]">
             ⚠ {t.critical} {overlapQs}/10
           </div>
         </div>
       )}
       {shownSurvey && (
-        <div className="fx-toast fixed bottom-28 left-3 z-40 w-60 max-w-[calc(100vw-6.5rem)] rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-2.5 text-[11px] shadow-[4px_4px_0_var(--line)] sm:bottom-4">
+        <div className="fx-toast fixed bottom-4 left-3 z-40 hidden w-60 max-w-[calc(100vw-6.5rem)] rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-2.5 text-[11px] shadow-[4px_4px_0_var(--line)] lg:block">
           {shownSurvey === "ask" ? (
             <>
               <div className="mb-1 flex items-start justify-between gap-2 font-black text-[var(--red-deep)]">

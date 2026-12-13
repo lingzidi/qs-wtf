@@ -98,11 +98,11 @@ export default function PayToRankBanner({ lang = "en" }) {
   return (
     <section aria-label={t.title}>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <span className="sec-stamp" aria-hidden="true">
             04
           </span>
-          <div>
+          <div className="min-w-0">
             <p className="hud !text-[var(--red)]">{t.tag}</p>
             <h2 className="font-display max-w-3xl text-[clamp(26px,4.2vw,48px)] leading-tight">
               {t.title}
@@ -113,7 +113,7 @@ export default function PayToRankBanner({ lang = "en" }) {
           type="button"
           onClick={() => setBought((v) => !v)}
           aria-pressed={bought}
-          className={`btn-hard shrink-0 !text-sm ${bought ? "btn-gold" : "btn-red"}`}
+          className={`btn-hard max-w-full !text-sm ${bought ? "btn-gold" : "btn-red"}`}
         >
           {bought ? (
             <>
@@ -145,20 +145,20 @@ export default function PayToRankBanner({ lang = "en" }) {
               className="exhibit-card paper-card overflow-hidden"
               style={{ "--stack": i }}
             >
-              <div className="grid sm:grid-cols-[132px_1fr] lg:grid-cols-[132px_1fr_230px]">
-                <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--line)] bg-[var(--sand-soft)] px-5 py-4 sm:flex-col sm:items-start sm:justify-center sm:border-b-0 sm:border-r-[3px]">
+              <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[132px_minmax(0,1fr)] lg:grid-cols-[132px_minmax(0,1fr)_230px]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-[var(--line)] bg-[var(--sand-soft)] px-4 py-4 sm:flex-col sm:flex-nowrap sm:items-start sm:justify-center sm:border-b-0 sm:border-r-[3px] sm:px-5">
                   <span className="hud !text-[var(--red)]">
                     {lang === "zh" ? "證物" : "EXHIBIT"}
                   </span>
                   <span className="font-display text-6xl leading-none text-[var(--red)] sm:text-7xl">
                     {letters[i]}
                   </span>
-                  <span className="whitespace-nowrap rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black text-[var(--red)] lg:hidden">
+                  <span className="max-w-full break-words rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-center text-[10px] font-black text-[var(--red)] lg:hidden">
                     {f.badge}
                   </span>
                 </div>
-                <div className="p-5 sm:p-6">
-                  <h3 className="font-display flex items-start gap-2 text-xl leading-tight sm:text-2xl">
+                <div className="min-w-0 p-4 sm:p-6">
+                  <h3 className="font-display flex items-start gap-2 break-words text-xl leading-tight sm:text-2xl">
                     <Icon className="mt-1 h-5 w-5 shrink-0 text-[var(--red-deep)]" aria-hidden="true" />
                     {f.title}
                   </h3>
@@ -170,7 +170,7 @@ export default function PayToRankBanner({ lang = "en" }) {
                   </p>
                 </div>
                 <div className="hidden flex-col items-start justify-center gap-2 border-l-[3px] border-dashed border-[var(--line-soft)] bg-[var(--sand-soft)] px-5 py-4 lg:flex">
-                  <span className="whitespace-nowrap rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black text-[var(--red)]">
+                  <span className="max-w-full break-words rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black text-[var(--red)]">
                     {f.badge}
                   </span>
                   <span className="font-display text-[34px] leading-none text-[var(--red-deep)]">

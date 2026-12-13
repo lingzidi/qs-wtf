@@ -1050,3 +1050,146 @@ button.hud:hover {
     display: none;
   }
 }
+
+/* --- Narrow-screen hardening (390 / 540 / 768) -----------------------
+   Root causes fixed in JSX (grid minmax(0,1fr), no truncate/nowrap on
+   school names, word-level hero wrapping); this block only sizes the
+   decorative/fixed pieces so they stay inside the frame. Desktop
+   (>=1024px) rules above are untouched. */
+html {
+  overflow-x: clip; /* insurance only — sources fixed, see above */
+}
+.btn-hard {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.kicker {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.ledger {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stamp {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.burst-line {
+  pointer-events: none;
+}
+.folder-tab {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+input[type="range"].qs-range {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1023px) {
+  /* Giant #2 moves up behind the title block so the popped-balloon
+     stamp (centred below) can never cover its left half. */
+  .hero-giant {
+    right: 2px;
+    top: 84px;
+    transform: rotate(3deg);
+    font-size: clamp(118px, 27vw, 250px);
+  }
+  .red-pen-word {
+    white-space: normal;
+  }
+  .balloon-wrap {
+    width: min(216px, 60vw);
+  }
+  .hall-fan .hall-card:nth-child(odd) {
+    transform: rotate(-0.7deg);
+  }
+  .hall-fan .hall-card:nth-child(even) {
+    transform: rotate(0.7deg);
+  }
+  .delta-mega {
+    font-size: clamp(40px, 10.5vw, 74px);
+  }
+}
+
+@media (max-width: 860px) {
+  .ledger {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ledger > div {
+    padding: 12px;
+  }
+  .ledger .num {
+    font-size: clamp(20px, 5.6vw, 30px);
+    overflow-wrap: break-word;
+  }
+  .ledger .lab {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 767px) {
+  .paper-card {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .sec-stamp {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+  .hud {
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+  }
+  .kicker {
+    letter-spacing: 0.1em;
+    font-size: 12px;
+  }
+  .audit-switch {
+    max-width: 100%;
+  }
+  .audit-switch .side {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .mode-wipe .wipe-word {
+    font-size: clamp(32px, 10.5vw, 150px);
+    white-space: normal;
+    text-align: center;
+    padding: 0 16px;
+    overflow-wrap: break-word;
+  }
+  /* Act 1 rows stack (rank / name / fix chip): strike crosses the
+     name block, not the chip. */
+  .act1-strike {
+    left: -4px;
+    right: 0;
+    top: 46%;
+  }
+  .stamp .big {
+    font-size: clamp(22px, 7vw, 30px);
+  }
+  /* Travelling stamp: smaller, translucent, safe margins — fully in
+     frame and covering as little content as possible. */
+  .travel-stamp {
+    width: 52px;
+    height: 52px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    opacity: 0.94;
+    border-width: 2.5px;
+  }
+  .travel-stamp.lifted {
+    bottom: 104px;
+  }
+  .travel-stamp .stamp-pct {
+    font-size: 13px;
+  }
+  /* Info-page tables: fixed layout so long cells wrap, never push. */
+  .paper-card table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+}
