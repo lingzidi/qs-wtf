@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <style>html{background:#f7f5f0;color-scheme:light}
-/*qs-turn-v2: audit red-pen stamp. Sweep 320ms -> stamp hold 220ms -> nav; reveal 320ms. Overscan inset:-2px, idle visibility:hidden.*/
+/*qs-turn-v3: audit red-pen stamp, single-stage: sweep 320ms -> stamp hold 220ms -> nav; destination no splash. Overscan inset:-2px, idle visibility:hidden.*/
 #qs-turn{position:fixed;inset:-2px;z-index:9999;pointer-events:none;visibility:hidden;overflow:hidden;font-family:Georgia,"Songti TC","PMingLiU",serif}
 #qs-turn .qt-l,#qs-turn .qt-face{position:absolute;inset:-2px;transform:translateY(103%);will-change:transform}
 #qs-turn .qt-l1{background:#16130e}
@@ -34,30 +34,21 @@
 #qs-turn .qt-sub{display:block;margin-top:10px;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:clamp(11px,2.4vw,15px);font-weight:900;letter-spacing:.34em}
 #qs-turn .qt-pen{display:block;width:100%;height:6px;margin-top:14px;background:#c8102e;border-radius:99px;transform:scaleX(0);transform-origin:left center;rotate:-1.2deg}
 #qs-turn .qt-dest{position:absolute;left:0;right:0;bottom:9vh;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:14px;font-weight:800;letter-spacing:.22em;color:rgba(22,19,14,.55)}
-html.qs-enter #qs-turn{visibility:visible}
-html.qs-enter #qs-turn .qt-l,html.qs-enter #qs-turn .qt-face{transform:translateY(0)}
-html.qs-enter #qs-turn .qt-stamp{opacity:1;transform:rotate(-6deg) scale(1)}
-html.qs-enter #qs-turn .qt-pen{transform:scaleX(1)}
 #qs-turn.qt-exit{visibility:visible;pointer-events:auto}
 #qs-turn.qt-exit .qt-l1{transform:translateY(0);transition:transform 260ms cubic-bezier(.76,0,.24,1) 0ms}
 #qs-turn.qt-exit .qt-l2{transform:translateY(0);transition:transform 255ms cubic-bezier(.76,0,.24,1) 35ms}
 #qs-turn.qt-exit .qt-face{transform:translateY(0);transition:transform 250ms cubic-bezier(.76,0,.24,1) 70ms}
 #qs-turn.qt-exit .qt-stamp{opacity:1;transform:rotate(-6deg) scale(1);transition:transform 190ms cubic-bezier(.18,1.45,.36,1) 175ms,opacity 90ms linear 175ms}
 #qs-turn.qt-exit .qt-pen{transform:scaleX(1);transition:transform 210ms cubic-bezier(.76,0,.24,1) 310ms}
-#qs-turn.qt-reveal{visibility:visible}
-#qs-turn.qt-reveal .qt-face{transform:translateY(-103%);transition:transform 250ms cubic-bezier(.76,0,.24,1) 0ms}
-#qs-turn.qt-reveal .qt-l2{transform:translateY(-103%);transition:transform 255ms cubic-bezier(.76,0,.24,1) 35ms}
-#qs-turn.qt-reveal .qt-l1{transform:translateY(-103%);transition:transform 260ms cubic-bezier(.76,0,.24,1) 60ms}
-#qs-turn.qt-reveal .qt-stamp{opacity:0;transform:rotate(-6deg) scale(.94);transition:transform 200ms cubic-bezier(.76,0,.24,1),opacity 160ms linear}
 @media (prefers-reduced-motion:reduce){#qs-turn{display:none!important}}</style>
-    <script>try{var r=document.referrer;if(r&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var h=new URL(r).hostname;if(/(^|\.)vox\.hk$/.test(h)||/(^|\.)offer\.hk$/.test(h)||h==='qs.wtf'){document.documentElement.classList.add('qs-enter');setTimeout(function(){if(!document.prerendering&&document.documentElement.classList.contains('qs-enter'))document.documentElement.classList.remove('qs-enter')},1800)}}}catch(e){}</script>
+    
   </head>
   <body class="bg-[#f7f5f0] text-[#16130e] antialiased selection:bg-[#c8102e]/30 selection:text-white">
     <div id="qs-turn" aria-hidden="true" data-turn-v2><i class="qt-l qt-l1"></i><i class="qt-l qt-l2"></i><div class="qt-face"><div class="qt-stamp"><span class="qt-brand">qs.wtf</span><span class="qt-sub">DELUSION vs REALITY · AUDIT</span><span class="qt-pen"></span></div><div class="qt-dest"></div></div></div>
     <div id="root"></div>
     <script>
-/* qs-turn-v2: exit sweep 320ms + stamp hold 220ms (nav at 540ms);
-   entry reveal 320ms after content renders under the cover (force cap).
+/* qs-turn-v3: single-stage exit: sweep 320ms + stamp hold 220ms (nav at 540ms);
+   destination shows content directly (no entry splash, no second animation).
    Plain left-clicks to same-site/family/data-wipe links only: modifier,
    middle click, _blank, download, anchors, reduced-motion pass through.
    No JS = links work as normal. */
@@ -106,47 +97,7 @@ html.qs-enter #qs-turn .qt-pen{transform:scaleX(1)}
     if (dest) dest.textContent = d ? ('\u2192 ' + d[0] + ' \u00b7 ' + d[1]) : ('\u2192 ' + url.hostname);
   }
 
-  /* ---- entry reveal: content renders under cover, then 320ms reveal ---- */
-  function reveal() {
-    if (!overlay) { root.classList.remove('qs-enter'); return; }
-    overlay.classList.add('qt-reveal');
-    root.classList.remove('qs-enter');
-    setTimeout(function () { overlay.classList.remove('qt-reveal'); }, 360);
-  }
-  if (root.classList.contains('qs-enter')) {
-    if (reduced.matches || !overlay) {
-      root.classList.remove('qs-enter');
-    } else {
-      var t0 = Date.now(), revealed = false;
-      var go = function () {
-        if (revealed) return;
-        var wait = Math.max(0, 150 - (Date.now() - t0));
-        revealed = true;
-        setTimeout(function () {
-          requestAnimationFrame(function () { requestAnimationFrame(reveal); });
-        }, wait);
-      };
-      var arm = function () {
-        if (root.hasAttribute('data-vox-wait')) {
-          document.addEventListener('vox:ready', go, { once: true });
-          document.addEventListener('vox:first-render', go, { once: true });
-        }
-        var poll = function () {
-          var r = document.getElementById('root');
-          if ((r && r.children.length) || Date.now() - t0 > 800) go();
-          else setTimeout(poll, 30);
-        };
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', poll, { once: true });
-        } else { poll(); }
-        setTimeout(go, 900); /* force reveal cap: never stay covered */
-      };
-      if (document.prerendering) {
-        document.addEventListener('prerenderingchange', arm, { once: true });
-      } else { arm(); }
-    }
-  }
-
+  /* turn-v3: destination shows content directly, no entry splash */
   /* bfcache restore must not come back covered */
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) {
