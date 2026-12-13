@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import {
   MessageSquareWarning,
   Share2,
@@ -7,10 +7,10 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
-  Award,
   Scale,
 } from "lucide-react";
 import { highlightParts } from "../lib/search";
+import { COPY } from "../lib/i18n";
 
 function StatPill({ label, value, barColor }) {
   return (
@@ -20,10 +20,7 @@ function StatPill({ label, value, barColor }) {
         <span className="font-mono font-black text-[var(--ink)]">{value}</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--line-soft)]">
-        <div
-          className={`h-full rounded-full transition-all duration-500 ${barColor}`}
-          style={{ width: `${value}%` }}
-        />
+        <div className={`h-full rounded-full ${barColor}`} style={{ width: `${value}%` }} />
       </div>
     </div>
   );
@@ -46,48 +43,42 @@ function Highlighted({ text, query, active }) {
   );
 }
 
-export default function AuditCard({
+// Folder-tab exhibit card. The delta — the whole joke — is the biggest
+// number on the card, with a bar scaled to the largest |delta| in the
+// dataset. QS rank is struck through in red pen; the Reality rank is
+// stamped in. Memoised: slider drags and mode wipes don't re-render
+// 191 cards (props are primitives + a stable callback).
+function AuditCard({
   uni,
   mode,
   lang = "en",
   compareSelected,
   onToggleCompare,
-  match,
+  matchReason,
+  matchField,
   query,
+  index = 0,
+  maxAbsDelta = 134,
 }) {
+  const t = COPY[lang] || COPY.en;
   const zh = lang === "zh";
   const [expanded, setExpanded] = useState(false);
   const [peekOtherMode, setPeekOtherMode] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const activeMode = peekOtherMode
-    ? mode === "reality"
-      ? "delusion"
-      : "reality"
-    : mode;
-
+  const activeMode = peekOtherMode ? (mode === "reality" ? "delusion" : "reality") : mode;
   const isReality = activeMode === "reality";
   const content = isReality ? uni.reality : uni.delusion;
-  const delta = uni.qsRank - uni.realityRank; // + = snubbed, - = inflated
-  // Pre-written editorial roasts only — there is no user voting or
-  // user commenting on this site anymore (removed Dec 2026: both were
-  // localStorage-only, visible to the poster alone, not real tallies).
-  const allComments = [...(uni.comments || [])];
-  const matchField = match?.field || "";
+  const delta = uni.qsRank - uni.realityRank; // + = robbed, − = inflated
+  // Pre-written editorial roasts only — no voting or user commenting
+  // exists on this site (removed Dec 2026; both were localStorage-only).
+  const allComments = uni.comments || [];
 
-  // Satirical stamp text
   let stampText = zh ? "排名公道" : "FAIR RANK";
   if (delta <= -15) stampText = zh ? `🚨 灌水警報 (${delta})` : `🚨 FRAUD ALERT (${delta})`;
   else if (delta < 0) stampText = zh ? `📉 膨脹 (${delta})` : `📉 INFLATED (${delta})`;
   else if (delta >= 20) stampText = zh ? `🐐 嚴重低估 (+${delta})` : `🐐 ROBBED (+${delta})`;
   else if (delta > 0) stampText = zh ? `📈 被低估 (+${delta})` : `📈 UNDERRATED (+${delta})`;
-
-  const clownPct =
-    delta < 0
-      ? Math.min(99, Math.abs(delta) * 2 + 25)
-      : delta > 20
-        ? Math.min(99, delta + 15)
-        : Math.max(5, 20 - Math.abs(delta));
 
   const handleShare = async () => {
     const rankLine = isReality
@@ -95,8 +86,6 @@ export default function AuditCard({
       : `Delusion #${uni.delusionRank} (QS #${uni.qsRank} / Reality #${uni.realityRank})`;
     const url = `https://qs.wtf/#uni=${uni.id}`;
     const text = `🚨 QS AUDIT: ${uni.name} | ${rankLine} — "${content.headline}"`;
-    // Deep link first: the URL opens straight to this school's card.
-    // Native share sheet when available, clipboard copy as fallback.
     try {
       if (navigator.share) {
         await navigator.share({ title: `qs.wtf — ${uni.name}`, text, url });
@@ -110,7 +99,7 @@ export default function AuditCard({
         throw new Error("no clipboard");
       }
     } catch (err) {
-      if (err?.name === "AbortError") return; // user dismissed the share sheet
+      if (err?.name === "AbortError") return;
       try {
         const ta = document.createElement("textarea");
         ta.value = `${text} | ${url}`;
@@ -129,279 +118,298 @@ export default function AuditCard({
   };
 
   const receiptsId = `receipts-${uni.id}`;
+  const barPct = Math.max(3, Math.round((Math.abs(delta) / maxAbsDelta) * 100));
 
   return (
-    <article
-      id={`uni-${uni.id}`}
-      className="reveal paper-card-sm scroll-mt-24 overflow-hidden transition-shadow hover:shadow-[8px_8px_0_var(--line)]"
-    >
-      {/* Top Dossier Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--line)] bg-[var(--sand-soft)] px-4 py-2.5">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div
-            className={`flex items-baseline gap-1.5 rounded-md border-2 border-[var(--line)] px-3 py-1 font-black ${
-              isReality ? "bg-[var(--gold)] text-[#16130e]" : "bg-[var(--red)] text-white"
-            }`}
-          >
-            <span className="text-[10px] uppercase tracking-wider opacity-80">
-              {isReality ? "REALITY" : "DELUSION"}
+    <div className="reveal" style={{ "--d": `${Math.min(index, 7) * 45}ms` }}>
+      <span className="folder-tab" aria-hidden="true">
+        {t.fileNo} {uni.id.toUpperCase()} · {uni.country} · {t.exhibit} #{uni.realityRank}
+      </span>
+      <article
+        id={`uni-${uni.id}`}
+        data-cursor="card"
+        className="audit-card paper-card-sm scroll-mt-36 overflow-hidden transition-shadow hover:shadow-[8px_8px_0_var(--line)]"
+      >
+        <div className="grid grid-cols-[1fr_auto] lg:grid-cols-[205px_1fr_185px]">
+          {/* Delta — the biggest number on the card */}
+          <div className="order-1 border-b-2 border-dashed border-[var(--line-soft)] p-4 lg:border-b-0 lg:border-r-2">
+            <p className="hud">
+              {delta < 0 ? t.deltaFraud : delta > 0 ? t.deltaRobbed : t.deltaExact}
+            </p>
+            <p
+              className={`delta-mega mt-1 ${
+                delta < 0 ? "text-[var(--red)]" : delta > 0 ? "text-[var(--green)]" : ""
+              }`}
+            >
+              {delta > 0 ? `+${delta}` : delta}
+            </p>
+            <div className="delta-bar-track mt-3" aria-hidden="true">
+              <div
+                className="delta-bar"
+                style={{
+                  width: `${barPct}%`,
+                  background: delta < 0 ? "var(--red)" : "var(--green)",
+                }}
+              />
+            </div>
+            <span
+              className={`mt-3 inline-flex items-center gap-1 rounded border-[3px] border-[var(--red)] px-2 py-0.5 text-[11px] font-black tracking-wide text-[var(--red)] ${
+                delta >= 20 ? "rotate-1" : delta <= -15 ? "-rotate-1" : ""
+              }`}
+            >
+              {delta > 0 ? (
+                <TrendingUp className="h-3.5 w-3.5" />
+              ) : delta < 0 ? (
+                <TrendingDown className="h-3.5 w-3.5" />
+              ) : (
+                <Minus className="h-3.5 w-3.5" />
+              )}
+              {stampText}
             </span>
-            {/* Rank flips with a count-up-style animation on mode switch. */}
-            <span key={activeMode} className="rank-flip text-lg leading-none">
-              #{isReality ? uni.realityRank : uni.delusionRank}
-            </span>
+            {matchReason && (
+              <span className="mt-2 block w-fit rounded-full border-2 border-[var(--gold)] bg-[var(--gold)]/20 px-2 py-0.5 text-[11px] font-black">
+                {matchReason}
+              </span>
+            )}
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper-2)] px-2.5 py-1 text-xs font-bold text-[var(--ink)]">
+          {/* Rank stamp block */}
+          <div className="order-2 flex flex-col items-end justify-center gap-1 border-b-2 border-dashed border-[var(--line-soft)] p-4 text-right lg:order-3 lg:border-b-0 lg:border-l-2">
             {isReality ? (
               <>
-                <span
-                  className={
-                    delta === 0
-                      ? "text-[var(--ink-soft)]"
-                      : "text-[var(--ink-soft)] line-through"
-                  }
-                >
-                  QS #{uni.qsRank}
+                <span className="font-mono text-sm font-bold text-[var(--ink-soft)]">
+                  <span className={delta === 0 ? "" : "qs-struck"}>QS #{uni.qsRank}</span>
+                  <span className="ml-1 text-[10px] uppercase tracking-wider">2025</span>
                 </span>
-                <span>→</span>
-                <span>#{uni.realityRank}</span>
+                <span aria-hidden="true" className="text-lg font-black text-[var(--red)]">
+                  ↓
+                </span>
+                <span
+                  key={activeMode}
+                  className="stamp-in inline-block border-[3.5px] border-[var(--red)] px-3 py-1 font-display text-3xl leading-none text-[var(--red)]"
+                >
+                  #{uni.realityRank}
+                </span>
+                <span className="hud">REALITY</span>
               </>
             ) : (
               <>
-                <Award className="h-3.5 w-3.5 text-[var(--red)]" />
-                <span>
-                  QS Official: #{uni.qsRank} • Reality: #{uni.realityRank}
+                <span className="font-mono text-xs font-bold text-[var(--ink-soft)]">
+                  QS #{uni.qsRank} · Reality #{uni.realityRank}
                 </span>
+                <span
+                  key={activeMode}
+                  className="stamp-in inline-block border-[3.5px] border-[var(--gold)] px-3 py-1 font-display text-3xl leading-none text-[var(--gold)]"
+                >
+                  #{uni.delusionRank}
+                </span>
+                <span className="hud">DELUSION</span>
               </>
             )}
           </div>
 
-          <span className="rounded bg-[var(--line)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--paper)]">
-            {uni.country}
-          </span>
-
-          {match?.reason && (
-            <span className="rounded-full border-2 border-[var(--gold)] bg-[var(--gold)]/20 px-2 py-0.5 text-[11px] font-black text-[var(--ink)]">
-              {match.reason}
-            </span>
-          )}
-        </div>
-
-        <span
-          className={`inline-flex items-center gap-1 rounded border-[3px] border-[var(--red)] px-2.5 py-0.5 text-xs font-black tracking-wide text-[var(--red)] ${
-            delta >= 20 ? "rotate-1" : delta <= -15 ? "-rotate-1" : ""
-          }`}
-        >
-          {delta > 0 ? (
-            <TrendingUp className="h-3.5 w-3.5" />
-          ) : delta < 0 ? (
-            <TrendingDown className="h-3.5 w-3.5" />
-          ) : (
-            <Minus className="h-3.5 w-3.5" />
-          )}
-          {stampText}
-        </span>
-      </div>
-
-      {/* Main Dossier Body */}
-      <div className="p-4">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-lg tracking-tight text-[var(--ink)] sm:text-xl">
-              <Highlighted text={uni.name} query={query} active={matchField === "name" || matchField === "shortName"} />
-            </h3>
-            <span className="rounded-full border-2 border-[var(--line-soft)] bg-[var(--sand-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--ink)]">
-              {content.flair}
-            </span>
-          </div>
-          <div className="font-mono text-[11px] font-bold text-[var(--ink-soft)]">
-            {delta < 0
-              ? `🤡 QS Cap Level: ${clownPct}%`
-              : delta > 20
-                ? `🚨 Snub Severity: ${clownPct}%`
-                : `⚖️ Accuracy: ${100 - clownPct}%`}
-          </div>
-        </div>
-
-        <p className="mb-2 text-sm font-extrabold text-[var(--red-deep)] sm:text-base">
-          &ldquo;
-          <Highlighted
-            text={content.headline}
-            query={query}
-            active={matchField.endsWith("headline")}
-          />
-          &rdquo;
-        </p>
-
-        {uni.honors?.summary && (
-          <div className="mb-2.5 flex items-center gap-2 truncate rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)]">
-            <span className="truncate">{uni.honors.summary}</span>
-          </div>
-        )}
-
-        <div className="mb-3.5 rounded-lg border-l-4 border-[var(--red)] bg-[var(--sand-soft)] p-3 text-sm leading-relaxed text-[var(--ink)]">
-          <span className="mr-1.5 text-[11px] font-black uppercase tracking-wider text-[var(--ink-soft)]">
-            {isReality ? (zh ? "稽核毒舌：" : "AUDIT VERDICT:") : (zh ? "招生簡章吹牛：" : "BROCHURE CLAIM:")}
-          </span>
-          <Highlighted text={isReality ? content.roast : content.pitch} query={query} active={matchField === "reality.roast"} />
-        </div>
-
-        <div className="mb-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {isReality ? (
-            <>
-              <StatPill label={zh ? "學費性價比" : "Tuition ROI"} value={content.metrics.roi} barColor="bg-emerald-500" />
-              <StatPill label={zh ? "研究硬實力" : "Research Rigor"} value={content.metrics.researchRigor} barColor="bg-sky-500" />
-              <StatPill label={zh ? "就業市場" : "Job Market"} value={content.metrics.jobMarket} barColor="bg-amber-500" />
-              <StatPill label={zh ? "身心／天氣" : "Sanity / Weather"} value={content.metrics.mentalHealth} barColor="bg-rose-500" />
-            </>
-          ) : (
-            <>
-              <StatPill label={zh ? "HR 體感" : "HR Vibes"} value={content.metrics.academicRep} barColor="bg-purple-500" />
-              <StatPill label={zh ? "問卷灌水" : "Survey Clout"} value={content.metrics.employerRep} barColor="bg-fuchsia-500" />
-              <StatPill label={zh ? "國際學費大戶" : "Intl Cash Cows"} value={content.metrics.intlRatio} barColor="bg-amber-500" />
-              <StatPill label={zh ? "ESG 報告" : "ESG PDFs"} value={content.metrics.sustainability} barColor="bg-teal-500" />
-            </>
-          )}
-        </div>
-
-        {/* Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[var(--line-soft)] pt-3 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              onClick={() => setExpanded((v) => !v)}
-              aria-expanded={expanded}
-              aria-controls={receiptsId}
-              className="btn-hard !min-h-0 !px-2.5 !py-1 !text-xs"
-            >
-              <MessageSquareWarning className="h-3.5 w-3.5" />
-              <span>{zh ? `實證 & 吐槽 (${allComments.length})` : `Receipts (${allComments.length})`}</span>
-            </button>
-
-            <button
-              onClick={() => setPeekOtherMode((v) => !v)}
-              aria-pressed={peekOtherMode}
-              className="btn-hard !min-h-0 !px-2.5 !py-1 !text-xs"
-            >
-              <Eye className="h-3.5 w-3.5" />
-              <span>
-                {peekOtherMode
-                  ? zh ? "恢復" : "Reset"
-                  : isReality
-                  ? zh ? "看幻覺版" : "See Delusion"
-                  : zh ? "看現實版" : "See Reality"}
+          {/* Body */}
+          <div className="order-3 col-span-2 min-w-0 p-4 lg:order-2 lg:col-span-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-display text-xl tracking-tight sm:text-2xl">
+                <Highlighted
+                  text={uni.name}
+                  query={query}
+                  active={matchField === "name" || matchField === "shortName"}
+                />
+              </h3>
+              <span className="rounded-full border-2 border-[var(--line-soft)] bg-[var(--sand-soft)] px-2.5 py-0.5 text-[11px] font-bold">
+                {content.flair}
               </span>
-            </button>
+            </div>
 
-            <button
-              onClick={() => onToggleCompare(uni)}
-              aria-pressed={compareSelected}
-              className={`btn-hard !min-h-0 !px-2.5 !py-1 !text-xs ${compareSelected ? "!bg-[var(--gold)] !text-[#16130e]" : ""}`}
-            >
-              <Scale className="h-3.5 w-3.5" />
-              <span>{compareSelected ? (zh ? "已選比對 ✓" : "In compare ✓") : (zh ? "比對" : "Compare")}</span>
-            </button>
+            <p className="mt-1.5 text-[15px] font-extrabold text-[var(--red-deep)] sm:text-base">
+              &ldquo;
+              <Highlighted
+                text={content.headline}
+                query={query}
+                active={Boolean(matchField?.endsWith("headline"))}
+              />
+              &rdquo;
+            </p>
 
-            <button
-              onClick={handleShare}
-              className="btn-hard !min-h-0 !px-2.5 !py-1 !text-xs"
-            >
-              {copied ? (
+            <div className="mt-3 rounded-lg border-l-4 border-[var(--red)] bg-[var(--sand-soft)] p-3 text-sm leading-relaxed">
+              <span className="mr-1.5 text-[11px] font-black uppercase tracking-wider text-[var(--ink-soft)]">
+                {isReality ? (zh ? "稽核毒舌：" : "AUDIT VERDICT:") : zh ? "招生簡章吹牛：" : "BROCHURE CLAIM:"}
+              </span>
+              <Highlighted
+                text={isReality ? content.roast : content.pitch}
+                query={query}
+                active={matchField === "reality.roast"}
+              />
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {isReality ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  <span className="text-emerald-600">{zh ? "已複製" : "Copied"}</span>
+                  <StatPill label={zh ? "學費性價比" : "Tuition ROI"} value={content.metrics.roi} barColor="bg-emerald-500" />
+                  <StatPill label={zh ? "研究硬實力" : "Research Rigor"} value={content.metrics.researchRigor} barColor="bg-sky-500" />
+                  <StatPill label={zh ? "就業市場" : "Job Market"} value={content.metrics.jobMarket} barColor="bg-amber-500" />
+                  <StatPill label={zh ? "身心／天氣" : "Sanity / Weather"} value={content.metrics.mentalHealth} barColor="bg-rose-500" />
                 </>
               ) : (
                 <>
-                  <Share2 className="h-3.5 w-3.5" />
-                  <span>{zh ? "分享" : "Share"}</span>
+                  <StatPill label={zh ? "HR 體感" : "HR Vibes"} value={content.metrics.academicRep} barColor="bg-purple-500" />
+                  <StatPill label={zh ? "問卷灌水" : "Survey Clout"} value={content.metrics.employerRep} barColor="bg-fuchsia-500" />
+                  <StatPill label={zh ? "國際學費大戶" : "Intl Cash Cows"} value={content.metrics.intlRatio} barColor="bg-amber-500" />
+                  <StatPill label={zh ? "ESG 報告" : "ESG PDFs"} value={content.metrics.sustainability} barColor="bg-teal-500" />
                 </>
               )}
-            </button>
-          </div>
-        </div>
+            </div>
 
-        {/* Receipts Drawer — keyboard accessible (aria-expanded above). */}
-        {expanded && (
-          <div id={receiptsId} role="region" aria-label={`Receipts for ${uni.name}`} className="mt-3 space-y-3 rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper)] p-3">
-            {uni.honors && (
-              <div className="rounded-lg border-2 border-[var(--gold)] bg-[var(--paper-2)] p-3 text-xs">
-                <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--red-deep)]">
-                  {zh ? "🏛️ 歷史底蘊與硬核實證" : "🏛️ Historical Pedigree & Hard Receipts"}
-                </div>
-                <div className="space-y-1.5 text-[var(--ink)]">
-                  <div>
-                    <span className="font-bold text-[var(--ink-soft)]">
-                      {zh ? "重大獎項：" : "Awards & Medals: "}
-                    </span>
-                    <span>{uni.honors.awards}</span>
-                  </div>
-                  <div>
-                    <span className="font-bold text-[var(--ink-soft)]">
-                      {zh ? "代表校友與貢獻：" : "Notable Alumni / Impact: "}
-                    </span>
-                    <span>{uni.honors.alumni}</span>
-                  </div>
-                  <div>
-                    <span className="font-bold text-[var(--ink-soft)]">
-                      {zh ? "他榜對照：" : "Other Rankings: "}
-                    </span>
-                    <span className="font-semibold text-emerald-700 dark:text-emerald-300">{uni.honors.benchmark}</span>
-                  </div>
-                  {uni.sources?.length > 0 && (
-                    <div>
-                      <span className="font-bold text-[var(--ink-soft)]">
-                        {zh ? "參考來源：" : "Sources: "}
-                      </span>
-                      <span className="space-x-2">
-                        {uni.sources.map((s) => (
-                          <a
-                            key={s.url}
-                            href={s.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-semibold text-[var(--red-deep)] underline underline-offset-2"
-                          >
-                            {s.label}
-                          </a>
-                        ))}
-                      </span>
-                      <span className="block text-[11px] text-[var(--ink-soft)]">
-                        {zh
-                          ? "以上為編輯參考的公開榜單頁面，不是逐校拉取的數據。"
-                          : "Reference benchmark indexes the editors consulted — not per-school data pulls."}
-                      </span>
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t-2 border-[var(--line-soft)] pt-3 text-xs">
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                aria-expanded={expanded}
+                aria-controls={receiptsId}
+                className="btn-hard !min-h-0 !px-3 !py-1 !text-xs"
+              >
+                <MessageSquareWarning className="h-3.5 w-3.5" />
+                <span>{zh ? `實證 & 吐槽 (${allComments.length})` : `Receipts (${allComments.length})`}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPeekOtherMode((v) => !v)}
+                aria-pressed={peekOtherMode}
+                className="btn-hard !min-h-0 !px-3 !py-1 !text-xs"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                <span>
+                  {peekOtherMode
+                    ? zh
+                      ? "恢復"
+                      : "Reset"
+                    : isReality
+                      ? zh
+                        ? "看幻覺版"
+                        : "See Delusion"
+                      : zh
+                        ? "看現實版"
+                        : "See Reality"}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleCompare(uni)}
+                aria-pressed={compareSelected}
+                className={`btn-hard !min-h-0 !px-3 !py-1 !text-xs ${compareSelected ? "!bg-[var(--gold)] !text-[#16130e]" : ""}`}
+              >
+                <Scale className="h-3.5 w-3.5" />
+                <span>{compareSelected ? (zh ? "已選比對 ✓" : "In compare ✓") : zh ? "比對" : "Compare"}</span>
+              </button>
+              <button type="button" onClick={handleShare} className="btn-hard !min-h-0 !px-3 !py-1 !text-xs">
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <span className="text-emerald-600">{zh ? "已複製" : "Copied"}</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-3.5 w-3.5" />
+                    <span>{zh ? "分享" : "Share"}</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {expanded && (
+              <div
+                id={receiptsId}
+                role="region"
+                aria-label={`Receipts for ${uni.name}`}
+                className="mt-3 space-y-3 rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper)] p-3"
+              >
+                {uni.honors && (
+                  <div className="rounded-lg border-2 border-[var(--gold)] bg-[var(--paper-2)] p-3 text-xs">
+                    <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--red-deep)]">
+                      {zh ? "🏛️ 歷史底蘊與硬核實證" : "🏛️ Historical Pedigree & Hard Receipts"}
                     </div>
-                  )}
+                    <div className="space-y-1.5">
+                      <div>
+                        <span className="font-bold text-[var(--ink-soft)]">
+                          {zh ? "重大獎項：" : "Awards & Medals: "}
+                        </span>
+                        <span>{uni.honors.awards}</span>
+                      </div>
+                      <div>
+                        <span className="font-bold text-[var(--ink-soft)]">
+                          {zh ? "代表校友與貢獻：" : "Notable Alumni / Impact: "}
+                        </span>
+                        <span>{uni.honors.alumni}</span>
+                      </div>
+                      <div>
+                        <span className="font-bold text-[var(--ink-soft)]">
+                          {zh ? "他榜對照：" : "Other Rankings: "}
+                        </span>
+                        <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                          {uni.honors.benchmark}
+                        </span>
+                      </div>
+                      {uni.sources?.length > 0 && (
+                        <div>
+                          <span className="font-bold text-[var(--ink-soft)]">
+                            {zh ? "參考來源：" : "Sources: "}
+                          </span>
+                          <span className="space-x-2">
+                            {uni.sources.map((s) => (
+                              <a
+                                key={s.url}
+                                href={s.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="font-semibold text-[var(--red-deep)] underline underline-offset-2"
+                              >
+                                {s.label}
+                              </a>
+                            ))}
+                          </span>
+                          <span className="block text-[11px] text-[var(--ink-soft)]">
+                            {zh
+                              ? "以上為編輯參考的公開榜單頁面，不是逐校拉取的數據。"
+                              : "Reference benchmark indexes the editors consulted — not per-school data pulls."}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--ink-soft)]">
+                    {t.editorialRoasts}
+                  </div>
+                  <div className="space-y-2">
+                    {allComments.map((c) => (
+                      <div
+                        key={c.id}
+                        className="rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper-2)] px-3 py-2 text-xs"
+                      >
+                        <div className="mb-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-soft)]">
+                          <span className="font-bold text-[var(--red-deep)]">{c.author}</span>
+                          {c.flair && (
+                            <span className="rounded bg-[var(--sand-soft)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">
+                              {c.flair}
+                            </span>
+                          )}
+                        </div>
+                        <p>{c.body}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
-
-            <div>
-              <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--ink-soft)]">
-                {zh ? "匿名校內爆料與吐槽" : "Anonymous Campus Receipts & Roasts"}
-              </div>
-              <div className="space-y-2">
-                {allComments.map((c) => (
-                  <div key={c.id} className="rounded-md border-2 border-[var(--line-soft)] bg-[var(--paper-2)] px-3 py-2 text-xs">
-                    <div className="mb-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-soft)]">
-                      <span className="font-bold text-[var(--red-deep)]">{c.author}</span>
-                      {c.flair && (
-                        <span className="rounded bg-[var(--sand-soft)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">
-                          {c.flair}
-                        </span>
-                      )}
-                      <span>•</span>
-                      <span>{c.upvotes} cosigns</span>
-                    </div>
-                    <p className="text-[var(--ink)]">{c.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
-        )}
-      </div>
-    </article>
+        </div>
+      </article>
+    </div>
   );
 }
+
+export default memo(AuditCard);

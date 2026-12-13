@@ -114,6 +114,17 @@ export function MethodologyPage({ lang = "en" }) {
         <p>
           極致諷刺模式：純以論文產量、ESG 永續報告與國際學費大戶比例排榜。論文印表機與學費收割機直衝榜首；規模較小、專精尖端領域的美國頂大則被流放至 #180+。
         </p>
+        <h2>自製排名模擬器（Rig Simulator）</h2>
+        <p>
+          模擬器今次真係會重新排名：四支拉桿嘅權重會正規化，再對 191
+          所學校做加權平均，即時排出你嘅 Top 10。<b>公式係真嘅，分數係本站編輯主觀分，唔係官方數據。</b>
+          每支拉桿秤緊嘅係卡片上已有嘅編輯分公開映射：HR 問卷灌水 =
+          平均（HR 體感、問卷灌水）；國際學費大戶 = 國際學費大戶分；ESG 永續 PDF =
+          ESG 報告分；真實就業與 ROI = 平均（學費性價比、研究硬實力、就業市場）。
+          身心／天氣分唔入公式。你砌出嚟嘅榜唔會影響主榜 Reality Rank——主榜依然係上面講嘅編輯意見，冇公式。
+          面板上嘅「與 QS／現實榜前十重疊」係真計算：你嘅 Top 10 同對方 Top 10 有幾多間重疊。
+          配方可以經 <code>?rig=</code> 連結分享，開連結會還原拉桿位置。
+        </p>
         <h2>分數</h2>
         <p>
           每張卡片的四項指標為 0–100 編輯主觀評分。網站已沒有投票或留言功能（2026 年 12 月取消：兩者都只儲存在瀏覽器本機，僅發佈者自己看得到，不是真正的全站統計）。
@@ -192,6 +203,28 @@ export function MethodologyPage({ lang = "en" }) {
         small, specialised US elites get exiled to the #180s. It is a
         caricature of QS&apos;s incentives, not a claim about any school.
       </p>
+      <h2>The Rig Simulator</h2>
+      <p>
+        The simulator now really re-ranks: the four slider weights are
+        normalised and applied as a weighted average across all 191
+        schools, producing your Top 10 live.{" "}
+        <b>
+          The formula is real; the scores are this site&apos;s subjective
+          editorial scores, not official data.
+        </b>{" "}
+        Each slider weighs a public mapping of the editorial scores
+        already on each card: HR Vibes &amp; Surveys = average(HR Vibes,
+        Survey Clout); Foreign Tuition Whales = Intl Cash Cows score;
+        Sustainability PDFs = ESG PDFs score; Actual Jobs &amp; ROI =
+        average(Tuition ROI, Research Rigor, Job Market). The Sanity /
+        Weather score is not an input. Your rigged list never changes
+        the main Reality Rank — that remains the editorial opinion
+        described above, with no formula. The &ldquo;Top-10 overlap&rdquo;
+        figures are real computations: how many of your Top 10 also sit
+        in the QS Top 10 or our Reality Top 10. Recipes are shareable
+        via a <code>?rig=</code> link, which restores the slider
+        positions on open.
+      </p>
       <h2>Scores on each card</h2>
       <p>
         The four Reality metrics (Tuition ROI, Research Rigor, Job
@@ -222,7 +255,7 @@ export function PrivacyPage({ lang = "en" }) {
           <b>qs.wtf 沒有帳號系統、沒有追蹤像素、也沒有任何伺服器端活動紀錄。</b>本站亦沒有投票或留言功能。本機只會儲存你的語系偏好：
         </p>
         <ul className="list-disc space-y-1 pl-5">
-          <li>語系偏好儲存在 <code>qswtf_lang</code>，比對選取與模擬器設定則於重新整理後重置。</li>
+          <li>語系偏好儲存在 <code>qswtf_lang</code>；比對選取重新整理後重置，模擬器配方只存在於你分享嘅 <code>?rig=</code> 連結入面，唔會儲存喺本站。</li>
         </ul>
         <p>清除瀏覽器網站資料即可一次清空，本站不載入任何第三方字型或追蹤腳本。</p>
       </PageShell>
@@ -242,8 +275,10 @@ export function PrivacyPage({ lang = "en" }) {
           <code>qswtf_lang</code>).
         </li>
         <li>
-          Your compare picks and simulator settings are not stored at
-          all — refresh and they&apos;re gone.
+          Your compare picks are not stored at all — refresh and
+          they&apos;re gone. A simulator recipe lives only inside a{" "}
+          <code>?rig=</code> link you choose to share; it is never
+          stored by this site.
         </li>
       </ul>
       <p>

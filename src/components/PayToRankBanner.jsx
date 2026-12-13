@@ -77,23 +77,27 @@ const CONTENT = {
 export default function PayToRankBanner({ lang = "en" }) {
   const [bought, setBought] = useState(false);
   const t = CONTENT[lang] || CONTENT.en;
+  const letters = ["A", "B", "C", "D"];
 
   return (
-    <section className="paper-card p-4 sm:p-5">
-      <div className="mb-4 flex flex-col justify-between gap-3 border-b border-white/10 pb-3 sm:flex-row sm:items-center">
-        <div>
-          <div className="mb-1 inline-flex items-center gap-1.5 rounded border-2 border-[var(--red)] bg-[var(--paper-2)] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[var(--red)]">
-            <Building2 className="h-3 w-3" />
-            <span>{t.tag}</span>
+    <section aria-label={t.title}>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <span className="sec-stamp" aria-hidden="true">
+            04
+          </span>
+          <div>
+            <p className="hud !text-[var(--red)]">{t.tag}</p>
+            <h2 className="font-display max-w-3xl text-[clamp(26px,4.2vw,48px)] leading-tight">
+              {t.title}
+            </h2>
           </div>
-          <h2 className="font-display text-base font-black text-[var(--ink)] sm:text-lg">
-            {t.title}
-          </h2>
         </div>
-
         <button
+          type="button"
           onClick={() => setBought((v) => !v)}
-          className={`btn-hard shrink-0 !text-xs ${bought ? "" : "btn-red"}`}
+          aria-pressed={bought}
+          className={`btn-hard shrink-0 !text-sm ${bought ? "btn-gold" : "btn-red"}`}
         >
           {bought ? (
             <>
@@ -110,28 +114,51 @@ export default function PayToRankBanner({ lang = "en" }) {
       </div>
 
       {bought && (
-        <div className="mb-4 rounded-lg border-2 border-emerald-600 bg-emerald-500/10 p-3 text-xs text-[var(--ink)]">
+        <div className="mt-5 rounded-lg border-[3px] border-emerald-600 bg-emerald-500/10 p-4 text-sm">
           <strong>{t.receiptPrefix}</strong> {t.receiptBody}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {t.flaws.map((f) => {
+      {/* Stacking exhibits: each flaw pins and the next slides over it. */}
+      <div className="mt-6 space-y-5 pb-2">
+        {t.flaws.map((f, i) => {
           const Icon = f.icon;
           return (
-            <div key={f.title} className="paper-card-sm p-3">
-              <div className="mb-1.5 flex items-center justify-between gap-1">
-                <Icon className="h-4 w-4 shrink-0" />
-                <span className="rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black text-[var(--red)]">
-                  {f.badge}
-                </span>
+            <article
+              key={f.title}
+              className="exhibit-card paper-card overflow-hidden"
+              style={{ "--stack": i }}
+            >
+              <div className="grid sm:grid-cols-[150px_1fr]">
+                <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--line)] bg-[var(--sand-soft)] px-5 py-4 sm:flex-col sm:items-start sm:justify-center sm:border-b-0 sm:border-r-[3px]">
+                  <span className="hud !text-[var(--red)]">
+                    {lang === "zh" ? "證物" : "EXHIBIT"}
+                  </span>
+                  <span className="font-display text-6xl leading-none text-[var(--red)] sm:text-7xl">
+                    {letters[i]}
+                  </span>
+                  <span className="rounded border-2 border-[var(--red)] px-1.5 py-0.5 text-[10px] font-black text-[var(--red)]">
+                    {f.badge}
+                  </span>
+                </div>
+                <div className="p-5 sm:p-6">
+                  <h3 className="font-display flex items-start gap-2 text-xl leading-tight sm:text-2xl">
+                    <Icon className="mt-1 h-5 w-5 shrink-0 text-[var(--red-deep)]" aria-hidden="true" />
+                    {f.title}
+                  </h3>
+                  <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[var(--ink-soft)]">
+                    {f.body}
+                  </p>
+                </div>
               </div>
-              <h3 className="mb-1 text-xs font-black text-[var(--ink)]">{f.title}</h3>
-              <p className="text-[11px] leading-relaxed text-[var(--ink-soft)]">{f.body}</p>
-            </div>
+            </article>
           );
         })}
       </div>
+      <p className="hud mt-3 flex items-center gap-1.5">
+        <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+        {t.tag}
+      </p>
     </section>
   );
 }

@@ -1,0 +1,137 @@
+import { memo, useMemo, useState } from "react";
+import { COPY } from "../lib/i18n";
+
+// Footer exhibit: guess the delta. One random school, QS rank shown,
+// you guess (QS − Reality), we stamp the answer. No score, no
+// leaderboard, nothing stored — a guess, a stamp, done.
+function pick(universities, excludeId) {
+  let uni = universities[Math.floor(Math.random() * universities.length)];
+  if (universities.length > 1) {
+    while (uni.id === excludeId) {
+      uni = universities[Math.floor(Math.random() * universities.length)];
+    }
+  }
+  return uni;
+}
+
+function FooterGame({ universities, lang }) {
+  const t = COPY[lang] || COPY.en;
+  const [uniId, setUniId] = useState(() => pick(universities, null).id);
+  const [guess, setGuess] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const uni = useMemo(
+    () => universities.find((u) => u.id === uniId) || universities[0],
+    [universities, uniId],
+  );
+  const delta = uni.qsRank - uni.realityRank;
+  const off = Math.abs(guess - delta);
+  const verdict =
+    off <= 5 ? t.gameVerdictClose : off <= 25 ? t.gameVerdictMid : t.gameVerdictFar;
+
+  const again = () => {
+    setUniId(pick(universities, uniId).id);
+    setGuess(0);
+    setRevealed(false);
+  };
+
+  return (
+    <section className="relative overflow-hidden border-t-[3px] border-[var(--line)]">
+      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-10">
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+          <div>
+            <div className="flex items-center gap-4">
+              <span className="sec-stamp" aria-hidden="true">
+                06
+              </span>
+              <div>
+                <p className="hud !text-[var(--red)]">{t.gameKicker}</p>
+                <h2 className="font-display text-[clamp(28px,4.6vw,52px)] leading-tight">
+                  {t.gameTitle}
+                </h2>
+              </div>
+            </div>
+            <p className="mt-3 max-w-xl text-sm font-medium text-[var(--ink-soft)]">{t.gameSub}</p>
+
+            <div className="paper-card-sm mt-5 max-w-xl p-5">
+              <p className="font-display text-2xl leading-tight">
+                {uni.name}{" "}
+                <span className="font-mono text-base font-black text-[var(--ink-soft)]">
+                  QS #{uni.qsRank} (2025)
+                </span>
+              </p>
+              <label htmlFor="delta-guess" className="mt-4 block text-sm font-black">
+                {t.gameGuess}:{" "}
+                <span className="font-mono text-lg text-[var(--red-deep)]">
+                  {guess > 0 ? `+${guess}` : guess}
+                </span>
+              </label>
+              <input
+                id="delta-guess"
+                type="range"
+                min={-120}
+                max={140}
+                step={1}
+                value={guess}
+                disabled={revealed}
+                onChange={(e) => setGuess(Number(e.target.value))}
+                className="qs-range"
+              />
+              <div className="flex justify-between font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                <span>−120</span>
+                <span>0</span>
+                <span>+140</span>
+              </div>
+              {!revealed ? (
+                <button
+                  type="button"
+                  onClick={() => setRevealed(true)}
+                  className="btn-hard btn-red mt-4 !text-sm"
+                >
+                  {t.gameReveal}
+                </button>
+              ) : (
+                <div className="mt-4">
+                  <p className="text-sm font-bold leading-relaxed">
+                    {t.gameResult({
+                      name: uni.shortName,
+                      qs: uni.qsRank,
+                      reality: uni.realityRank,
+                      delta,
+                      off,
+                    })}{" "}
+                    {verdict}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" onClick={again} className="btn-hard !text-sm">
+                      {t.gameAgain}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        window.location.hash = `uni=${uni.id}`;
+                      }}
+                      className="btn-hard btn-gold !text-sm"
+                    >
+                      {t.gameOpen}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mx-auto text-center lg:mx-0">
+            <div className={`stamp ${revealed ? "slam" : ""} !rotate-[-6deg]`}>
+              <span className="small">{t.stampTop}</span>
+              <span className="big">{revealed ? (delta > 0 ? `+${delta}` : delta) : "?"}</span>
+              <span className="small">{t.auditComplete}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="audit-tape" aria-hidden="true" />
+    </section>
+  );
+}
+
+export default memo(FooterGame);
