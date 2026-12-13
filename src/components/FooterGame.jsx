@@ -27,6 +27,15 @@ function FooterGame({ universities, lang }) {
   const off = Math.abs(guess - delta);
   const verdict =
     off <= 5 ? t.gameVerdictClose : off <= 25 ? t.gameVerdictMid : t.gameVerdictFar;
+  const stats = useMemo(() => {
+    const deltas = universities.map((u) => u.qsRank - u.realityRank);
+    const abs = [...deltas].map(Math.abs).sort((a, b) => a - b);
+    return {
+      medianAbs: abs[Math.floor(abs.length / 2)],
+      inflated: deltas.filter((d) => d < 0).length,
+      robbed: deltas.filter((d) => d > 0).length,
+    };
+  }, [universities]);
 
   const again = () => {
     setUniId(pick(universities, uniId).id);
@@ -37,7 +46,7 @@ function FooterGame({ universities, lang }) {
   return (
     <section className="relative overflow-hidden border-t-[3px] border-[var(--line)]">
       <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-10">
-        <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+        <div className="grid items-stretch gap-6 lg:grid-cols-[1.35fr_1fr]">
           <div>
             <div className="flex items-center gap-4">
               <span className="sec-stamp" aria-hidden="true">
@@ -50,9 +59,9 @@ function FooterGame({ universities, lang }) {
                 </h2>
               </div>
             </div>
-            <p className="mt-3 max-w-xl text-sm font-medium text-[var(--ink-soft)]">{t.gameSub}</p>
+            <p className="mt-3 text-sm font-medium text-[var(--ink-soft)]">{t.gameSub}</p>
 
-            <div className="paper-card-sm mt-5 max-w-xl p-5">
+            <div className="paper-card-sm mt-5 p-5">
               <p className="font-display text-2xl leading-tight">
                 {uni.name}{" "}
                 <span className="font-mono text-base font-black text-[var(--ink-soft)]">
@@ -120,12 +129,44 @@ function FooterGame({ universities, lang }) {
             </div>
           </div>
 
-          <div className="mx-auto text-center lg:mx-0">
-            <div className={`stamp ${revealed ? "slam" : ""} !rotate-[-6deg]`}>
-              <span className="small">{t.stampTop}</span>
-              <span className="big">{revealed ? (delta > 0 ? `+${delta}` : delta) : "?"}</span>
-              <span className="small">{t.auditComplete}</span>
+          <div className="paper-card-sm flex flex-col justify-between gap-5 p-5 lg:mt-[104px]">
+            <div className="text-center">
+              <div className={`stamp ${revealed ? "slam" : ""} !rotate-[-6deg]`}>
+                <span className="small">{t.stampTop}</span>
+                <span className="big">{revealed ? (delta > 0 ? `+${delta}` : delta) : "?"}</span>
+                <span className="small">{t.auditComplete}</span>
+              </div>
             </div>
+            <div>
+              <p className="hud !text-[var(--red)]">{t.gameHowTitle}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-soft)]">
+                {t.gameHowBody}
+              </p>
+            </div>
+            <dl className="grid grid-cols-3 divide-x-2 divide-[var(--line-soft)] border-t-2 border-dashed border-[var(--line-soft)] pt-4 text-center">
+              <div className="px-2">
+                <dd className="font-display text-3xl leading-none">±{stats.medianAbs}</dd>
+                <dt className="mt-1 text-[11px] font-bold leading-snug text-[var(--ink-soft)]">
+                  {t.gameMedian}
+                </dt>
+              </div>
+              <div className="px-2">
+                <dd className="font-display text-3xl leading-none text-[var(--red)]">
+                  {stats.inflated}
+                </dd>
+                <dt className="mt-1 text-[11px] font-bold leading-snug text-[var(--ink-soft)]">
+                  {t.gameInflatedShare}
+                </dt>
+              </div>
+              <div className="px-2">
+                <dd className="font-display text-3xl leading-none text-[var(--green)]">
+                  {stats.robbed}
+                </dd>
+                <dt className="mt-1 text-[11px] font-bold leading-snug text-[var(--ink-soft)]">
+                  {t.gameRobbedShare}
+                </dt>
+              </div>
+            </dl>
           </div>
         </div>
       </div>

@@ -29,16 +29,37 @@ export default function SimulatorFX({ weights, overlapQs = 0, lang = "en" }) {
   const t = FX_COPY[lang] || FX_COPY.en;
   const surveyOn = weights.vibes >= 70;
   const [survey, setSurvey] = useState(null); // null | "ask" | "thanks"
+  const [dismissed, setDismissed] = useState(false);
+  // Only haunt the simulator section itself — never cover exhibits or
+  // dossier cards further down the page.
+  const [rigVisible, setRigVisible] = useState(true);
+  useEffect(() => {
+    const el = document.getElementById("rig");
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => setRigVisible(entries.some((e) => e.isIntersecting)),
+      { rootMargin: "-15% 0px -15% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (!surveyOn) return;
-    const first = setTimeout(() => setSurvey((s) => s || "ask"), 1500);
-    const loop = setInterval(() => setSurvey((s) => s || "ask"), 20000);
+    if (!surveyOn || dismissed) return;
+    const first = setTimeout(() => setSurvey((s) => s || "ask"), 5000);
+    const loop = setInterval(() => setSurvey((s) => s || "ask"), 30000);
     return () => {
       clearTimeout(first);
       clearInterval(loop);
     };
-  }, [surveyOn]);
+  }, [surveyOn, dismissed]);
+
+  // Unanswered survey auto-dismisses instead of camping on content.
+  useEffect(() => {
+    if (survey !== "ask") return;
+    const id = setTimeout(() => setSurvey(null), 9000);
+    return () => clearTimeout(id);
+  }, [survey]);
 
   const answerSurvey = useCallback(() => {
     setSurvey("thanks");
@@ -53,7 +74,7 @@ export default function SimulatorFX({ weights, overlapQs = 0, lang = "en" }) {
     wasCritical.current = crit;
   }, [overlapQs]);
 
-  const shownSurvey = surveyOn ? survey : null;
+  const shownSurvey = surveyOn && rigVisible && !dismissed ? survey : null;
   if (!shownSurvey && overlapQs < 9) return null;
 
   return (
@@ -70,12 +91,25 @@ export default function SimulatorFX({ weights, overlapQs = 0, lang = "en" }) {
         </div>
       )}
       {shownSurvey && (
-        <div className="fx-toast fixed bottom-24 left-4 z-40 w-72 max-w-[calc(100vw-2rem)] rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-3 text-xs shadow-[4px_4px_0_var(--line)] sm:bottom-4">
+        <div className="fx-toast fixed bottom-28 left-3 z-40 w-60 max-w-[calc(100vw-6.5rem)] rounded-lg border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-2.5 text-[11px] shadow-[4px_4px_0_var(--line)] sm:bottom-4">
           {shownSurvey === "ask" ? (
             <>
-              <div className="mb-1 font-black text-[var(--red-deep)]">{t.surveyTitle}</div>
+              <div className="mb-1 flex items-start justify-between gap-2 font-black text-[var(--red-deep)]">
+                <span>{t.surveyTitle}</span>
+                <button
+                  type="button"
+                  aria-label="Dismiss"
+                  onClick={() => {
+                    setDismissed(true);
+                    setSurvey(null);
+                  }}
+                  className="shrink-0 px-1 text-sm leading-none text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                >
+                  ×
+                </button>
+              </div>
               <p className="mb-2 text-[var(--ink)]">{t.surveyBody}</p>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 <button type="button" onClick={answerSurvey} className="btn-hard !min-h-0 !py-1 !text-[11px]">
                   {t.surveyA}
                 </button>

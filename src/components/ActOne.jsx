@@ -66,7 +66,7 @@ function ActOne({ universities, lang }) {
             </div>
           </div>
 
-          <div className="paper-card relative mt-6 p-5 sm:p-8">
+          <div className="paper-card relative mt-6 p-5 sm:px-8 sm:py-6">
             <p className="hud border-b-2 border-dashed border-[var(--line-soft)] pb-3">
               {t.act1PaperTitle}
             </p>
@@ -76,7 +76,7 @@ function ActOne({ universities, lang }) {
                 return (
                   <li
                     key={u.id}
-                    className="act1-row flex flex-wrap items-center gap-x-5 gap-y-2 py-5 sm:py-7"
+                    className="act1-row flex flex-wrap items-center gap-x-5 gap-y-2 py-4 sm:py-5"
                     style={{ "--p": `var(--p${i})` }}
                   >
                     <span className="font-display text-[clamp(34px,6vw,72px)] leading-none">
@@ -104,18 +104,17 @@ function ActOne({ universities, lang }) {
                 );
               })}
             </ol>
-            <div
-              className="act1-final-stamp pointer-events-none absolute -right-2 top-10 sm:right-8"
-              aria-hidden="true"
-            >
-              <div className="stamp !rotate-0">
-                <span className="small">{t.act1StampTop}</span>
-                <span className="big">{t.act1StampBig}</span>
-                <span className="small">{t.act1StampBottom}</span>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-dashed border-[var(--line-soft)] pt-4">
+              <p className="max-w-md text-sm font-bold text-[var(--ink-soft)]">{t.act1Scroll}</p>
+              <div className="act1-final-stamp pointer-events-none shrink-0" aria-hidden="true">
+                <div className="stamp !rotate-0">
+                  <span className="small">{t.act1StampTop}</span>
+                  <span className="big">{t.act1StampBig}</span>
+                  <span className="small">{t.act1StampBottom}</span>
+                </div>
               </div>
             </div>
           </div>
-          <p className="mt-4 text-sm font-bold text-[var(--ink-soft)]">{t.act1Scroll}</p>
         </div>
       </div>
     </section>

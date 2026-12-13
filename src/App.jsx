@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import { useState, useMemo, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import {
   Search,
   Trophy,
@@ -36,6 +36,14 @@ const matchesRegion = (u, region) =>
 // Largest |QS − Reality| in the dataset — scales every card's delta bar.
 const MAX_ABS_DELTA = Math.max(...UNIVERSITIES.map((u) => Math.abs(u.qsRank - u.realityRank)));
 
+// Deep link present at load? Resolve it before first paint so the
+// dossier card is already rendered and scrolled to — no hero flash.
+const INITIAL_DEEP_LINK = (() => {
+  const m = window.location.hash.match(/^#uni=([a-z0-9_-]+)/i);
+  if (!m) return null;
+  return UNIVERSITIES.find((u) => u.id === m[1].toLowerCase()) || null;
+})();
+
 function useHashRoute() {
   const read = () => {
     const h = window.location.hash.replace(/^#\/?/, "");
@@ -69,15 +77,15 @@ export default function App() {
   const wipeTimers = useRef([]);
   const [sortBy, setSortBy] = useState("rank"); // "rank" | "frauds" | "snubs"
   const [region, setRegion] = useState("All");
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [search, setSearch] = useState(INITIAL_DEEP_LINK?.shortName || "");
+  const [debouncedSearch, setDebouncedSearch] = useState(INITIAL_DEEP_LINK?.shortName || "");
   const [visibleCount, setVisibleCount] = useState(15);
   const [compareIds, setCompareIds] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const route = useHashRoute();
-  const [deepLinkId, setDeepLinkId] = useState(null);
-  const [arrivedViaDeepLink, setArrivedViaDeepLink] = useState(() =>
-    window.location.hash.startsWith("#uni="),
+  const [deepLinkId, setDeepLinkId] = useState(INITIAL_DEEP_LINK?.id || null);
+  const [arrivedViaDeepLink, setArrivedViaDeepLink] = useState(
+    Boolean(INITIAL_DEEP_LINK),
   );
 
   // Mode switch as a full-screen wipe reveal, not a tab swap: the new
@@ -118,6 +126,7 @@ export default function App() {
       setArrivedViaDeepLink(true);
       setRegion("All");
       setSearch(uni.shortName);
+      setDebouncedSearch(uni.shortName);
       setVisibleCount(15);
       setDeepLinkId(uni.id);
     };
@@ -129,7 +138,7 @@ export default function App() {
   // Scroll once per deep link — don't yank the user back to the card
   // if they later clear the filter and browse the full list.
   const deepLinkScrolledRef = useRef(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!deepLinkId || deepLinkScrolledRef.current === deepLinkId) return;
     const el = document.getElementById(`uni-${deepLinkId}`);
     if (!el) return;
@@ -138,7 +147,7 @@ export default function App() {
       behavior:
         firstLanding ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
+          ? "instant"
           : "smooth",
       block: "start",
     });
@@ -225,16 +234,16 @@ export default function App() {
           }
         });
       },
-      { rootMargin: "0px 0px -40px 0px" },
+      { rootMargin: "0px 0px 240px 0px" },
     );
     els.forEach((el) => io.observe(el));
     const fallback = setTimeout(() => {
       document.querySelectorAll(".reveal:not(.in)").forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight + 200) {
+        if (el.getBoundingClientRect().top < window.innerHeight + 240) {
           el.classList.add("in");
         }
       });
-    }, 900);
+    }, 350);
     return () => {
       io.disconnect();
       clearTimeout(fallback);
@@ -373,7 +382,7 @@ export default function App() {
             </div>
           </a>
 
-          <div className="hidden max-w-sm flex-1 md:block">{searchInput("search-desktop", "")}</div>
+          <div className="hidden max-w-md flex-1 md:block">{searchInput("search-desktop", "")}</div>
 
           <div
             className="flex shrink-0 items-center rounded-full border-[2.5px] border-[var(--line)] bg-[var(--paper-2)] p-0.5 sm:order-2"

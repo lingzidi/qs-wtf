@@ -44,7 +44,7 @@ function HallOfShame({ universities, lang }) {
                 onClick={() => {
                   window.location.hash = `uni=${uni.id}`;
                 }}
-                className="hall-card paper-card relative p-5 text-left"
+                className="hall-card paper-card relative flex h-full w-full flex-col p-5 text-left"
                 aria-label={`${uni.name}: QS #${uni.qsRank} → Reality #${uni.realityRank}`}
               >
                 <span className="hud !text-[var(--red)]">
@@ -56,6 +56,9 @@ function HallOfShame({ universities, lang }) {
                 <span className="font-display mt-1 block text-2xl leading-tight">
                   {uni.shortName}
                 </span>
+                <span className="block truncate text-[12px] font-bold text-[var(--ink-soft)]">
+                  {uni.name} · {uni.country}
+                </span>
                 <span className="delta-mega mt-2 block text-[var(--red)]">
                   {delta > 0 ? `+${delta}` : delta}
                 </span>
@@ -64,6 +67,20 @@ function HallOfShame({ universities, lang }) {
                 </span>
                 <span className="mt-2 block text-[13px] leading-snug text-[var(--ink-soft)]">
                   {copy.quip}
+                </span>
+                <span className="mt-3 grid grid-cols-3 gap-1.5 font-mono text-[10px] font-black uppercase tracking-wide">
+                  <span className="border-2 border-[var(--line-soft)] px-1.5 py-1 text-center">
+                    ROI {uni.reality.metrics.roi}
+                  </span>
+                  <span className="border-2 border-[var(--line-soft)] px-1.5 py-1 text-center">
+                    {lang === "zh" ? "研究" : "Rigor"} {uni.reality.metrics.researchRigor}
+                  </span>
+                  <span className="border-2 border-[var(--line-soft)] px-1.5 py-1 text-center">
+                    {lang === "zh" ? "就業" : "Jobs"} {uni.reality.metrics.jobMarket}
+                  </span>
+                </span>
+                <span className="mt-auto block pt-3 text-[12px] font-black text-[var(--red-deep)] underline underline-offset-4">
+                  {lang === "zh" ? "開卷宗 →" : "Open dossier →"}
                 </span>
               </button>
             );

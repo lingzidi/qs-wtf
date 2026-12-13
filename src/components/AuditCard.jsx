@@ -121,7 +121,7 @@ function AuditCard({
   const barPct = Math.max(3, Math.round((Math.abs(delta) / maxAbsDelta) * 100));
 
   return (
-    <div className="reveal" style={{ "--d": `${Math.min(index, 7) * 45}ms` }}>
+    <div className={query ? "reveal in" : "reveal"} style={{ "--d": `${Math.min(index, 7) * 45}ms` }}>
       <span className="folder-tab" aria-hidden="true">
         {t.fileNo} {uni.id.toUpperCase()} · {uni.country} · {t.exhibit} #{uni.realityRank}
       </span>
@@ -132,7 +132,7 @@ function AuditCard({
       >
         <div className="grid grid-cols-[1fr_auto] lg:grid-cols-[205px_1fr_185px]">
           {/* Delta — the biggest number on the card */}
-          <div className="order-1 border-b-2 border-dashed border-[var(--line-soft)] p-4 lg:border-b-0 lg:border-r-2">
+          <div className="order-1 flex flex-col border-b-2 border-dashed border-[var(--line-soft)] p-4 lg:border-b-0 lg:border-r-2">
             <p className="hud">
               {delta < 0 ? t.deltaFraud : delta > 0 ? t.deltaRobbed : t.deltaExact}
             </p>
@@ -171,10 +171,13 @@ function AuditCard({
                 {matchReason}
               </span>
             )}
+            <span className="mt-auto block pt-3 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)]">
+              {uni.country} · {uni.region}
+            </span>
           </div>
 
           {/* Rank stamp block */}
-          <div className="order-2 flex flex-col items-end justify-center gap-1 border-b-2 border-dashed border-[var(--line-soft)] p-4 text-right lg:order-3 lg:border-b-0 lg:border-l-2">
+          <div className="order-2 flex flex-col items-end justify-between gap-1 border-b-2 border-dashed border-[var(--line-soft)] p-4 text-right lg:order-3 lg:border-b-0 lg:border-l-2">
             {isReality ? (
               <>
                 <span className="font-mono text-sm font-bold text-[var(--ink-soft)]">
@@ -191,6 +194,9 @@ function AuditCard({
                   #{uni.realityRank}
                 </span>
                 <span className="hud">REALITY</span>
+                <span className="font-mono text-[11px] font-black text-[var(--ink-soft)]">
+                  QS #{uni.qsRank} → #{uni.realityRank}
+                </span>
               </>
             ) : (
               <>
@@ -204,6 +210,9 @@ function AuditCard({
                   #{uni.delusionRank}
                 </span>
                 <span className="hud">DELUSION</span>
+                <span className="font-mono text-[11px] font-black text-[var(--ink-soft)]">
+                  QS #{uni.qsRank} → #{uni.realityRank}
+                </span>
               </>
             )}
           </div>

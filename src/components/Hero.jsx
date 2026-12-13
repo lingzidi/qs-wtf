@@ -69,6 +69,8 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
       inflated: deltas.filter((d) => d < 0).length,
       robbedCount: deltas.filter((d) => d > 0).length,
       exact: deltas.filter((d) => d === 0).length,
+      regions: new Set(universities.map((u) => u.region)).size,
+      countries: new Set(universities.map((u) => u.country)).size,
     };
   }, [universities]);
 
@@ -158,7 +160,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
                     <span
                       key={deg}
                       className="burst-line"
-                      style={{ transform: `rotate(${deg}deg) translateX(58px)` }}
+                      style={{ transform: `rotate(${deg}deg) translateX(50px)` }}
                       aria-hidden="true"
                     />
                   ))}
@@ -174,7 +176,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
                   <button
                     type="button"
                     onClick={() => setPopped(false)}
-                    className="mt-5 text-[12px] font-black text-[var(--red-deep)] underline underline-offset-4"
+                    className="relative z-10 mt-6 rounded-full bg-[var(--paper)] px-3 py-1 text-[12px] font-black text-[var(--red-deep)] underline underline-offset-4"
                   >
                     🎈 {t.balloonReinflate}
                   </button>
@@ -194,6 +196,10 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
           <div>
             <div className="num">{universities.length}</div>
             <div className="lab">{t.hudAudited(universities.length)} · Reality 1–{universities.length}</div>
+            <div className="lab font-mono !text-[11px] font-bold uppercase tracking-wider">
+              QS 2025 · {stats.countries} {lang === "zh" ? "個國家/地區" : "countries"} · {stats.regions}{" "}
+              {lang === "zh" ? "大區" : "regions"}
+            </div>
           </div>
           <div>
             <button type="button" className="hud !text-left" onClick={() => jump(stats.fraud.id)}>
@@ -202,6 +208,9 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
               </span>
               <span className="lab block normal-case tracking-normal">
                 {t.hudInflation}: QS #{stats.fraud.qsRank} → Reality #{stats.fraud.realityRank}
+              </span>
+              <span className="lab block truncate normal-case tracking-normal">
+                {stats.fraud.name} · {stats.fraud.country}
               </span>
             </button>
           </div>
@@ -213,12 +222,16 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
               <span className="lab block normal-case tracking-normal">
                 {t.hudRobbed}: QS #{stats.robbed.qsRank} → Reality #{stats.robbed.realityRank}
               </span>
+              <span className="lab block truncate normal-case tracking-normal">
+                {stats.robbed.name} · {stats.robbed.country}
+              </span>
             </button>
           </div>
           <div>
             <div className="num">±{stats.medianAbs}</div>
-            <div className="lab">
-              {t.hudMedian} · {t.ledgerInflated(stats.inflated)} · {t.ledgerRobbed(stats.robbedCount)} ·{" "}
+            <div className="lab">{t.hudMedian}</div>
+            <div className="lab font-mono !text-[11px] font-bold uppercase tracking-wider">
+              {t.ledgerInflated(stats.inflated)} · {t.ledgerRobbed(stats.robbedCount)} ·{" "}
               {t.hudExact(stats.exact)}
             </div>
           </div>

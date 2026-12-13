@@ -64,6 +64,7 @@ function RigSimulator({ universities, lang }) {
   const [collapsed, setCollapsed] = useState(false);
   const [copied, setCopied] = useState(false);
   const tweenRef = useRef(0);
+  const dirtyRef = useRef(false); // user has changed the recipe
 
   const result = useMemo(
     () => computeRigged(universities, weights),
@@ -74,6 +75,7 @@ function RigSimulator({ universities, lang }) {
   // Keep ?rig= in sync (debounced, replaceState — no history spam,
   // hash deep links untouched).
   useEffect(() => {
+    if (!dirtyRef.current) return; // never add a default ?rig= uninvited
     const id = setTimeout(() => {
       const url = new URL(window.location.href);
       url.searchParams.set("rig", formatRigParam(weights));
@@ -84,6 +86,7 @@ function RigSimulator({ universities, lang }) {
 
   const applyPreset = useCallback(
     (key) => {
+      dirtyRef.current = true;
       setActivePreset(key);
       const target = SIM_PRESETS[key];
       cancelAnimationFrame(tweenRef.current);
@@ -110,6 +113,7 @@ function RigSimulator({ universities, lang }) {
   useEffect(() => () => cancelAnimationFrame(tweenRef.current), []);
 
   const handleSlider = (key, value) => {
+    dirtyRef.current = true;
     cancelAnimationFrame(tweenRef.current);
     setActivePreset(null);
     setWeights((w) => ({ ...w, [key]: value }));
@@ -118,6 +122,8 @@ function RigSimulator({ universities, lang }) {
   // FLIP: only the 10 visible rows animate between positions.
   const rowEls = useRef(new Map());
   const prevTops = useRef(new Map());
+  const lastFlipAt = useRef(0);
+  const flipTimers = useRef([]);
   useLayoutEffect(() => {
     const els = rowEls.current;
     const next = new Map();
@@ -125,24 +131,54 @@ function RigSimulator({ universities, lang }) {
       if (el) next.set(id, el.offsetTop);
     });
     const prev = prevTops.current;
+    const now = performance.now();
+    const rapid = now - lastFlipAt.current < 140;
+    lastFlipAt.current = now;
+    // During a preset tween or slider drag the result changes every
+    // frame; FLIP-ing each frame stacked rows half over each other.
+    // Rapid updates just reorder cleanly; a settled change animates.
     if (
       prev.size &&
+      !rapid &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
+      flipTimers.current.forEach(clearTimeout);
+      flipTimers.current = [];
       els.forEach((el, id) => {
-        if (!el || !prev.has(id)) return;
+        if (!el) return;
+        el.style.transition = "none";
+        el.style.transform = "";
+        el.style.zIndex = "";
+        if (!prev.has(id)) {
+          // Entering the Top 10: fade/slide in, never half-clipped.
+          el.style.opacity = "0";
+          el.style.transform = "translateY(8px)";
+          requestAnimationFrame(() => {
+            el.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+            el.style.opacity = "";
+            el.style.transform = "";
+          });
+          flipTimers.current.push(
+            setTimeout(() => {
+              el.style.transition = "";
+            }, 340),
+          );
+          return;
+        }
         const dy = prev.get(id) - next.get(id);
         if (!dy) return;
-        el.style.transition = "none";
         el.style.transform = `translateY(${dy}px)`;
-        el.style.zIndex = "2";
+        el.style.zIndex = dy > 0 ? "3" : "2";
         requestAnimationFrame(() => {
-          el.style.transition = "transform 0.45s cubic-bezier(0.2, 1.2, 0.4, 1)";
+          el.style.transition = "transform 0.38s cubic-bezier(0.25, 0.8, 0.35, 1)";
           el.style.transform = "";
-          setTimeout(() => {
-            el.style.zIndex = "";
-          }, 460);
         });
+        flipTimers.current.push(
+          setTimeout(() => {
+            el.style.transition = "";
+            el.style.zIndex = "";
+          }, 420),
+        );
       });
     }
     prevTops.current = next;
@@ -194,7 +230,7 @@ function RigSimulator({ universities, lang }) {
   });
 
   return (
-    <section id="rig" className="scroll-mt-36">
+    <section id="rig" className="scroll-mt-28">
       <SimulatorFX weights={weights} overlapQs={result.overlapQs} lang={lang} />
       <div className="rig-section paper-card p-5 sm:p-7" data-mood={mood}>
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -286,6 +322,15 @@ function RigSimulator({ universities, lang }) {
                       <p className="font-mono text-[11px] font-bold text-[var(--ink-soft)]">
                         = {t.rigMapping[key]}
                       </p>
+                      <div
+                        className="mt-2 h-2.5 border-2 border-[var(--line)] bg-[var(--paper)]"
+                        aria-hidden="true"
+                      >
+                        <div
+                          className="h-full bg-[var(--red)] transition-[width] duration-150"
+                          style={{ width: `${Math.round(result.normalized[key] * 100)}%` }}
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -303,6 +348,43 @@ function RigSimulator({ universities, lang }) {
                   {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
                   {copied ? t.rigShared : t.rigShare}
                 </button>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)]">
+                    <p className="hud !text-[var(--green)]">
+                      {lang === "zh" ? "升得最勁（vs QS）" : "Biggest climber vs QS"}
+                    </p>
+                    <p className="font-display mt-1 text-xl leading-tight">
+                      {result.climber.uni.shortName}{" "}
+                      <span className="text-[var(--green)]">
+                        +{result.climber.uni.qsRank - result.climber.rigRank}
+                      </span>
+                    </p>
+                    <p className="font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                      QS #{result.climber.uni.qsRank} → {lang === "zh" ? "你嘅榜" : "your list"} #
+                      {result.climber.rigRank} · Reality #{result.climber.uni.realityRank}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)]">
+                    <p className="hud !text-[var(--red)]">
+                      {lang === "zh" ? "跌得最甘（vs QS）" : "Biggest faller vs QS"}
+                    </p>
+                    <p className="font-display mt-1 text-xl leading-tight">
+                      {result.faller.uni.shortName}{" "}
+                      <span className="text-[var(--red)]">
+                        {result.faller.uni.qsRank - result.faller.rigRank}
+                      </span>
+                    </p>
+                    <p className="font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                      QS #{result.faller.uni.qsRank} → {lang === "zh" ? "你嘅榜" : "your list"} #
+                      {result.faller.rigRank} · Reality #{result.faller.uni.realityRank}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-3 font-mono text-[11px] font-bold opacity-80">
+                  {RIG_KEYS.map(
+                    (key) => `${t.simSliders[key]} ${Math.round(result.normalized[key] * 100)}%`,
+                  ).join(" · ")}
+                </p>
               </div>
 
               {/* Rigged Top 10 */}
@@ -311,7 +393,7 @@ function RigSimulator({ universities, lang }) {
                 <p className="mt-1 font-mono text-[11px] font-bold text-[var(--ink-soft)]">
                   ?rig={formatRigParam(weights)}
                 </p>
-                <ol className="relative mt-3 divide-y divide-[var(--line-soft)]">
+                <ol className="relative mt-3 divide-y divide-[var(--line-soft)] overflow-hidden">
                   {result.top10.map((row) => (
                     <li
                       key={row.uni.id}

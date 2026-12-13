@@ -69,6 +69,9 @@
   html {
     scroll-behavior: smooth;
   }
+  section[id] {
+    scroll-margin-top: 92px;
+  }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, "PingFang HK", "Microsoft JhengHei", sans-serif;
@@ -202,6 +205,10 @@
   box-shadow: var(--shadow);
 }
 .ledger > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
   padding: 14px 18px;
   border-right: 1.5px solid var(--line-soft);
   min-width: 0;
@@ -454,12 +461,12 @@ input[type="range"].qs-range {
 }
 .hero-giant {
   position: absolute;
-  right: -0.08em;
+  right: 1.2vw;
   top: 50%;
-  transform: translateY(-54%) rotate(4deg);
+  transform: translateY(-54%) rotate(3deg);
   font-family: Georgia, serif;
   font-weight: 900;
-  font-size: clamp(240px, 34vw, 560px);
+  font-size: clamp(160px, 26vw, 460px);
   line-height: 0.8;
   color: transparent;
   -webkit-text-stroke: 3px color-mix(in srgb, var(--red) 34%, transparent);
@@ -595,7 +602,7 @@ input[type="range"].qs-range {
   position: absolute;
   left: 50%;
   top: 42%;
-  width: 54px;
+  width: 34px;
   height: 5px;
   border-radius: 999px;
   background: var(--red);
@@ -614,6 +621,14 @@ input[type="range"].qs-range {
 button.hud {
   cursor: pointer;
   text-align: left;
+}
+.ledger button.hud {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
 }
 button.hud:hover {
   color: var(--red-deep);
@@ -646,12 +661,15 @@ button.hud:hover {
 }
 .act1-giant {
   position: absolute;
-  left: -0.04em;
-  bottom: -0.16em;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
   font-family: Georgia, serif;
   font-weight: 900;
-  font-size: clamp(200px, 30vw, 480px);
-  line-height: 0.8;
+  font-size: clamp(72px, 7vw, 120px);
+  line-height: 0.9;
+  letter-spacing: 0.08em;
   color: transparent;
   -webkit-text-stroke: 3px color-mix(in srgb, var(--ink) 16%, transparent);
   pointer-events: none;
@@ -663,7 +681,8 @@ button.hud:hover {
 .act1-strike {
   position: absolute;
   left: -6px;
-  right: -6px;
+  right: min(285px, 44%);
+  z-index: 1;
   top: 52%;
   height: 6px;
   border-radius: 999px;
@@ -673,12 +692,21 @@ button.hud:hover {
   pointer-events: none;
 }
 .act1-fix {
+  position: relative;
+  z-index: 2;
+  background: var(--paper-2);
   opacity: var(--p, 0);
   transform: translateX(calc((1 - var(--p, 0)) * 26px)) rotate(-3deg);
 }
 .act1-final-stamp {
   opacity: var(--stamp);
   transform: rotate(-9deg) scale(calc(2.3 - var(--stamp) * 1.3));
+}
+
+@media (max-width: 1500px) {
+  .act1-giant {
+    display: none;
+  }
 }
 
 /* --- Hall of Shame fan ---------------------------------------------- */
@@ -806,7 +834,7 @@ button.hud:hover {
 /* --- Audit cards: folder-tab exhibit files -------------------------- */
 .audit-card {
   content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
+  contain-intrinsic-size: auto 300px;
   position: relative;
 }
 .folder-tab {
@@ -876,8 +904,8 @@ button.hud:hover {
 /* --- Travelling audit stamp (scroll progress) ----------------------- */
 .travel-stamp {
   position: fixed;
-  right: 14px;
-  bottom: 14px;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 45;
   width: 68px;
   height: 68px;
@@ -898,11 +926,13 @@ button.hud:hover {
   transform: rotate(-6deg) scale(1.06);
 }
 .travel-stamp.lifted {
-  bottom: 108px;
+  bottom: 116px;
 }
 .travel-stamp svg.ring {
   position: absolute;
-  inset: -3px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
   pointer-events: none;
 }
