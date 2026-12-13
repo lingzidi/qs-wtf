@@ -22,39 +22,63 @@
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <style>html{background:#f7f5f0;color-scheme:light}
-/*qs-turn-v3: audit red-pen stamp, single-stage: sweep 320ms -> stamp hold 220ms -> nav; destination no splash. Overscan inset:-2px, idle visibility:hidden.*/
-#qs-turn{position:fixed;inset:-2px;z-index:9999;pointer-events:none;visibility:hidden;overflow:hidden;font-family:Georgia,"Songti TC","PMingLiU",serif}
-#qs-turn .qt-l,#qs-turn .qt-face{position:absolute;inset:-2px;transform:translateY(103%);will-change:transform}
-#qs-turn .qt-l1{background:#16130e}
-#qs-turn .qt-l2{background:#c8102e}
-#qs-turn .qt-face{background:#f7f5f0;display:grid;place-items:center}
-#qs-turn .qt-face::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(200,16,46,.045) 0 2px,transparent 2px 34px)}
-#qs-turn .qt-stamp{position:relative;text-align:center;color:#c8102e;border:5px double #c8102e;border-radius:10px;padding:26px 44px 22px;opacity:0;transform:rotate(-6deg) scale(1.6);box-shadow:inset 0 0 0 2px rgba(200,16,46,.25)}
-#qs-turn .qt-brand{display:block;font-size:clamp(44px,9vw,84px);font-weight:900;line-height:1;letter-spacing:.01em}
-#qs-turn .qt-sub{display:block;margin-top:10px;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:clamp(11px,2.4vw,15px);font-weight:900;letter-spacing:.34em}
-#qs-turn .qt-pen{display:block;width:100%;height:6px;margin-top:14px;background:#c8102e;border-radius:99px;transform:scaleX(0);transform-origin:left center;rotate:-1.2deg}
-#qs-turn .qt-dest{position:absolute;left:0;right:0;bottom:9vh;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:14px;font-weight:800;letter-spacing:.22em;color:rgba(22,19,14,.55)}
-#qs-turn.qt-exit{visibility:visible;pointer-events:auto}
-#qs-turn.qt-exit .qt-l1{transform:translateY(0);transition:transform 260ms cubic-bezier(.76,0,.24,1) 0ms}
-#qs-turn.qt-exit .qt-l2{transform:translateY(0);transition:transform 255ms cubic-bezier(.76,0,.24,1) 35ms}
-#qs-turn.qt-exit .qt-face{transform:translateY(0);transition:transform 250ms cubic-bezier(.76,0,.24,1) 70ms}
-#qs-turn.qt-exit .qt-stamp{opacity:1;transform:rotate(-6deg) scale(1);transition:transform 190ms cubic-bezier(.18,1.45,.36,1) 175ms,opacity 90ms linear 175ms}
-#qs-turn.qt-exit .qt-pen{transform:scaleX(1);transition:transform 210ms cubic-bezier(.76,0,.24,1) 310ms}
-@media (prefers-reduced-motion:reduce){#qs-turn{display:none!important}}</style>
+/*vox-turn-v4: one continuous canvas: pulled up over departure (440ms to nav),
+   same canvas (same colour/pattern/stamp/position) already covering destination
+   on first paint, then pulled up and away (300ms). No second splash/stamp replay.
+   Overscan inset:-2px, idle visibility:hidden (no yellow edge).*/
+#vox-turn{position:fixed;inset:-2px;z-index:9999;pointer-events:none;visibility:hidden;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+#vox-turn .vt-l,#vox-turn .vt-face{position:absolute;inset:-2px;transform:translateY(103%);will-change:transform}
+#vox-turn .vt-l1{background:#17191F}
+#vox-turn .vt-l2{background:var(--vt-edge,#17191F)}
+#vox-turn .vt-face{background:#FFD23F;display:grid;place-items:center}
+#vox-turn .vt-face::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(23,25,31,.05) 0 14px,transparent 14px 28px)}
+#vox-turn *{box-sizing:border-box}
+#vox-turn *{box-sizing:border-box}
+#vox-turn .vt-stamp{position:relative;line-height:1.2;text-align:center;padding:0 24px;opacity:0;transform:rotate(-3deg) scale(1.55)}
+#vox-turn .vt-vox{display:inline-block;background:#17191F;color:#FFD23F;font-weight:900;font-size:clamp(15px,2.4vw,20px);letter-spacing:.16em;padding:.38em .72em .38em .88em;border-radius:6px;box-shadow:5px 5px 0 rgba(23,25,31,.28)}
+#vox-turn .vt-name{display:block;margin-top:20px;font-size:clamp(34px,7.2vw,66px);font-weight:900;line-height:1.15;color:#17191F;letter-spacing:.02em}
+#vox-turn .vt-host{display:block;margin-top:12px;font-size:clamp(14px,2.6vw,19px);font-weight:800;letter-spacing:.24em;color:rgba(23,25,31,.6)}
+#vox-turn .vt-rule{display:block;width:min(220px,46vw);height:7px;margin:18px auto 0;background:#E33529;border-radius:99px;transform:scaleX(0);transform-origin:left center}
+#vox-turn .vt-brand,#vox-turn .vt-sub,#vox-turn .vt-pen{display:none}
+#vox-turn[data-kind="qs"] .vt-face{background:#f7f5f0}
+#vox-turn[data-kind="qs"] .vt-face::before{background:repeating-linear-gradient(0deg,rgba(200,16,46,.045) 0 2px,transparent 2px 34px)}
+#vox-turn[data-kind="qs"] .vt-stamp{font-family:Georgia,"Songti TC","PMingLiU",serif;color:#c8102e;border:5px double #c8102e;border-radius:10px;padding:26px clamp(20px,7vw,44px) 22px;transform:rotate(-6deg) scale(1.6);box-shadow:inset 0 0 0 2px rgba(200,16,46,.25)}
+#vox-turn[data-kind="qs"] .vt-vox,#vox-turn[data-kind="qs"] .vt-name,#vox-turn[data-kind="qs"] .vt-host,#vox-turn[data-kind="qs"] .vt-rule{display:none}
+#vox-turn[data-kind="qs"] .vt-brand{display:block;font-size:clamp(44px,9vw,84px);font-weight:900;line-height:1;letter-spacing:.01em}
+#vox-turn[data-kind="qs"] .vt-sub{display:block;margin-top:10px;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;font-size:clamp(11px,2.4vw,15px);font-weight:900;letter-spacing:.22em}
+#vox-turn[data-kind="qs"] .vt-pen{display:block;width:100%;height:6px;margin-top:14px;background:#c8102e;border-radius:99px;transform:scaleX(0);transform-origin:left center;rotate:-1.2deg}
+#vox-turn.vt-exit{visibility:visible;pointer-events:auto}
+#vox-turn.vt-exit .vt-l1{transform:translateY(0);transition:transform 240ms cubic-bezier(.76,0,.24,1) 0ms}
+#vox-turn.vt-exit .vt-l2{transform:translateY(0);transition:transform 240ms cubic-bezier(.76,0,.24,1) 30ms}
+#vox-turn.vt-exit .vt-face{transform:translateY(0);transition:transform 240ms cubic-bezier(.76,0,.24,1) 60ms}
+#vox-turn.vt-exit .vt-stamp{opacity:1;transform:rotate(-3deg) scale(1);transition:transform 170ms cubic-bezier(.18,1.45,.36,1) 150ms,opacity 80ms linear 150ms}
+#vox-turn.vt-exit[data-kind="qs"] .vt-stamp{transform:rotate(-6deg) scale(1)}
+#vox-turn.vt-exit .vt-rule,#vox-turn.vt-exit .vt-pen{transform:scaleX(1);transition:transform 150ms cubic-bezier(.76,0,.24,1) 250ms}
+html.vt-arrive #vox-turn{visibility:visible;pointer-events:auto}
+html.vt-arrive #vox-turn .vt-l,html.vt-arrive #vox-turn .vt-face{transform:translateY(0)}
+html.vt-arrive #vox-turn .vt-stamp{opacity:1;transform:rotate(-3deg) scale(1)}
+html.vt-arrive #vox-turn[data-kind="qs"] .vt-stamp{transform:rotate(-6deg) scale(1)}
+html.vt-arrive #vox-turn .vt-rule,html.vt-arrive #vox-turn .vt-pen{transform:scaleX(1)}
+html.vt-arrive #vox-turn.vt-reveal .vt-face{transform:translateY(-103%);transition:transform 240ms cubic-bezier(.76,0,.24,1) 0ms}
+html.vt-arrive #vox-turn.vt-reveal .vt-l2{transform:translateY(-103%);transition:transform 240ms cubic-bezier(.76,0,.24,1) 6ms}
+html.vt-arrive #vox-turn.vt-reveal .vt-l1{transform:translateY(-103%);transition:transform 240ms cubic-bezier(.76,0,.24,1) 12ms}
+a.vox-pressed,a.vox-active{background:#FFD23F!important;color:#17191F!important;text-decoration:underline!important;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){#vox-turn{display:none!important}}</style><script>/*vox-turn-v4 arrival: same canvas covers first paint, then pulled up away*/try{var u=new URL(location.href);if(u.searchParams.get('vt')==='1'){u.searchParams.delete('vt');history.replaceState(null,'',u.pathname+u.search+u.hash);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('vt-arrive');setTimeout(function(){document.documentElement.classList.remove('vt-arrive')},2500)}}}catch(e){}</script>
     
   </head>
   <body class="bg-[#f7f5f0] text-[#16130e] antialiased selection:bg-[#c8102e]/30 selection:text-white">
-    <div id="qs-turn" aria-hidden="true" data-turn-v2><i class="qt-l qt-l1"></i><i class="qt-l qt-l2"></i><div class="qt-face"><div class="qt-stamp"><span class="qt-brand">qs.wtf</span><span class="qt-sub">DELUSION vs REALITY · AUDIT</span><span class="qt-pen"></span></div><div class="qt-dest"></div></div></div>
+    <div id="vox-turn" aria-hidden="true" data-turn-v4 data-kind="qs" style="--vt-edge:#C8102E"><i class="vt-l vt-l1"></i><i class="vt-l vt-l2"></i><div class="vt-face"><div class="vt-stamp"><span class="vt-vox">VOX</span><span class="vt-name">大學排名打假現場</span><span class="vt-host">qs.wtf</span><span class="vt-rule"></span><span class="vt-brand">qs.wtf</span><span class="vt-sub">DELUSION vs REALITY · AUDIT</span><span class="vt-pen"></span></div></div></div>
     <div id="root"></div>
     <script>
-/* qs-turn-v3: single-stage exit: sweep 320ms + stamp hold 220ms (nav at 540ms);
-   destination shows content directly (no entry splash, no second animation).
-   Plain left-clicks to same-site/family/data-wipe links only: modifier,
-   middle click, _blank, download, anchors, reduced-motion pass through.
-   No JS = links work as normal. */
+/* vox-turn-v4: one continuous canvas. Departure: canvas pulled up over the
+   page, destination stamp lands, navigate at 440ms with ?vt=1. Destination:
+   the identical canvas (colour/pattern/stamp/position, set from destination
+   identity on both sides) already covers first paint and is pulled up away
+   in 300ms. No second splash, no stamp replay. Modifier/middle/_blank/
+   download/anchors/reduced-motion pass through; no JS = links work. */
 (function () {
   'use strict';
-  var overlay = document.getElementById('qs-turn');
+  var overlay = document.getElementById('vox-turn');
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var navigating = false;
@@ -68,7 +92,7 @@
     'mkt.vox.hk': ['Polymarket 異動觀察', 'mkt.vox.hk', '#4B3FA0'],
     'qs.wtf': ['大學排名打假現場', 'qs.wtf', '#C8102E']
   };
-  window.__qsTurn = { version: 2, exitMs: 540, sweepMs: 320, holdMs: 220, revealMs: 320 };
+  window.__voxTurn = { version: 4, exitMs: 440, sweepMs: 300, holdMs: 140, revealMs: 300 };
 
   function familyHost(host) {
     return /(^|\.)vox\.hk$/.test(host) || /(^|\.)offer\.hk$/.test(host) || host === 'qs.wtf';
@@ -80,7 +104,7 @@
   }
   function turnable(a) {
     if (!a || !a.getAttribute('href')) return null;
-    if (a.hasAttribute('download') || a.hasAttribute('data-no-qs-turn')) return null;
+    if (a.hasAttribute('download') || a.hasAttribute('data-no-vox-turn')) return null;
     var t = a.getAttribute('target');
     if (t && t !== '_self') return null;
     var url = linkUrl(a);
@@ -90,20 +114,52 @@
     if (/\.(xml|json|txt|pdf|zip|png|jpe?g|svg|ico)$/i.test(url.pathname)) return null;
     return url;
   }
-  function setStamp(url) {
+  function navUrl(url) {
+    var u = new URL(url.href);
+    if (u.origin === location.origin || familyHost(u.hostname)) u.searchParams.set('vt', '1');
+    return u;
+  }
+  function setStamp(url, a) {
     if (!overlay) return;
-    var dest = overlay.querySelector('.qt-dest');
     var d = DEST[url.hostname];
-    if (dest) dest.textContent = d ? ('\u2192 ' + d[0] + ' \u00b7 ' + d[1]) : ('\u2192 ' + url.hostname);
+    var name = overlay.querySelector('.vt-name');
+    var host = overlay.querySelector('.vt-host');
+    overlay.setAttribute('data-kind', url.hostname === 'qs.wtf' ? 'qs' : 'vox');
+    if (d) {
+      if (name) name.textContent = d[0];
+      if (host) host.textContent = d[1];
+      overlay.style.setProperty('--vt-edge', d[2]);
+    } else if (a && a.hasAttribute('data-wipe')) {
+      if (name) name.textContent = a.getAttribute('data-wipe').replace(/^[^\w\u4e00-\u9fff]+/, '');
+      if (host) host.textContent = url.hostname;
+    }
   }
 
-  /* turn-v3: destination shows content directly, no entry splash */
+  /* arrival: identical canvas already covering (html.vt-arrive from head);
+     pull it up and away once content underneath has parsed/rendered */
+  function reveal() {
+    if (!overlay || reduced.matches) { root.classList.remove('vt-arrive'); return; }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        overlay.classList.add('vt-reveal');
+        setTimeout(function () {
+          root.classList.remove('vt-arrive');
+          overlay.classList.remove('vt-reveal');
+        }, 340);
+      });
+    });
+  }
+  if (root.classList.contains('vt-arrive')) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+    else reveal();
+  }
+
   /* bfcache restore must not come back covered */
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) {
       navigating = false;
-      root.classList.remove('qs-enter', 'vox-exiting', 'vox-leaving');
-      if (overlay) overlay.classList.remove('qt-exit', 'qt-reveal', 'vox-cover', 'vox-reveal', 'vox-exit');
+      root.classList.remove('vt-arrive', 'vox-enter', 'vox-exiting', 'vox-leaving');
+      if (overlay) overlay.classList.remove('vt-exit', 'vt-reveal', 'vox-cover', 'vox-reveal', 'vox-exit');
       var pressed = document.querySelectorAll('a.vox-pressed,a.vox-active');
       for (var i = 0; i < pressed.length; i++) pressed[i].classList.remove('vox-pressed', 'vox-active');
     }
@@ -112,8 +168,10 @@
   /* ---- prefetch on intent ---- */
   function prefetch(a) {
     var url = turnable(a);
-    if (!url || prefetched[url.href]) return;
-    prefetched[url.href] = 1;
+    if (!url) return;
+    var target = navUrl(url);
+    if (prefetched[target.href]) return;
+    prefetched[target.href] = 1;
     if (url.origin !== location.origin && !prefetched['o:' + url.origin]) {
       prefetched['o:' + url.origin] = 1;
       var pc = document.createElement('link');
@@ -121,7 +179,7 @@
       document.head.appendChild(pc);
     }
     var pf = document.createElement('link');
-    pf.rel = 'prefetch'; pf.as = 'document'; pf.href = url.href;
+    pf.rel = 'prefetch'; pf.as = 'document'; pf.href = target.href;
     document.head.appendChild(pf);
   }
   function onIntent(e) {
@@ -132,7 +190,7 @@
   document.addEventListener('focusin', onIntent);
   document.addEventListener('touchstart', onIntent, { passive: true });
 
-  /* ---- exit: 320ms sweep + 220ms stamp hold, navigate at 540ms ---- */
+  /* ---- departure: pull canvas up, stamp lands, navigate at 440ms ---- */
   document.addEventListener('click', function (e) {
     if (reduced.matches || e.defaultPrevented || navigating) return;
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -143,11 +201,12 @@
     navigating = true;
     a.classList.add('vox-pressed');
     prefetch(a);
-    setStamp(url);
-    overlay.classList.remove('qt-reveal');
+    setStamp(url, a);
+    overlay.classList.remove('vt-reveal');
     void overlay.offsetWidth;
-    overlay.classList.add('qt-exit');
-    setTimeout(function () { location.href = url.href; }, 540);
+    overlay.classList.add('vt-exit');
+    var target = navUrl(url).href;
+    setTimeout(function () { location.href = target; }, 440);
   });
 })();
     </script>
