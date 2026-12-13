@@ -1187,6 +1187,11 @@ input[type="range"].qs-range {
   .travel-stamp .stamp-pct {
     font-size: 13px;
   }
+  /* AUDITED must fit inside the 52px circle chord, not under the ring. */
+  .travel-stamp .stamp-label {
+    font-size: 7px;
+    letter-spacing: 0.06em;
+  }
   /* Info-page tables: fixed layout so long cells wrap, never push. */
   .paper-card table {
     table-layout: fixed;

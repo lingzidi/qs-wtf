@@ -128,7 +128,7 @@ function AuditCard({
       <article
         id={`uni-${uni.id}`}
         data-cursor="card"
-        className="audit-card paper-card-sm scroll-mt-36 overflow-hidden transition-shadow hover:shadow-[8px_8px_0_var(--line)]"
+        className="audit-card paper-card-sm scroll-mt-[196px] lg:scroll-mt-36 overflow-hidden transition-shadow hover:shadow-[8px_8px_0_var(--line)]"
       >
         <div className="grid grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[205px_minmax(0,1fr)_185px]">
           {/* Delta — the biggest number on the card */}

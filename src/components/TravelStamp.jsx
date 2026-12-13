@@ -68,7 +68,7 @@ function TravelStamp({ lang, lifted }) {
           opacity="0.85"
         />
       </svg>
-      <span className="text-[9px] font-black tracking-[0.18em]">{t.stampProgress}</span>
+      <span className="stamp-label text-[9px] font-black tracking-[0.18em]">{t.stampProgress}</span>
       <span ref={pctRef} className="stamp-pct font-mono text-[15px] font-black leading-none">
         0%
       </span>
