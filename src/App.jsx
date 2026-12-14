@@ -627,7 +627,6 @@ export default function App() {
           <a href="#/methodology" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.methodology}</a>
           <a href="#/privacy" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.privacy}</a>
           <a href="/sitemap.xml" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.sitemap}</a>
-          <a href="https://github.com/lingzidi/qs-wtf" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.github}</a>
         </p>
         <p className="mt-2">{t.footerMeta}</p>
         <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px]">
