@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Fallback 核心頁版：正式 sitemap 由 tools/build-seo.mjs 喺 build 時
+     生成到 dist/sitemap.xml（首頁+3資訊頁+191學校頁）並覆蓋呢份。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://qs.wtf/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://qs.wtf/#/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://qs.wtf/about</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://qs.wtf/#/methodology</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://qs.wtf/methodology</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://qs.wtf/#/privacy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://qs.wtf/privacy</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>

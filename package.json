@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "validate": "node scripts/validate-data.mjs",
-    "postbuild": "node tools/build-icons.mjs"
+    "postbuild": "node tools/build-icons.mjs && node tools/build-seo.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
