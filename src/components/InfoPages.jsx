@@ -1,4 +1,6 @@
-function PageShell({ kicker, title, backLabel, children }) {
+import { isPlainClick } from "../lib/links";
+
+function PageShell({ kicker, title, backLabel, onNavigate, children }) {
   return (
     <section className="paper-card p-5 sm:p-8">
       <span className="kicker">{kicker}</span>
@@ -9,7 +11,15 @@ function PageShell({ kicker, title, backLabel, children }) {
         {children}
       </div>
       <p className="mt-8 border-t-2 border-[var(--line-soft)] pt-4 text-sm">
-        <a href="#/" className="font-black text-[var(--red-deep)] underline underline-offset-4">
+        <a
+          href="/"
+          onClick={(e) => {
+            if (!onNavigate || !isPlainClick(e)) return;
+            e.preventDefault();
+            onNavigate("/");
+          }}
+          className="font-black text-[var(--red-deep)] underline underline-offset-4"
+        >
           {backLabel}
         </a>
       </p>
@@ -17,10 +27,10 @@ function PageShell({ kicker, title, backLabel, children }) {
   );
 }
 
-export function AboutPage({ lang = "en" }) {
+export function AboutPage({ lang = "en", onNavigate }) {
   if (lang === "zh") {
     return (
-      <PageShell kicker="關於本站" title="qs.wtf 是什麼？" backLabel="← 回到稽核榜單">
+      <PageShell kicker="關於本站" title="qs.wtf 是什麼？" backLabel="← 回到稽核榜單" onNavigate={onNavigate}>
         <p>
           <b>qs.wtf 是一個諷刺與惡搞計畫。</b>本站與 Quacquarelli Symonds (QS) 毫無關聯，也不是排名機構。我們以主觀的「現實標準」（實際投資報酬率、研究硬實力與就業出路）重新排列 QS 前 200 大校，並直接吐槽原榜單與現實之間的荒謬落差。
         </p>
@@ -35,7 +45,7 @@ export function AboutPage({ lang = "en" }) {
     );
   }
   return (
-    <PageShell kicker="ABOUT" title="What is qs.wtf?" backLabel="← Back to the audit">
+    <PageShell kicker="ABOUT" title="What is qs.wtf?" backLabel="← Back to the audit" onNavigate={onNavigate}>
       <p>
         <b>qs.wtf is a satire and parody project.</b> It is not affiliated
         with Quacquarelli Symonds (QS), and it is not a ranking agency.
@@ -62,10 +72,10 @@ export function AboutPage({ lang = "en" }) {
   );
 }
 
-export function MethodologyPage({ lang = "en" }) {
+export function MethodologyPage({ lang = "en", onNavigate }) {
   if (lang === "zh") {
     return (
-      <PageShell kicker="方法論" title="「現實排名」是怎麼排的？" backLabel="← 回到稽核榜單">
+      <PageShell kicker="方法論" title="「現實排名」是怎麼排的？" backLabel="← 回到稽核榜單" onNavigate={onNavigate}>
         <p>
           <b>頁面上顯示的原排名採自 QS World University Rankings 2025。</b>部分學校在 2026 版略有變動（例如雪梨大學在 QS 2026 為 =25 而非 #18），展開 Receipts 可見補充說明。
         </p>
@@ -133,7 +143,7 @@ export function MethodologyPage({ lang = "en" }) {
     );
   }
   return (
-    <PageShell kicker="METHODOLOGY" title="How the &lsquo;Reality&rsquo; ranking works" backLabel="← Back to the audit">
+    <PageShell kicker="METHODOLOGY" title="How the &lsquo;Reality&rsquo; ranking works" backLabel="← Back to the audit" onNavigate={onNavigate}>
       <p>
         <b>QS ranks shown are QS World University Rankings 2025.</b>{" "}
         Where the QS 2026 edition has since moved a university (for
@@ -247,10 +257,10 @@ export function MethodologyPage({ lang = "en" }) {
   );
 }
 
-export function PrivacyPage({ lang = "en" }) {
+export function PrivacyPage({ lang = "en", onNavigate }) {
   if (lang === "zh") {
     return (
-      <PageShell kicker="隱私權" title="隱私聲明：我們什麼都不蒐集" backLabel="← 回到稽核榜單">
+      <PageShell kicker="隱私權" title="隱私聲明：我們什麼都不蒐集" backLabel="← 回到稽核榜單" onNavigate={onNavigate}>
         <p>
           <b>qs.wtf 沒有帳號系統、沒有追蹤像素、也沒有任何伺服器端活動紀錄。</b>本站亦沒有投票或留言功能。本機只會儲存你的語系偏好：
         </p>
@@ -262,7 +272,7 @@ export function PrivacyPage({ lang = "en" }) {
     );
   }
   return (
-    <PageShell kicker="PRIVACY" title="Privacy: we collect nothing" backLabel="← Back to the audit">
+    <PageShell kicker="PRIVACY" title="Privacy: we collect nothing" backLabel="← Back to the audit" onNavigate={onNavigate}>
       <p>
         <b>qs.wtf has no accounts, no analytics, no tracking pixels and
         no server-side storage of your activity.</b> There is no

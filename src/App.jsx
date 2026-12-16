@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { UNIVERSITIES } from "./data/universities";
 import { searchUniversities } from "./lib/search";
+import { isPlainClick } from "./lib/links";
 import SatireTicker from "./components/SatireTicker";
 import Hero from "./components/Hero";
 import ActOne from "./components/ActOne";
@@ -44,24 +45,65 @@ const INITIAL_DEEP_LINK = (() => {
   return UNIVERSITIES.find((u) => u.id === m[1].toLowerCase()) || null;
 })();
 
-function useHashRoute() {
-  const read = () => {
+const INFO_ROUTES = ["about", "methodology", "privacy"];
+
+// Info pages live at real paths (/about … — prerendered by
+// tools/build-seo.mjs) and are also reachable in-SPA: footer links
+// carry the real href, a plain click is intercepted into pushState
+// routing, modifier/middle clicks open the real page. Legacy hash
+// links (#/about …) keep working: a hash route wins over the path.
+function useInfoRoute() {
+  const hashRoute = () => {
     const h = window.location.hash.replace(/^#\/?/, "");
-    return ["about", "methodology", "privacy"].includes(h) ? h : "";
+    return INFO_ROUTES.includes(h) ? h : null;
   };
+  const pathRoute = () => {
+    const p = window.location.pathname.replace(/^\//, "").replace(/\/$/, "");
+    return INFO_ROUTES.includes(p) ? p : "";
+  };
+  const read = () => hashRoute() ?? pathRoute();
   const [route, setRoute] = useState(read);
-  useEffect(() => {
-    const onHash = () => {
-      // #uni=<id> deep links are handled by App's deep-link effect
-      // (scroll to that school's card), not by the page router.
-      if (window.location.hash.startsWith("#uni=")) return;
-      setRoute(read());
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+  const navigate = useCallback((path) => {
+    if (window.location.pathname + window.location.hash !== path) {
+      window.history.pushState(null, "", path);
+    }
+    const p = path.replace(/^\//, "");
+    setRoute(INFO_ROUTES.includes(p) ? p : "");
+    window.scrollTo(0, 0);
   }, []);
-  return route;
+  useEffect(() => {
+    const onNav = () => {
+      const hash = window.location.hash;
+      // #uni=<id> deep links are handled by App's deep-link effect
+      // (scroll to that school's card), not by the page router — but
+      // arriving on one from an info page must still leave that page.
+      if (hash.startsWith("#uni=")) {
+        setRoute(pathRoute());
+        return;
+      }
+      const h = hashRoute();
+      if (h) {
+        setRoute(h);
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (hash === "#/" || hash === "#" || hash === "") {
+        setRoute(pathRoute());
+        window.scrollTo(0, 0);
+        return;
+      }
+      // In-page anchor (#ranking, #rig …): leave scrolling to the
+      // browser, just keep the route in sync with the path.
+      setRoute(pathRoute());
+    };
+    window.addEventListener("hashchange", onNav);
+    window.addEventListener("popstate", onNav);
+    return () => {
+      window.removeEventListener("hashchange", onNav);
+      window.removeEventListener("popstate", onNav);
+    };
+  }, []);
+  return [route, navigate];
 }
 
 export default function App() {
@@ -82,7 +124,7 @@ export default function App() {
   const [visibleCount, setVisibleCount] = useState(15);
   const [compareIds, setCompareIds] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
-  const route = useHashRoute();
+  const [route, navigate] = useInfoRoute();
   const [deepLinkId, setDeepLinkId] = useState(INITIAL_DEEP_LINK?.id || null);
   const [arrivedViaDeepLink, setArrivedViaDeepLink] = useState(
     Boolean(INITIAL_DEEP_LINK),
@@ -354,11 +396,14 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b-[3px] border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-3 lg:px-10">
           <a
-            href="#/"
-            onClick={() => {
+            href="/"
+            onClick={(e) => {
+              if (!isPlainClick(e)) return;
+              e.preventDefault();
               changeSearch("");
               changeRegion("All");
               changeSort("rank");
+              navigate("/");
             }}
             className="flex min-w-0 flex-1 items-center gap-2 text-left sm:flex-initial"
           >
@@ -450,11 +495,11 @@ export default function App() {
         {route === "about" || route === "methodology" || route === "privacy" ? (
           <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 lg:px-10">
             {route === "about" ? (
-              <AboutPage lang={lang} />
+              <AboutPage lang={lang} onNavigate={navigate} />
             ) : route === "methodology" ? (
-              <MethodologyPage lang={lang} />
+              <MethodologyPage lang={lang} onNavigate={navigate} />
             ) : (
-              <PrivacyPage lang={lang} />
+              <PrivacyPage lang={lang} onNavigate={navigate} />
             )}
           </div>
         ) : (
@@ -623,9 +668,20 @@ export default function App() {
         <p className="font-semibold text-[var(--ink)]">{t.footerDisclaimer}</p>
         <p className="mt-1">{t.footerSub}</p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-bold">
-          <a href="#/about" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.about}</a>
-          <a href="#/methodology" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.methodology}</a>
-          <a href="#/privacy" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.privacy}</a>
+          {INFO_ROUTES.map((r) => (
+            <a
+              key={r}
+              href={`/${r}`}
+              onClick={(e) => {
+                if (!isPlainClick(e)) return;
+                e.preventDefault();
+                navigate(`/${r}`);
+              }}
+              className="text-[var(--red-deep)] underline underline-offset-4"
+            >
+              {t.footerLinks[r]}
+            </a>
+          ))}
           <a href="/sitemap.xml" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.sitemap}</a>
         </p>
         <p className="mt-2">{t.footerMeta}</p>

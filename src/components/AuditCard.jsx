@@ -10,6 +10,7 @@ import {
   Scale,
 } from "lucide-react";
 import { highlightParts } from "../lib/search";
+import { universityPath, isPlainClick } from "../lib/links";
 import { COPY } from "../lib/i18n";
 
 function StatPill({ label, value, barColor }) {
@@ -221,11 +222,23 @@ function AuditCard({
           <div className="order-3 col-span-2 min-w-0 p-3 sm:p-4 lg:order-2 lg:col-span-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-display min-w-0 break-words text-xl tracking-tight sm:text-2xl">
-                <Highlighted
-                  text={uni.name}
-                  query={query}
-                  active={matchField === "name" || matchField === "shortName"}
-                />
+                {/* Real link to the prerendered university page so crawlers
+                    (and modifier/middle clicks) can follow it; a plain
+                    click is intercepted and does exactly what clicking
+                    the name did before — nothing. Style inherits. */}
+                <a
+                  href={universityPath(uni)}
+                  onClick={(e) => {
+                    if (isPlainClick(e)) e.preventDefault();
+                  }}
+                  className="text-inherit no-underline"
+                >
+                  <Highlighted
+                    text={uni.name}
+                    query={query}
+                    active={matchField === "name" || matchField === "shortName"}
+                  />
+                </a>
               </h3>
               <span className="max-w-full break-words rounded-full border-2 border-[var(--line-soft)] bg-[var(--sand-soft)] px-2.5 py-0.5 text-[11px] font-bold">
                 {content.flair}
