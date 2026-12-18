@@ -296,7 +296,7 @@ function RigSimulator({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3 sm:gap-4">
             <span className="sec-stamp" aria-hidden="true">
-              03
+              04
             </span>
             <div className="min-w-0">
               <h2 className="font-display flex flex-wrap items-center gap-2 text-[clamp(24px,3.6vw,40px)] leading-tight">

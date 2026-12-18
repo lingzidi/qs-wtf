@@ -19,6 +19,7 @@ import ActOne from "./components/ActOne";
 import HallOfShame from "./components/HallOfShame";
 import RigSimulator from "./components/RigSimulator";
 import SchoolDuel from "./components/SchoolDuel";
+import ScatterChart from "./components/ScatterChart";
 import PayToRankBanner from "./components/PayToRankBanner";
 import AuditCard from "./components/AuditCard";
 import UniversityPage from "./components/UniversityPage";
@@ -563,6 +564,11 @@ export default function App() {
             <HallOfShame universities={localizedUniversities} lang={lang} />
 
             <div className="mx-auto max-w-[1400px] space-y-14 px-4 py-12 sm:px-6 lg:px-10">
+              <ScatterChart
+                universities={localizedUniversities}
+                lang={lang}
+                onOpenUniversity={handleOpenUniversity}
+              />
               <RigSimulator
                 universities={localizedUniversities}
                 lang={lang}
@@ -582,7 +588,7 @@ export default function App() {
               <section id="ranking" className="scroll-mt-36">
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                   <span className="sec-stamp" aria-hidden="true">
-                    05
+                    06
                   </span>
                   <h2 className="font-display min-w-0 break-words text-[clamp(26px,7vw,54px)] leading-tight">
                     {debouncedSearch
