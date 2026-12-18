@@ -6,17 +6,23 @@ import {
   TrendingUp,
   X,
   Scale,
+  Users,
 } from "lucide-react";
 import { UNIVERSITIES } from "./data/universities";
 import { searchUniversities } from "./lib/search";
-import { isPlainClick } from "./lib/links";
+import { isPlainClick, universityPath } from "./lib/links";
+import { computeRigged } from "./lib/rig";
+import { getCommunityWeights, getDuelLeaderboard } from "./lib/api";
 import SatireTicker from "./components/SatireTicker";
 import Hero from "./components/Hero";
 import ActOne from "./components/ActOne";
 import HallOfShame from "./components/HallOfShame";
 import RigSimulator from "./components/RigSimulator";
+import SchoolDuel from "./components/SchoolDuel";
 import PayToRankBanner from "./components/PayToRankBanner";
 import AuditCard from "./components/AuditCard";
+import UniversityPage from "./components/UniversityPage";
+import AdminPage from "./components/AdminPage";
 import CursorFX from "./components/CursorFX";
 import TravelStamp from "./components/TravelStamp";
 import FooterGame from "./components/FooterGame";
@@ -45,54 +51,40 @@ const INITIAL_DEEP_LINK = (() => {
 
 const INFO_ROUTES = ["about", "methodology", "privacy"];
 
-// Info pages live at real paths (/about … — prerendered by
-// tools/build-seo.mjs) and are also reachable in-SPA: footer links
-// carry the real href, a plain click is intercepted into pushState
-// routing, modifier/middle clicks open the real page. Legacy hash
-// links (#/about …) keep working: a hash route wins over the path.
+function resolveRouteFromLocation() {
+  const hash = window.location.hash || "";
+  const schoolHash = hash.match(/^#school=([a-z0-9_-]+)/i);
+  if (schoolHash) return `university:${schoolHash[1].toLowerCase().replace(/_/g, "-")}`;
+  const h = hash.replace(/^#\/?/, "");
+  if (INFO_ROUTES.includes(h) || h === "admin") return h;
+  const p = window.location.pathname.replace(/^\//, "").replace(/\/$/, "");
+  if (INFO_ROUTES.includes(p) || p === "admin") return p;
+  const uniPath = p.match(/^university\/([a-z0-9-]+)$/i);
+  if (uniPath) return `university:${uniPath[1].toLowerCase()}`;
+  return "";
+}
+
 function useInfoRoute() {
-  const hashRoute = () => {
-    const h = window.location.hash.replace(/^#\/?/, "");
-    return INFO_ROUTES.includes(h) ? h : null;
-  };
-  const pathRoute = () => {
-    const p = window.location.pathname.replace(/^\//, "").replace(/\/$/, "");
-    return INFO_ROUTES.includes(p) ? p : "";
-  };
-  const read = () => hashRoute() ?? pathRoute();
-  const [route, setRoute] = useState(read);
+  const [route, setRoute] = useState(resolveRouteFromLocation);
   const navigate = useCallback((path) => {
     if (window.location.pathname + window.location.hash !== path) {
       window.history.pushState(null, "", path);
     }
-    const p = path.replace(/^\//, "");
-    setRoute(INFO_ROUTES.includes(p) ? p : "");
+    setRoute(resolveRouteFromLocation());
     window.scrollTo(0, 0);
   }, []);
   useEffect(() => {
     const onNav = () => {
       const hash = window.location.hash;
-      // #uni=<id> deep links are handled by App's deep-link effect
-      // (scroll to that school's card), not by the page router — but
-      // arriving on one from an info page must still leave that page.
       if (hash.startsWith("#uni=")) {
-        setRoute(pathRoute());
+        setRoute("");
         return;
       }
-      const h = hashRoute();
-      if (h) {
-        setRoute(h);
+      const next = resolveRouteFromLocation();
+      setRoute(next);
+      if (next || hash === "#/" || hash === "#" || hash === "") {
         window.scrollTo(0, 0);
-        return;
       }
-      if (hash === "#/" || hash === "#" || hash === "") {
-        setRoute(pathRoute());
-        window.scrollTo(0, 0);
-        return;
-      }
-      // In-page anchor (#ranking, #rig …): leave scrolling to the
-      // browser, just keep the route in sync with the path.
-      setRoute(pathRoute());
     };
     window.addEventListener("hashchange", onNav);
     window.addEventListener("popstate", onNav);
@@ -123,10 +115,35 @@ export default function App() {
   const [compareIds, setCompareIds] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const [route, navigate] = useInfoRoute();
+  const [communityWeights, setCommunityWeights] = useState(null);
+  const [duelData, setDuelData] = useState({ totalVotes: 0, ratings: [] });
   const [deepLinkId, setDeepLinkId] = useState(INITIAL_DEEP_LINK?.id || null);
   const [arrivedViaDeepLink, setArrivedViaDeepLink] = useState(
     Boolean(INITIAL_DEEP_LINK),
   );
+
+  useEffect(() => {
+    getCommunityWeights()
+      .then((d) => setCommunityWeights(d))
+      .catch(() => {});
+    getDuelLeaderboard()
+      .then((d) => setDuelData(d))
+      .catch(() => {});
+  }, []);
+
+  const handleOpenUniversity = useCallback(
+    (uni) => {
+      if (!uni) return;
+      navigate(universityPath(uni));
+    },
+    [navigate],
+  );
+
+  const handleDuelUpdated = useCallback(() => {
+    getDuelLeaderboard()
+      .then((d) => setDuelData(d))
+      .catch(() => {});
+  }, []);
 
   // Mode switch as a full-screen wipe reveal, not a tab swap: the new
   // world's colour sweeps across, the page repaints underneath, then
@@ -306,6 +323,24 @@ export default function App() {
     return searchUniversities(base, q);
   }, [localizedUniversities, region, debouncedSearch]);
 
+  const communityRankMap = useMemo(() => {
+    if (!communityWeights?.median) return null;
+    const { ranked } = computeRigged(localizedUniversities, communityWeights.median);
+    const m = new Map();
+    for (const row of ranked) m.set(row.uni.id, row.rigRank);
+    return m;
+  }, [localizedUniversities, communityWeights]);
+
+  const activeUniversity = useMemo(() => {
+    if (!route.startsWith("university:")) return null;
+    const slug = route.slice("university:".length);
+    return (
+      localizedUniversities.find(
+        (u) => String(u.id).toLowerCase().replace(/_/g, "-") === slug,
+      ) || null
+    );
+  }, [route, localizedUniversities]);
+
   const filteredAndSorted = useMemo(() => {
     const list = [...results];
     list.sort((a, b) => {
@@ -318,12 +353,15 @@ export default function App() {
           ? x.realityRank - y.realityRank
           : x.delusionRank - y.delusionRank;
       }
+      if (sortBy === "community" && communityRankMap) {
+        return (communityRankMap.get(x.id) ?? 999) - (communityRankMap.get(y.id) ?? 999);
+      }
       if (sortBy === "frauds") return x.qsRank - x.realityRank - (y.qsRank - y.realityRank);
       if (sortBy === "snubs") return y.qsRank - y.realityRank - (x.qsRank - x.realityRank);
       return 0;
     });
     return list;
-  }, [results, mode, sortBy, debouncedSearch]);
+  }, [results, mode, sortBy, debouncedSearch, communityRankMap]);
 
   const isReality = mode === "reality";
   const visibleResults = filteredAndSorted.slice(0, visibleCount);
@@ -500,6 +538,18 @@ export default function App() {
               <PrivacyPage lang={lang} onNavigate={navigate} />
             )}
           </div>
+        ) : route === "admin" ? (
+          <AdminPage universities={localizedUniversities} lang={lang} onNavigate={navigate} />
+        ) : activeUniversity ? (
+          <UniversityPage
+            uni={activeUniversity}
+            universities={localizedUniversities}
+            lang={lang}
+            communityRank={communityRankMap?.get(activeUniversity.id) ?? null}
+            communityVoteCount={communityWeights?.count || 0}
+            onNavigate={navigate}
+            onOpenUniversity={handleOpenUniversity}
+          />
         ) : (
           <>
             <Hero
@@ -513,7 +563,20 @@ export default function App() {
             <HallOfShame universities={localizedUniversities} lang={lang} />
 
             <div className="mx-auto max-w-[1400px] space-y-14 px-4 py-12 sm:px-6 lg:px-10">
-              <RigSimulator universities={localizedUniversities} lang={lang} />
+              <RigSimulator
+                universities={localizedUniversities}
+                lang={lang}
+                communityWeights={communityWeights}
+                onCommunityWeightsUpdated={setCommunityWeights}
+                onOpenUniversity={handleOpenUniversity}
+              />
+              <SchoolDuel
+                universities={localizedUniversities}
+                lang={lang}
+                duelData={duelData}
+                onDuelUpdated={handleDuelUpdated}
+                onOpenUniversity={handleOpenUniversity}
+              />
               <PayToRankBanner lang={lang} />
 
               <section id="ranking" className="scroll-mt-36">
@@ -534,6 +597,18 @@ export default function App() {
                   <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Sort order">
                     {[
                       { id: "rank", label: isReality ? t.sortRankReality : t.sortRankDelusion, icon: Trophy },
+                      ...(communityRankMap
+                        ? [
+                            {
+                              id: "community",
+                              label:
+                                lang === "zh"
+                                  ? `社群版排名 (${communityWeights.count})`
+                                  : `Community Rank (${communityWeights.count})`,
+                              icon: Users,
+                            },
+                          ]
+                        : []),
                       { id: "frauds", label: t.sortFrauds, icon: TrendingDown },
                       { id: "snubs", label: t.sortSnubs, icon: TrendingUp },
                     ].map((tab) => {
@@ -626,6 +701,8 @@ export default function App() {
                         lang={lang}
                         compareSelected={compareIds.includes(uni.id)}
                         onToggleCompare={handleToggleCompare}
+                        onOpenUniversity={handleOpenUniversity}
+                        communityRank={communityRankMap?.get(uni.id) ?? null}
                         matchReason={reason}
                         matchField={field}
                         query={debouncedSearch}

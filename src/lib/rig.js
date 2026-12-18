@@ -114,3 +114,92 @@ export function parseRigParam(search) {
 export function formatRigParam(weights) {
   return RIG_KEYS.map((k) => Math.round(weights[k])).join(",");
 }
+
+// Rank sensitivity analysis across weighting regimes.
+// Shows how much each school's rank moves when weights shift — turning
+// a "black-box number" into a transparent sensitivity range + per-factor delta.
+const SENSITIVITY_REGIMES = {
+  qs: SIM_PRESETS.qs,
+  go8: SIM_PRESETS.go8,
+  reality: SIM_PRESETS.reality,
+  chaos: SIM_PRESETS.chaos,
+  onlyVibes: { vibes: 100, whales: 0, pdfs: 0, outcomes: 0 },
+  onlyWhales: { vibes: 0, whales: 100, pdfs: 0, outcomes: 0 },
+  onlyPdfs: { vibes: 0, whales: 0, pdfs: 100, outcomes: 0 },
+  onlyOutcomes: { vibes: 0, whales: 0, pdfs: 0, outcomes: 100 },
+};
+
+const BALANCED_WEIGHTS = { vibes: 25, whales: 25, pdfs: 25, outcomes: 25 };
+
+let cachedSensitivity = null;
+
+function rankMapFor(universities, weights) {
+  const { ranked } = computeRigged(universities, weights);
+  const map = new Map();
+  for (const row of ranked) map.set(row.uni.id, row.rigRank);
+  return map;
+}
+
+export function getSensitivityMap(universities = UNIVERSITIES) {
+  if (cachedSensitivity && universities.length === cachedSensitivity.size) {
+    return cachedSensitivity;
+  }
+  const regimeMaps = {};
+  for (const [name, w] of Object.entries(SENSITIVITY_REGIMES)) {
+    regimeMaps[name] = rankMapFor(universities, w);
+  }
+  const baseMap = rankMapFor(universities, BALANCED_WEIGHTS);
+  const boostedMaps = {};
+  for (const k of RIG_KEYS) {
+    const w = { ...BALANCED_WEIGHTS, [k]: 60 };
+    boostedMaps[k] = rankMapFor(universities, w);
+  }
+
+  const out = new Map();
+  for (const u of universities) {
+    let minRank = Infinity;
+    let maxRank = -Infinity;
+    let bestRegime = "reality";
+    let worstRegime = "chaos";
+    for (const [name, rMap] of Object.entries(regimeMaps)) {
+      const r = rMap.get(u.id);
+      if (r < minRank) {
+        minRank = r;
+        bestRegime = name;
+      }
+      if (r > maxRank) {
+        maxRank = r;
+        worstRegime = name;
+      }
+    }
+    const spread = maxRank - minRank;
+    const baseRank = baseMap.get(u.id);
+    const impacts = {};
+    for (const k of RIG_KEYS) {
+      // Positive = school climbs when this factor gets more weight
+      impacts[k] = baseRank - boostedMaps[k].get(u.id);
+    }
+    out.set(u.id, {
+      minRank,
+      maxRank,
+      bestRegime,
+      worstRegime,
+      spread,
+      level: spread <= 20 ? "stable" : spread <= 60 ? "moderate" : "volatile",
+      baseRank,
+      impacts,
+      presetRanks: {
+        qs: regimeMaps.qs.get(u.id),
+        go8: regimeMaps.go8.get(u.id),
+        reality: regimeMaps.reality.get(u.id),
+        chaos: regimeMaps.chaos.get(u.id),
+      },
+    });
+  }
+  cachedSensitivity = out;
+  return out;
+}
+
+export function getSchoolSensitivity(id) {
+  return getSensitivityMap(UNIVERSITIES).get(id) || null;
+}

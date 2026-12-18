@@ -135,9 +135,9 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
           面板上嘅「與 QS／現實榜前十重疊」係真計算：你嘅 Top 10 同對方 Top 10 有幾多間重疊。
           配方可以經 <code>?rig=</code> 連結分享，開連結會還原拉桿位置。
         </p>
-        <h2>分數</h2>
+        <h2>分數與社群參與（公開權重、對決 Elo、證據與留言）</h2>
         <p>
-          每張卡片的四項指標為 0–100 編輯主觀評分。網站已沒有投票或留言功能（2026 年 12 月取消：兩者都只儲存在瀏覽器本機，僅發佈者自己看得到，不是真正的全站統計）。
+          每張卡片的四項指標為 0–100 編輯主觀評分，每間學校亦公開顯示權重敏感度波幅，唔再係黑箱數字。訪客可提交模擬器權重計入全站中位數「社群版排名」（同編輯版並排）、參與隨機二揀一學校對決累積真實 Elo 榜、以及喺每間學校專頁提交附來源連結嘅證據或發表留言（先審後出，附防機械人驗證與限流）。
         </p>
       </PageShell>
     );
@@ -235,16 +235,17 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
         via a <code>?rig=</code> link, which restores the slider
         positions on open.
       </p>
-      <h2>Scores on each card</h2>
+      <h2>Scores &amp; Community Participation</h2>
       <p>
         The four Reality metrics (Tuition ROI, Research Rigor, Job
         Market, Sanity / Weather) and the four Delusion metrics (HR
         Vibes, Survey Clout, Intl Cash Cows, ESG PDFs) are 0–100
-        editorial scores, not data pulled from any official source.
-        Treat them like a review score, not a statistic. There is no
-        voting or commenting on this site (removed December 2026: both
-        were stored in the browser only, visible to the poster alone,
-        not real site-wide tallies).
+        editorial scores, with each school&apos;s weight-sensitivity range
+        shown openly. Visitors can submit simulator weights to power the
+        public median Community Rank (displayed side-by-side with
+        Editorial Reality), vote in head-to-head school duels to build a
+        live Elo board, and submit sourced evidence or pre-moderated
+        comments on every university page.
       </p>
       <h2>Corrections</h2>
       <p>
@@ -260,46 +261,36 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
 export function PrivacyPage({ lang = "en", onNavigate }) {
   if (lang === "zh") {
     return (
-      <PageShell kicker="隱私權" title="隱私聲明：我們什麼都不蒐集" backLabel="← 回到稽核榜單" onNavigate={onNavigate}>
+      <PageShell kicker="隱私權" title="隱私聲明：唔使註冊、最少資料" backLabel="← 回到稽核榜單" onNavigate={onNavigate}>
         <p>
-          <b>qs.wtf 沒有帳號系統、沒有追蹤像素、也沒有任何伺服器端活動紀錄。</b>本站亦沒有投票或留言功能。本機只會儲存你的語系偏好：
+          <b>qs.wtf 沒有帳號系統、沒有追蹤像素，亦唔會出售或共享個人資料。</b>瀏覽榜單完全唔會記錄你嘅身份；本機只儲存語系偏好（<code>qswtf_lang</code>）。
         </p>
         <ul className="list-disc space-y-1 pl-5">
-          <li>語系偏好儲存在 <code>qswtf_lang</code>；比對選取重新整理後重置，模擬器配方只存在於你分享嘅 <code>?rig=</code> 連結入面，唔會儲存喺本站。</li>
+          <li>當你主動提交權重投票、學校對決、證據或留言時，伺服器只儲存你提交嘅內容同埋經加鹽雜湊（SHA-256）後嘅 IP 雜湊值作限流防刷榜用途，<b>唔會儲存原始 IP</b>。</li>
+          <li>留言同證據均採先審後出；如啟用 Cloudflare Turnstile 驗證碼，只有提交表單時會載入驗證組件。</li>
         </ul>
-        <p>清除瀏覽器網站資料即可一次清空，本站不載入任何第三方字型或追蹤腳本。</p>
       </PageShell>
     );
   }
   return (
-    <PageShell kicker="PRIVACY" title="Privacy: we collect nothing" backLabel="← Back to the audit" onNavigate={onNavigate}>
+    <PageShell kicker="PRIVACY" title="Privacy: no accounts, minimal data" backLabel="← Back to the audit" onNavigate={onNavigate}>
       <p>
-        <b>qs.wtf has no accounts, no analytics, no tracking pixels and
-        no server-side storage of your activity.</b> There is no
-        voting or commenting on this site either. The only thing stored
-        in your browser is your language preference:
+        <b>qs.wtf has no accounts, no analytics, and no tracking pixels.</b>{" "}
+        Browsing the ranking stores only your language preference in
+        localStorage (<code>qswtf_lang</code>).
       </p>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          Your language preference is stored in localStorage (
-          <code>qswtf_lang</code>).
+          When you voluntarily submit a weight vote, school duel pick,
+          evidence link, or comment, the server stores your submission
+          along with a salted SHA-256 hash of your IP solely for
+          anti-spam rate limiting — <b>raw IP addresses are never stored</b>.
         </li>
         <li>
-          Your compare picks are not stored at all — refresh and
-          they&apos;re gone. A simulator recipe lives only inside a{" "}
-          <code>?rig=</code> link you choose to share; it is never
-          stored by this site.
+          Comments and evidence are pre-moderated before appearing
+          publicly. Compare picks are never stored on the server.
         </li>
       </ul>
-      <p>
-        Clearing your browser&apos;s site data wipes it. There is
-        nothing to export and nothing to delete on our side, because
-        there is no &ldquo;our side&rdquo;.
-      </p>
-      <p>
-        The site loads no third-party fonts, scripts or trackers. The
-        only network requests are the site itself and its own assets.
-      </p>
     </PageShell>
   );
 }

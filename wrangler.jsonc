@@ -1,8 +1,18 @@
 {
   "name": "qs-wtf",
+  "main": "worker.js",
   "compatibility_date": "2026-12-11",
   "assets": {
+    "binding": "ASSETS",
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "qs-wtf-db",
+      "database_id": "da51943a-05a6-4b9c-893e-733627b2ca8a"
+    }
+  ]
 }

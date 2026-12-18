@@ -8,10 +8,13 @@ import {
   TrendingDown,
   Minus,
   Scale,
+  Sliders,
+  FileCheck2,
 } from "lucide-react";
 import { highlightParts } from "../lib/search";
 import { universityPath, isPlainClick } from "../lib/links";
 import { COPY } from "../lib/i18n";
+import { RIG_KEYS, getSchoolSensitivity } from "../lib/rig";
 
 function StatPill({ label, value, barColor }) {
   return (
@@ -65,6 +68,8 @@ function AuditCard({
   lang = "en",
   compareSelected,
   onToggleCompare,
+  onOpenUniversity,
+  communityRank = null,
   matchReason,
   matchField,
   query,
@@ -76,6 +81,7 @@ function AuditCard({
   const [expanded, setExpanded] = useState(false);
   const [peekOtherMode, setPeekOtherMode] = useState(false);
   const [copied, setCopied] = useState(false);
+  const sensitivity = getSchoolSensitivity(uni.id);
 
   const activeMode = peekOtherMode ? (mode === "reality" ? "delusion" : "reality") : mode;
   const isReality = activeMode === "reality";
@@ -205,6 +211,19 @@ function AuditCard({
                   #{uni.realityRank}
                 </span>
                 <span className="hud">REALITY</span>
+                {communityRank && (
+                  <span className="rounded border-2 border-[var(--line)] bg-[var(--paper)] px-2 py-0.5 font-mono text-[11px] font-black text-[var(--ink)]">
+                    {zh ? `社群 #${communityRank}` : `Community #${communityRank}`}
+                  </span>
+                )}
+                {sensitivity && (
+                  <span
+                    className="font-mono text-[10px] font-bold text-[var(--ink-soft)]"
+                    title={zh ? "不同權重配方下的排名波幅" : "Rank range across weighting regimes"}
+                  >
+                    {zh ? "波幅" : "Range"} #{sensitivity.minRank}–#{sensitivity.maxRank}
+                  </span>
+                )}
                 <span className="font-mono text-[11px] font-black text-[var(--ink-soft)]">
                   QS #{uni.qsRank} → #{uni.realityRank}
                 </span>
@@ -239,9 +258,12 @@ function AuditCard({
                 <a
                   href={universityPath(uni)}
                   onClick={(e) => {
-                    if (isPlainClick(e)) e.preventDefault();
+                    if (isPlainClick(e) && onOpenUniversity) {
+                      e.preventDefault();
+                      onOpenUniversity(uni);
+                    }
                   }}
-                  className="text-inherit no-underline"
+                  className="text-inherit no-underline hover:text-[var(--red-deep)] hover:underline"
                 >
                   <Highlighted
                     text={uni.name}
@@ -295,6 +317,19 @@ function AuditCard({
             </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t-2 border-[var(--line-soft)] pt-3 text-xs">
+              <a
+                href={universityPath(uni)}
+                onClick={(e) => {
+                  if (isPlainClick(e) && onOpenUniversity) {
+                    e.preventDefault();
+                    onOpenUniversity(uni);
+                  }
+                }}
+                className="btn-hard btn-red !min-h-0 !px-3 !py-1 !text-xs"
+              >
+                <FileCheck2 className="h-3.5 w-3.5" />
+                <span>{zh ? "專頁 · 證據 · 留言" : "Dossier · Evidence · Comments"}</span>
+              </a>
               <button
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
@@ -303,7 +338,7 @@ function AuditCard({
                 className="btn-hard !min-h-0 !px-3 !py-1 !text-xs"
               >
                 <MessageSquareWarning className="h-3.5 w-3.5" />
-                <span>{zh ? `實證 & 吐槽 (${allComments.length})` : `Receipts (${allComments.length})`}</span>
+                <span>{zh ? `實證 & 敏感度 (${allComments.length})` : `Receipts & Sensitivity (${allComments.length})`}</span>
               </button>
               <button
                 type="button"
@@ -357,6 +392,46 @@ function AuditCard({
                 aria-label={`Receipts for ${uni.name}`}
                 className="mt-3 space-y-3 rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper)] p-3"
               >
+                {sensitivity && (
+                  <div className="rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper-2)] p-3 text-xs">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[var(--red-deep)]">
+                        <Sliders className="h-3.5 w-3.5" />
+                        {zh ? "權重敏感度（點變點郁）" : "Weight Sensitivity"}
+                      </span>
+                      <span className="font-mono text-[11px] font-black">
+                        #{sensitivity.minRank} – #{sensitivity.maxRank}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                      {RIG_KEYS.map((k) => {
+                        const imp = sensitivity.impacts[k];
+                        return (
+                          <div
+                            key={k}
+                            className="rounded border border-[var(--line-soft)] bg-[var(--paper)] px-2 py-1"
+                          >
+                            <div className="truncate text-[10px] text-[var(--ink-soft)]">
+                              {t.simSliders[k]}
+                            </div>
+                            <div
+                              className={`font-mono text-[11px] font-black ${
+                                imp > 0
+                                  ? "text-[var(--green)]"
+                                  : imp < 0
+                                    ? "text-[var(--red)]"
+                                    : "text-[var(--ink-soft)]"
+                              }`}
+                            >
+                              {imp > 0 ? `+${imp}` : imp} {zh ? "位" : "ranks"}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {uni.honors && (
                   <div className="rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper-2)] p-3 text-xs">
                     <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--red-deep)]">

@@ -15,8 +15,9 @@
    本檔所有文案都照呢個講法，唔好改成公式計算。 */
 import { writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { UNIVERSITIES, REALITY_SOURCES } from '../src/data/universities.js';
+import { getSensitivityMap } from '../src/lib/rig.js';
 
-const CONTENT_DATE = '2026-12-15'; // 靜態 SEO 頁首次發佈日；改數據/文案時更新
+const CONTENT_DATE = '2026-12-19'; // 靜態 SEO 頁更新日；改數據/文案時更新
 const ORIGIN = 'https://qs.wtf';
 const dist = new URL('../dist/', import.meta.url);
 if (!existsSync(dist)) { console.error('dist/ missing; run vite build first'); process.exit(1); }
@@ -178,6 +179,7 @@ const INFO = [
 
 /* ---------- 學校頁 ---------- */
 const byReality = [...UNIVERSITIES].sort((a, b) => a.realityRank - b.realityRank);
+const sensitivityMap = getSensitivityMap(UNIVERSITIES);
 const REALITY_LABELS = { roi: 'Tuition ROI', researchRigor: 'Research Rigor', jobMarket: 'Job Market', mentalHealth: 'Sanity / Weather' };
 const DELUSION_LABELS = { academicRep: 'HR Vibes', employerRep: 'Survey Clout', intlRatio: 'Intl Cash Cows', sustainability: 'ESG PDFs' };
 const metricRows = (metrics, labels) => Object.entries(metrics)
@@ -206,14 +208,17 @@ function uniPage(u) {
         { '@type': 'ListItem', position: 2, name: u.name, item: url } ] },
     ],
   };
+  const sens = sensitivityMap.get(u.id);
   const body = `<p><b>${esc(u.shortName)}</b> · ${esc(u.country)} · ${esc(u.region)}</p>
 <div class="card"><div class="ranks">
 <div class="rank"><div class="l">QS 2025 rank</div><div class="n">#${u.qsRank}</div></div>
 <div class="rank"><div class="l">Reality Rank (editorial)</div><div class="n">#${u.realityRank}</div></div>
 <div class="rank"><div class="l">Delusion Rank (satire)</div><div class="n">#${u.delusionRank}</div></div>
+${sens ? `<div class="rank"><div class="l">Sensitivity range</div><div class="n">#${sens.minRank}–#${sens.maxRank}</div></div>` : ''}
 </div>
 <p>Reality Rank is this site's editorial opinion — there is no formula behind it (see <a href="/methodology">Methodology</a>). QS rank shown is QS World University Rankings 2025.</p>
-<p><a href="/#uni=${esc(u.id)}"><b>Open the interactive card for ${esc(u.shortName)} on the ranking →</b></a></p></div>
+<p><a href="/#school=${esc(slug)}"><b>Open interactive page for ${esc(u.shortName)} (Sensitivity, Submit Evidence &amp; Moderated Comments) →</b></a></p>
+<p><a href="/#uni=${esc(u.id)}">View card on the main ranking</a></p></div>
 <h2>Reality take</h2>
 <p><b>${esc(u.reality.headline)}</b></p>
 <p>${esc(u.reality.roast)}</p>

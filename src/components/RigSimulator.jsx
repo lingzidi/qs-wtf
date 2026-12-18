@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Sliders, RotateCcw, Share2, Check, TrendingUp, TrendingDown } from "lucide-react";
+import { Sliders, RotateCcw, Share2, Check, TrendingUp, TrendingDown, Users, Send } from "lucide-react";
 import { COPY } from "../lib/i18n";
 import {
   RIG_KEYS,
@@ -16,7 +16,9 @@ import {
   parseRigParam,
   formatRigParam,
 } from "../lib/rig";
+import { submitCommunityWeights } from "../lib/api";
 import SimulatorFX from "./SimulatorFX";
+import CaptchaField from "./CaptchaField";
 
 // Rig Your Own QS Ranking — now with an actual ranking.
 // Sliders really re-rank all 191 schools (weighted average of editorial
@@ -53,8 +55,15 @@ function DeltaChip({ label, value }) {
   );
 }
 
-function RigSimulator({ universities, lang }) {
+function RigSimulator({
+  universities,
+  lang,
+  communityWeights = null,
+  onCommunityWeightsUpdated,
+  onOpenUniversity,
+}) {
   const t = COPY[lang] || COPY.en;
+  const zh = lang === "zh";
   const [weights, setWeights] = useState(
     () => parseRigParam(window.location.search) || { ...SIM_PRESETS.qs },
   );
@@ -63,12 +72,22 @@ function RigSimulator({ universities, lang }) {
   );
   const [collapsed, setCollapsed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [rightTab, setRightTab] = useState("mine"); // "mine" | "community"
+  const [voteOpen, setVoteOpen] = useState(false);
+  const [captcha, setCaptcha] = useState({ ready: false });
+  const [captchaReset, setCaptchaReset] = useState(0);
+  const [voteBusy, setVoteBusy] = useState(false);
+  const [voteMsg, setVoteMsg] = useState(null); // { ok, text }
   const tweenRef = useRef(0);
   const dirtyRef = useRef(false); // user has changed the recipe
 
   const result = useMemo(
     () => computeRigged(universities, weights),
     [universities, weights],
+  );
+  const communityResult = useMemo(
+    () => (communityWeights?.median ? computeRigged(universities, communityWeights.median) : null),
+    [universities, communityWeights],
   );
   const mood = moodFor(weights);
 
@@ -85,10 +104,11 @@ function RigSimulator({ universities, lang }) {
   }, [weights]);
 
   const applyPreset = useCallback(
-    (key) => {
+    (key, customTarget = null) => {
       dirtyRef.current = true;
       setActivePreset(key);
-      const target = SIM_PRESETS[key];
+      const target = customTarget || SIM_PRESETS[key];
+      if (!target) return;
       cancelAnimationFrame(tweenRef.current);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setWeights({ ...target });
@@ -109,6 +129,46 @@ function RigSimulator({ universities, lang }) {
     },
     [weights],
   );
+
+  const handleVoteSubmit = async (e) => {
+    e.preventDefault();
+    if (voteBusy) return;
+    setVoteBusy(true);
+    setVoteMsg(null);
+    try {
+      const data = await submitCommunityWeights({
+        vibes: Math.round(weights.vibes),
+        whales: Math.round(weights.whales),
+        pdfs: Math.round(weights.pdfs),
+        outcomes: Math.round(weights.outcomes),
+        challengeToken: captcha.challengeToken,
+        challengeAnswer: captcha.challengeAnswer,
+        turnstileToken: captcha.turnstileToken,
+        website: captcha.website,
+      });
+      if (onCommunityWeightsUpdated) {
+        onCommunityWeightsUpdated({
+          count: data.count,
+          median: data.median,
+          updatedAt: data.updatedAt,
+        });
+      }
+      setVoteMsg({
+        ok: true,
+        text: zh
+          ? `已記錄你嘅權重！目前累積 ${data.count} 票，社群版排名已即時更新。`
+          : `Weights recorded! ${data.count} community votes total — Community Rank updated live.`,
+      });
+      setRightTab("community");
+      setVoteOpen(false);
+      setCaptchaReset((n) => n + 1);
+    } catch (err) {
+      setVoteMsg({ ok: false, text: err.message });
+      setCaptchaReset((n) => n + 1);
+    } finally {
+      setVoteBusy(false);
+    }
+  };
 
   useEffect(() => () => cancelAnimationFrame(tweenRef.current), []);
 
@@ -281,6 +341,21 @@ function RigSimulator({ universities, lang }) {
                   {t.simPresets[key].label}
                 </button>
               ))}
+              {communityWeights?.median && (
+                <button
+                  type="button"
+                  onClick={() => applyPreset("community", communityWeights.median)}
+                  aria-pressed={activePreset === "community"}
+                  className={`btn-hard !min-h-0 !px-3.5 !py-1.5 !text-[13px] ${
+                    activePreset === "community" ? "!bg-[var(--red)] !text-white" : ""
+                  }`}
+                >
+                  <Users className="h-3.5 w-3.5" />
+                  {zh
+                    ? `社群中位數 (${communityWeights.count} 票)`
+                    : `Community Median (${communityWeights.count})`}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => applyPreset("qs")}
@@ -344,10 +419,71 @@ function RigSimulator({ universities, lang }) {
                   <strong>{t.simVerdictPrefix}</strong>
                   {verdict}
                 </p>
-                <button type="button" onClick={shareRecipe} className="btn-hard btn-red mt-4 !text-sm">
-                  {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-                  {copied ? t.rigShared : t.rigShare}
-                </button>
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVoteOpen((v) => !v);
+                      setVoteMsg(null);
+                    }}
+                    className="btn-hard btn-red !text-sm"
+                  >
+                    <Send className="h-4 w-4" />
+                    {zh ? "提交我嘅權重（計入社群版排名）" : "Submit my weights to Community Rank"}
+                  </button>
+                  <button type="button" onClick={shareRecipe} className="btn-hard !text-sm">
+                    {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+                    {copied ? t.rigShared : t.rigShare}
+                  </button>
+                </div>
+
+                {voteOpen && (
+                  <form
+                    onSubmit={handleVoteSubmit}
+                    className="mt-3 space-y-3 rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3.5 text-[var(--ink)] shadow-[4px_4px_0_var(--line)]"
+                  >
+                    <p className="text-xs font-bold text-[var(--ink-soft)]">
+                      {zh
+                        ? "提交後會納入全站公開權重中位數，即時更新「社群版排名」同編輯版並排對照（每 IP 每日限 5 次）。"
+                        : "Your weights join the public median to compute the live Community Rank alongside our Editorial Rank (max 5/day per IP)."}
+                    </p>
+                    <CaptchaField lang={lang} onChange={setCaptcha} resetKey={captchaReset} />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="submit"
+                        disabled={voteBusy || !captcha.ready}
+                        className="btn-hard btn-red !min-h-0 !px-4 !py-1.5 !text-xs"
+                      >
+                        {voteBusy
+                          ? zh
+                            ? "提交中…"
+                            : "Submitting…"
+                          : zh
+                            ? "確認提交權重"
+                            : "Confirm weight vote"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVoteOpen(false)}
+                        className="text-xs font-bold text-[var(--ink-soft)] underline underline-offset-4"
+                      >
+                        {zh ? "取消" : "Cancel"}
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                {voteMsg && (
+                  <p
+                    className={`mt-3 rounded-lg border-2 px-3 py-2 text-xs font-bold ${
+                      voteMsg.ok
+                        ? "border-[var(--green)] bg-[var(--paper-2)] text-[var(--green)]"
+                        : "border-[var(--red)] bg-[var(--paper-2)] text-[var(--red)]"
+                    }`}
+                  >
+                    {voteMsg.text}
+                  </p>
+                )}
                 <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
                   <div className="min-w-0 break-words rounded-xl border-2 border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)]">
                     <p className="hud !text-[var(--green)]">
@@ -387,59 +523,160 @@ function RigSimulator({ universities, lang }) {
                 </p>
               </div>
 
-              {/* Rigged Top 10 */}
+              {/* Rigged Top 10 / Community vs Editorial Side-by-Side */}
               <div className="min-w-0 rounded-xl border-[3px] border-[var(--line)] bg-[var(--paper-2)] p-3 text-[var(--ink)] shadow-[6px_6px_0_var(--line)] sm:p-4">
-                <h3 className="font-display text-xl leading-none">{t.rigTop10}</h3>
-                <p className="mt-1 break-all font-mono text-[11px] font-bold text-[var(--ink-soft)]">
-                  ?rig={formatRigParam(weights)}
-                </p>
-                <ol className="relative mt-3 divide-y divide-[var(--line-soft)] overflow-hidden">
-                  {result.top10.map((row) => (
-                    <li
-                      key={row.uni.id}
-                      ref={(el) => {
-                        if (el) rowEls.current.set(row.uni.id, el);
-                        else rowEls.current.delete(row.uni.id);
-                      }}
-                      className="rig-row relative bg-[var(--paper-2)]"
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-xl leading-none">
+                    {rightTab === "community"
+                      ? zh
+                        ? "社群版 TOP 10"
+                        : "COMMUNITY TOP 10"
+                      : t.rigTop10}
+                  </h3>
+                  <div className="flex rounded-full border-2 border-[var(--line)] bg-[var(--paper)] p-0.5 text-[11px] font-black">
+                    <button
+                      type="button"
+                      onClick={() => setRightTab("mine")}
+                      aria-pressed={rightTab === "mine"}
+                      className={`rounded-full px-2.5 py-0.5 transition ${
+                        rightTab === "mine" ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--ink-soft)]"
+                      }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          window.location.hash = `uni=${row.uni.id}`;
-                        }}
-                        className="flex w-full items-center gap-2 py-2 text-left sm:gap-3"
-                        aria-label={`${row.uni.name}: rigged #${row.rigRank}, QS #${row.uni.qsRank}, Reality #${row.uni.realityRank}`}
-                      >
-                        <span
-                          className={`font-display w-7 shrink-0 text-center text-2xl leading-none sm:w-9 ${
-                            row.rigRank === 1 ? "text-[var(--red)]" : ""
-                          }`}
+                      {zh ? "你嘅配方" : "Your Rig"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRightTab("community")}
+                      aria-pressed={rightTab === "community"}
+                      className={`rounded-full px-2.5 py-0.5 transition ${
+                        rightTab === "community" ? "bg-[var(--red)] text-white" : "text-[var(--ink-soft)]"
+                      }`}
+                    >
+                      {zh
+                        ? `社群版 (${communityWeights?.count || 0})`
+                        : `Community (${communityWeights?.count || 0})`}
+                    </button>
+                  </div>
+                </div>
+
+                {rightTab === "community" ? (
+                  communityResult ? (
+                    <>
+                      <p className="mt-1.5 break-words font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                        {zh ? "社群中位數權重：" : "Community median: "}
+                        {RIG_KEYS.map(
+                          (k) => `${t.simSliders[k]} ${Math.round(communityResult.normalized[k] * 100)}%`,
+                        ).join(" · ")}
+                      </p>
+                      <ol className="relative mt-3 divide-y divide-[var(--line-soft)] overflow-hidden">
+                        {communityResult.top10.map((row) => (
+                          <li key={row.uni.id} className="relative bg-[var(--paper-2)]">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (onOpenUniversity) onOpenUniversity(row.uni);
+                                else window.location.hash = `uni=${row.uni.id}`;
+                              }}
+                              className="flex w-full items-center gap-2 py-2 text-left sm:gap-3"
+                            >
+                              <span
+                                className={`font-display w-7 shrink-0 text-center text-2xl leading-none sm:w-9 ${
+                                  row.rigRank === 1 ? "text-[var(--red)]" : ""
+                                }`}
+                              >
+                                {row.rigRank}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block break-words text-sm font-black">
+                                  {row.uni.shortName}
+                                  <span className="ml-2 font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                                    {row.score.toFixed(1)}
+                                  </span>
+                                </span>
+                                <span className="block break-words text-[11px] font-medium text-[var(--ink-soft)]">
+                                  {zh
+                                    ? `編輯 Reality #${row.uni.realityRank} · QS #${row.uni.qsRank}`
+                                    : `Editorial #${row.uni.realityRank} · QS #${row.uni.qsRank}`}
+                                </span>
+                              </span>
+                              <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center">
+                                <DeltaChip
+                                  label={t.rigVsReality}
+                                  value={row.uni.realityRank - row.rigRank}
+                                />
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
+                    </>
+                  ) : (
+                    <div className="mt-4 rounded-lg border-2 border-dashed border-[var(--line-soft)] p-5 text-center text-xs text-[var(--ink-soft)]">
+                      <p className="font-black text-[var(--ink)]">
+                        {zh ? "未有社群權重投票" : "No community weight votes yet"}
+                      </p>
+                      <p className="mt-1">
+                        {zh
+                          ? "調好左邊拉桿再撳「提交我嘅權重」，成為第一個定社群中位數嘅人！"
+                          : "Adjust the sliders and hit Submit my weights to cast the first public vote."}
+                      </p>
+                    </div>
+                  )
+                ) : (
+                  <>
+                    <p className="mt-1 break-all font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                      ?rig={formatRigParam(weights)}
+                    </p>
+                    <ol className="relative mt-3 divide-y divide-[var(--line-soft)] overflow-hidden">
+                      {result.top10.map((row) => (
+                        <li
+                          key={row.uni.id}
+                          ref={(el) => {
+                            if (el) rowEls.current.set(row.uni.id, el);
+                            else rowEls.current.delete(row.uni.id);
+                          }}
+                          className="rig-row relative bg-[var(--paper-2)]"
                         >
-                          {row.rigRank}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block break-words text-sm font-black">
-                            {row.uni.shortName}
-                            <span className="ml-2 font-mono text-[11px] font-bold text-[var(--ink-soft)]">
-                              {row.score.toFixed(1)}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (onOpenUniversity) onOpenUniversity(row.uni);
+                              else window.location.hash = `uni=${row.uni.id}`;
+                            }}
+                            className="flex w-full items-center gap-2 py-2 text-left sm:gap-3"
+                            aria-label={`${row.uni.name}: rigged #${row.rigRank}, QS #${row.uni.qsRank}, Reality #${row.uni.realityRank}`}
+                          >
+                            <span
+                              className={`font-display w-7 shrink-0 text-center text-2xl leading-none sm:w-9 ${
+                                row.rigRank === 1 ? "text-[var(--red)]" : ""
+                              }`}
+                            >
+                              {row.rigRank}
                             </span>
-                          </span>
-                          <span className="block break-words text-[11px] font-medium text-[var(--ink-soft)]">
-                            {row.uni.name}
-                          </span>
-                        </span>
-                        <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center">
-                          <DeltaChip label={t.rigVsQs} value={row.uni.qsRank - row.rigRank} />
-                          <DeltaChip
-                            label={t.rigVsReality}
-                            value={row.uni.realityRank - row.rigRank}
-                          />
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
+                            <span className="min-w-0 flex-1">
+                              <span className="block break-words text-sm font-black">
+                                {row.uni.shortName}
+                                <span className="ml-2 font-mono text-[11px] font-bold text-[var(--ink-soft)]">
+                                  {row.score.toFixed(1)}
+                                </span>
+                              </span>
+                              <span className="block break-words text-[11px] font-medium text-[var(--ink-soft)]">
+                                {row.uni.name}
+                              </span>
+                            </span>
+                            <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center">
+                              <DeltaChip label={t.rigVsQs} value={row.uni.qsRank - row.rigRank} />
+                              <DeltaChip
+                                label={t.rigVsReality}
+                                value={row.uni.realityRank - row.rigRank}
+                              />
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
               </div>
             </div>
           </>
