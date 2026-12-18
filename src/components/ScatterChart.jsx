@@ -50,7 +50,7 @@ function ScatterChart({ universities, lang = "en", onOpenUniversity }) {
   );
 
   const pickRegion = (r) => { setRegion(r); setCountry("All"); setActive(null); };
-  const pickCountry = (c) => { setCountry(c); setActive(null); };
+  const pickCountry = (c) => { setCountry(c); setRegion("All"); setActive(null); };
 
   const chip = (on) =>
     `min-h-[40px] rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
