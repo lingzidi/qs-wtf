@@ -764,6 +764,7 @@ export default function App() {
             </a>
           ))}
           <a href="/sitemap.xml" className="text-[var(--red-deep)] underline underline-offset-4">{t.footerLinks.sitemap}</a>
+          <a href="https://github.com/lingzidi/qs-wtf" target="_blank" rel="noreferrer" className="text-[var(--red-deep)] underline underline-offset-4">GitHub</a>
         </p>
         <p className="mt-2">{t.footerMeta}</p>
         <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px]">
