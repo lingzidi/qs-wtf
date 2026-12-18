@@ -32,27 +32,37 @@ npm run dev
 npm run build
 ```
 
-## SEO / sitemap（build 時自動生成）
+## SEO / sitemap (generated at build time)
 
-`npm run build` 嘅 postbuild 會跑 `tools/build-icons.mjs` 之後再跑
-`tools/build-seo.mjs`，由 `src/data/universities.js`（191 間學校唯一
-數據源）生成，唔使人手維護、唔使 commit 生成頁：
+The `npm run build` postbuild step runs `tools/build-icons.mjs` and then
+`tools/build-seo.mjs`, generating pages from `src/data/universities.js`
+(the single data source for all 191 universities). No manual maintenance
+is needed, and the generated pages do not need to be committed:
 
-- `dist/about.html`、`dist/methodology.html`、`dist/privacy.html`
-  （URL `/about`、`/methodology`、`/privacy`；SPA hash 版 `/#/about`
-  等保留唔郁，舊分享連結照用）。文字跟 `src/components/InfoPages.jsx`
-  英文版，改嗰邊記得同步 `tools/build-seo.mjs` 入面嘅 INFO。
-- `dist/university/<slug>.html` ×191（URL `/university/<slug>`）。
-  slug 由數據 `id` 穩定生成（底線轉連字號，例 `ut_austin` →
-  `ut-austin`）；改 id 即改 URL，唔好隨便改。
-- `dist/sitemap.xml`：195 條（首頁 + 3 資訊頁 + 191 學校頁），
-  零 hash、零跨 host。`public/sitemap.xml` 只係未跑 build-seo 時嘅
-  核心 4 頁 fallback，build 時會俾 dist 版覆蓋。
-- `lastmod` 用 `tools/build-seo.mjs` 嘅 `CONTENT_DATE`（內容/數據
-  最後實質更新日），唔係 build 日；改排名數據或靜態頁文字時一齊更新佢。
-- 數據格式唔啱（唔係 191 間、Reality Rank 唔唯一 1–191、slug 撞名、
-  缺必填欄）build-seo 會 throw 令 build fail，唔會靜靜雞出錯 sitemap。
-- Reality Rank 係編輯意見、冇公式，方法論權重只係參考權重；
-  所有生成頁文案都照呢個講法。
-- `public/robots.txt` 已有 `Sitemap: https://qs.wtf/sitemap.xml`。
-  部署後喺 Google Search Console 提交 `https://qs.wtf/sitemap.xml`。
+- `dist/about.html`, `dist/methodology.html`, `dist/privacy.html`
+  (URLs `/about`, `/methodology`, `/privacy`; the SPA hash versions such
+  as `/#/about` are kept as-is, so old shared links still work). The copy
+  follows the English version in `src/components/InfoPages.jsx` — if you
+  change it there, remember to sync the INFO block in
+  `tools/build-seo.mjs`.
+- `dist/university/<slug>.html` x191 (URL `/university/<slug>`).
+  Slugs are generated stably from the data `id` (underscores become
+  hyphens, e.g. `ut_austin` -> `ut-austin`); changing an id changes the
+  URL, so do not change ids casually.
+- `dist/sitemap.xml`: 195 entries (homepage + 3 info pages + 191
+  university pages), with no hashes and no cross-host URLs.
+  `public/sitemap.xml` is only a 4-page core fallback for when build-seo
+  has not run; the dist version overwrites it at build time.
+- `lastmod` uses `CONTENT_DATE` in `tools/build-seo.mjs` (the date the
+  content/data was last substantively updated), not the build date;
+  update it whenever ranking data or static-page copy changes.
+- If the data format is wrong (not 191 universities, Reality Rank not
+  unique across 1-191, slug collisions, missing required fields),
+  build-seo throws and fails the build rather than silently emitting a
+  broken sitemap.
+- Reality Rank is editorial opinion, not a formula, and the methodology
+  weights are reference weights only; all generated-page copy follows
+  this wording.
+- `public/robots.txt` already includes
+  `Sitemap: https://qs.wtf/sitemap.xml`. After deploying, submit
+  `https://qs.wtf/sitemap.xml` in Google Search Console.
