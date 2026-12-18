@@ -24,6 +24,13 @@
   --shadow: 8px 8px 0 var(--ink);
   --shadow-sm: 4px 4px 0 var(--ink);
   --ledger-line: rgba(22, 19, 14, 0.07);
+  /* Two typefaces: display serif + body sans. Mono is reserved for
+     numbers and file labels (hud, folder tabs, the audit strip). */
+  --font-display: Georgia, "Times New Roman", "Songti TC", "PMingLiU",
+    "PingFang HK", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -46,23 +53,24 @@
   }
 }
 
-/* Delusion Mode: gold-foil brochure over deep purple. */
+/* Delusion Mode: the same audit file after hours — ink-black paper,
+   paper-white ink, red pen. No purple, no gold foil. */
 .mode-delusion {
-  --paper: #1c1029;
-  --paper-2: #261838;
-  --ink: #f5e9c8;
-  --ink-soft: #c9b8a3;
-  --line: #f5e9c8;
-  --line-soft: #4a3a63;
-  --red: #ff5a3c;
-  --red-deep: #ffb03a;
-  --sand: #d9a55c;
-  --sand-soft: #33244d;
+  --paper: #16130e;
+  --paper-2: #201c16;
+  --ink: #f2ecdf;
+  --ink-soft: #b8b0a0;
+  --line: #f2ecdf;
+  --line-soft: #3a352b;
+  --red: #ff4d5e;
+  --red-deep: #ff7582;
+  --sand: #b8b0a0;
+  --sand-soft: #2c2417;
   --green: #4cc38a;
   --gold: #f5b82e;
   --shadow: 8px 8px 0 rgba(0, 0, 0, 0.6);
   --shadow-sm: 4px 4px 0 rgba(0, 0, 0, 0.6);
-  --ledger-line: rgba(245, 233, 200, 0.08);
+  --ledger-line: rgba(242, 236, 223, 0.08);
 }
 
 @layer base {
@@ -73,8 +81,7 @@
     scroll-margin-top: 92px;
   }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, "PingFang HK", "Microsoft JhengHei", sans-serif;
+    font-family: var(--font-sans);
     background: var(--paper);
     color: var(--ink);
     overflow-x: clip;
@@ -86,12 +93,12 @@
 }
 
 .font-display {
-  font-family: Georgia, "Times New Roman", "Songti TC", "PMingLiU",
-    "PingFang HK", serif;
+  font-family: var(--font-display);
   font-weight: 900;
 }
+.font-mono,
 .font-mono-num {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -145,9 +152,9 @@
 .btn-red:hover {
   color: #fff;
 }
-.btn-gold {
-  background: var(--gold);
-  color: #16130e;
+.btn-paper {
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
 .kicker {
@@ -157,8 +164,9 @@
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.18em;
-  background: var(--gold);
-  color: #16130e;
+  background: var(--paper-2);
+  color: var(--red);
+  border-color: var(--red);
   transform: rotate(-1.2deg);
 }
 
@@ -172,7 +180,7 @@
   flex-wrap: wrap;
 }
 .sec-head .no {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-weight: 700;
   color: var(--red);
   font-size: 15px;
@@ -188,7 +196,7 @@
   border: 3px solid var(--red);
   border-radius: 50%;
   color: var(--red);
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-weight: 900;
   font-size: 17px;
   transform: rotate(-8deg);
@@ -217,7 +225,7 @@
   border-right: none;
 }
 .ledger .num {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-weight: 700;
   font-size: clamp(22px, 3vw, 34px);
   line-height: 1.1;
@@ -246,7 +254,7 @@
   display: inline-block;
   border: 4px solid var(--red);
   color: var(--red);
-  font-family: Georgia, "Songti TC", "PMingLiU", serif;
+  font-family: var(--font-display);
   font-weight: 900;
   text-align: center;
   padding: 8px 16px 6px;
@@ -308,8 +316,9 @@
 }
 
 mark.hl {
-  background: var(--gold);
-  color: #16130e;
+  background: var(--sand-soft);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--red);
   padding: 0 2px;
   border-radius: 2px;
 }
@@ -324,27 +333,11 @@ input[type="range"].qs-range {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--red);
   outline-offset: 2px;
 }
 
-/* --- ticker -------------------------------------------------------- */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
+/* --- audit strip: static, see SatireTicker.jsx (ticker removed) --- */
 
 /* --- mode wipe (theothersideoftruth-style full-screen reveal) ------ */
 .mode-wipe {
@@ -359,15 +352,15 @@ input[type="range"].qs-range {
   transform-origin: left center;
 }
 .mode-wipe.to-delusion {
-  background: linear-gradient(115deg, #2a1544 0%, #4a1e6e 55%, #b8860b 130%);
-  color: #f5e9c8;
+  background: #16130e;
+  color: #f2ecdf;
 }
 .mode-wipe.to-reality {
   background: var(--red);
   color: #fff;
 }
 .mode-wipe .wipe-word {
-  font-family: Georgia, "Songti TC", serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(44px, 11vw, 150px);
   letter-spacing: 0.04em;
@@ -434,18 +427,17 @@ input[type="range"].qs-range {
 }
 .audit-switch[data-mode="delusion"] .knob {
   transform: translateX(5px);
-  background: linear-gradient(120deg, #7b2d8b, var(--gold));
+  background: var(--ink);
 }
 .audit-switch[data-mode="reality"] .knob {
   transform: translateX(calc(100% + 5px));
-  background: var(--gold);
-}
-.audit-switch[data-mode="delusion"] .side-delusion,
-.audit-switch[data-mode="reality"] .side-reality {
-  color: #16130e;
+  background: var(--red);
 }
 .audit-switch[data-mode="delusion"] .side-delusion {
-  color: #fff8e1;
+  color: var(--paper);
+}
+.audit-switch[data-mode="reality"] .side-reality {
+  color: #fff;
 }
 
 /* --- hero ---------------------------------------------------------- */
@@ -464,7 +456,7 @@ input[type="range"].qs-range {
   right: 1.2vw;
   top: 50%;
   transform: translateY(-54%) rotate(3deg);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(160px, 26vw, 460px);
   line-height: 0.8;
@@ -611,7 +603,7 @@ input[type="range"].qs-range {
 
 /* HUD corner labels */
 .hud {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -665,7 +657,7 @@ button.hud:hover {
   top: 50%;
   transform: translateY(-50%);
   writing-mode: vertical-rl;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(72px, 7vw, 120px);
   line-height: 0.9;
@@ -716,7 +708,7 @@ button.hud:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(90px, 17vw, 290px);
   letter-spacing: 0.02em;
@@ -758,40 +750,28 @@ button.hud:hover {
 }
 
 /* --- Rig simulator moods (scene repaint per dominant weight) -------- */
+/* Simulator moods converge to paper tints; the only accents are
+   ink, red pen, and green for the reality/outcomes status. */
 .rig-section {
   --rig-bg: var(--paper-2);
-  --rig-accent: var(--gold);
+  --rig-accent: var(--red);
   background: var(--rig-bg);
   transition: background 0.6s ease;
 }
-.rig-section[data-mood="gold"] {
-  --rig-bg: linear-gradient(140deg, #fff7dd, #f7e3ac 60%, #eec95e);
-  --rig-accent: #b8860b;
-  color: #16130e;
-}
-.rig-section[data-mood="money"] {
-  --rig-bg: linear-gradient(140deg, #e9f7df, #bfe6b0 55%, #7cc46a);
-  --rig-accent: #1d6b4f;
-  color: #12240f;
-}
+.rig-section[data-mood="gold"],
+.rig-section[data-mood="money"],
 .rig-section[data-mood="greenwash"] {
-  --rig-bg: linear-gradient(140deg, #e2f5ec, #a8dec6 55%, #57b58c);
-  --rig-accent: #14624a;
-  color: #0c241b;
+  --rig-bg: var(--sand-soft);
+  --rig-accent: var(--ink);
 }
 .rig-section[data-mood="reality"] {
   --rig-bg: var(--paper-2);
   --rig-accent: var(--red);
 }
 .rig-section[data-mood="chaos"] {
-  --rig-bg: linear-gradient(140deg, #2a1544, #4a1e6e 60%, #7b2d8b);
-  --rig-accent: #f5b82e;
-  color: #f5e9c8;
-}
-.mode-delusion .rig-section[data-mood="gold"],
-.mode-delusion .rig-section[data-mood="money"],
-.mode-delusion .rig-section[data-mood="greenwash"] {
-  color: #16130e;
+  --rig-bg: #16130e;
+  --rig-accent: var(--red);
+  color: #f2ecdf;
 }
 .rig-row {
   will-change: transform;
@@ -823,7 +803,7 @@ button.hud:hover {
 .audit-tape {
   background: repeating-linear-gradient(
     -45deg,
-    var(--gold) 0 18px,
+    var(--red) 0 18px,
     #16130e 18px 36px
   );
   height: 12px;
@@ -845,7 +825,7 @@ button.hud:hover {
   border-bottom: none;
   border-radius: 10px 16px 0 0;
   padding: 5px 16px 7px;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -855,7 +835,7 @@ button.hud:hover {
   max-width: 100%;
 }
 .delta-mega {
-  font-family: Georgia, "Songti TC", serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(46px, 6vw, 74px);
   line-height: 0.95;
@@ -1027,11 +1007,6 @@ button.hud:hover {
   }
   .balloon-btn {
     animation: none;
-  }
-  .animate-marquee {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
   }
   /* Act 1 collapses to a static, fully-corrected sheet. */
   .act1 {

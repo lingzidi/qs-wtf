@@ -1,42 +1,57 @@
-const TICKER_ITEMS = {
-  en: [
-    "💸 PAY-TO-RANK: Schools submit their own survey contact lists—and QS sells paid consulting to 'curate' them",
-    "🖨️ DELUSION #1 & #2: Tsinghua & Peking rule solely on 90k papers/yr—profs read 2008 PPTs while students self-teach & grind",
-    "👑 UK HOME-COURT BOOST: Imperial, UCL, Oxford, Cambridge, Edinburgh & Bristol all vaulted into Delusion Top 15",
-    "🤡 MATH CONTRADICTION: QS ranks Vanderbilt #265 (30/100 Employer Rep) while UNSW (#19) loses to Vandy in Nature Index research",
-    "📧 45% EMAIL ECHO CHAMBER: Asking profs to name '30 foreign unis' = copy-pasting last year's list while US T30s cannibalize 10 domestic slots",
-    "🇦🇪 POACHING METRIC: 'International Faculty Ratio' literally rewards Gulf universities poaching foreign profs & HK counting mainlanders",
-    "🏰 IMPERIAL #2: Ranked above Stanford & Harvard in QS; ranked #1 in £1,800/mo moldy South Ken studios",
-  ],
-  zh: [
-    "💸 付費買排行：學校自提問卷聯絡名單，QS 還貼心販售「問卷名單策展顧問服務」",
-    "🖨️ 幻覺 #1 & #2：清華與北大老師念十年前 PPT 放生學生，全靠頂級做題家自學狂印 9 萬篇論文登頂",
-    "👑 英國主場狂加分：帝國理工、UCL、牛津、劍橋、愛丁堡、曼大集體被倫敦 QS 抬進幻覺前 15 名",
-    "🤡 數學矛盾：范德堡大學雇主聲譽僅 30/100（總榜 #265），Nature Index 研究量卻贏過 8.2 萬人的 UNSW (#19)",
-    "📧 45% 問卷回音室：逼教授填 30 所外國大學＝直接抄去年榜單，美國前 30 名被迫互搶 10 個國內名額",
-    "🇦🇪 挖角指標：國際教師比例本質上是獎勵海灣國家重金挖外籍教授，以及香港把中國大陸師生算成外國人",
-    "🏰 帝國理工 #2：在 QS 贏過史丹佛與哈佛，同時蟬聯倫敦 £1,800/月發霉單人房第 1 名",
-  ],
+import { UNIVERSITIES } from "../data/universities";
+
+// Static audit strip (replaced the scrolling satire ticker). Every
+// number is computed from the data at render, none hard-coded:
+// school count, median |QS − Reality|, and the inflated / robbed /
+// exact split. QS ranks shown across the site are QS 2025; Reality
+// Rank is editorial opinion, not a formula — stated here, in plain
+// type, where the ticker used to shout.
+const deltas = UNIVERSITIES.map((u) => u.qsRank - u.realityRank);
+const absSorted = [...deltas].map(Math.abs).sort((a, b) => a - b);
+const STATS = {
+  n: UNIVERSITIES.length,
+  medianAbs: absSorted[Math.floor(absSorted.length / 2)],
+  inflated: deltas.filter((d) => d < 0).length,
+  robbed: deltas.filter((d) => d > 0).length,
+  exact: deltas.filter((d) => d === 0).length,
 };
 
 export default function SatireTicker({ isReality, lang = "en" }) {
-  const items = TICKER_ITEMS[lang] || TICKER_ITEMS.en;
+  const zh = lang === "zh";
+  const items = zh
+    ? [
+        `§ 審計檔案 QS-2025`,
+        `${STATS.n} 校`,
+        `Reality Rank 1–${STATS.n} = 編輯意見`,
+        `|Δ| 中位數 ${STATS.medianAbs}`,
+        `${STATS.inflated} 灌水 · ${STATS.robbed} 被冤 · ${STATS.exact} 排啱`,
+        ...(isReality ? [] : [`幻覺榜 = 諷刺重排`]),
+      ]
+    : [
+        `§ AUDIT FILE QS-2025`,
+        `${STATS.n} schools`,
+        `Reality Rank 1–${STATS.n} = editorial opinion`,
+        `median |Δ| ${STATS.medianAbs}`,
+        `${STATS.inflated} inflated · ${STATS.robbed} robbed · ${STATS.exact} exact`,
+        ...(isReality ? [] : [`Delusion Rank = satire re-rank`]),
+      ];
   return (
     <div
-      className={`overflow-hidden border-b py-1.5 text-xs font-bold tracking-wide ${
-        isReality
-          ? "border-yellow-400/30 bg-yellow-400 text-black"
-          : "border-amber-400/30 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-black"
-      }`}
+      data-audit-strip="static"
+      className="border-b-2 border-[var(--line)] bg-[var(--paper-2)] text-[var(--ink)]"
     >
-      <div className="animate-marquee flex whitespace-nowrap">
-        {[...items, ...items].map((item, idx) => (
-          <span key={idx} className="mx-8 inline-flex items-center gap-2">
-            <span>{item}</span>
-            <span className="opacity-40">///</span>
+      <p className="mx-auto flex max-w-[1400px] flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-2 font-mono text-[11px] font-bold leading-relaxed tracking-wide sm:px-6 sm:text-xs lg:px-10">
+        {items.map((item, i) => (
+          <span key={item} className="inline-flex items-baseline gap-3">
+            {i > 0 && (
+              <span aria-hidden="true" className="text-[var(--red)]">
+                ·
+              </span>
+            )}
+            <span className={i === 0 ? "text-[var(--red)]" : undefined}>{item}</span>
           </span>
         ))}
-      </div>
+      </p>
     </div>
   );
 }

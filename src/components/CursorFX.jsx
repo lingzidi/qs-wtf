@@ -42,7 +42,7 @@ export default function CursorFX({ label }) {
 
   return (
     <div ref={pillRef} className="cursor-pill" aria-hidden="true">
-      ✒️ {label}
+      ✎ {label}
     </div>
   );
 }

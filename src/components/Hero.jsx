@@ -111,7 +111,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
             <h1 className="font-display mt-4 text-[clamp(29px,8.6vw,96px)] leading-[1.02] tracking-tight">
               {isReality ? t.heroLine1Reality : t.heroLine1Delusion}
               <br />
-              <span className={isReality ? "red-pen-word" : "text-[var(--gold)]"}>
+              <span className="red-pen-word">
                 <Letters text={isReality ? t.heroLine2Reality : t.heroLine2Delusion} />
               </span>
             </h1>
@@ -123,7 +123,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
               <a href="#ranking" className="btn-hard btn-red">
                 {t.ctaAudit}
               </a>
-              <a href="#rig" className="btn-hard btn-gold">
+              <a href="#rig" className="btn-hard btn-paper">
                 {t.ctaRig}
               </a>
               <button
@@ -136,8 +136,8 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
                 className="audit-switch"
               >
                 <span className="knob" aria-hidden="true" />
-                <span className="side side-delusion">✨ {t.modeDelusion}</span>
-                <span className="side side-reality">💀 {t.modeReality}</span>
+                <span className="side side-delusion">† {t.modeDelusion}</span>
+                <span className="side side-reality">§ {t.modeReality}</span>
               </button>
             </div>
           </div>
@@ -190,7 +190,7 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
                     onClick={() => setPopped(false)}
                     className="pointer-events-auto relative z-20 mt-6 min-h-11 rounded-full bg-[var(--paper)] px-4 py-2 text-[12px] font-black text-[var(--red-deep)] underline underline-offset-4"
                   >
-                    🎈 {t.balloonReinflate}
+                    ↺ {t.balloonReinflate}
                   </button>
                 </div>
               )}

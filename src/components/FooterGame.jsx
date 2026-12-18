@@ -119,7 +119,7 @@ function FooterGame({ universities, lang }) {
                       onClick={() => {
                         window.location.hash = `uni=${uni.id}`;
                       }}
-                      className="btn-hard btn-gold !text-sm"
+                      className="btn-hard btn-paper !text-sm"
                     >
                       {t.gameOpen}
                     </button>

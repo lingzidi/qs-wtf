@@ -4,8 +4,6 @@ import {
   Trophy,
   TrendingDown,
   TrendingUp,
-  Sparkles,
-  Skull,
   X,
   Scale,
 } from "lucide-react";
@@ -374,7 +372,7 @@ export default function App() {
           aria-hidden="true"
         >
           <span className="wipe-word">
-            {wipe.to === "delusion" ? `✨ ${t.modeDelusion}` : `💀 ${t.modeReality}`}
+            {wipe.to === "delusion" ? `† ${t.modeDelusion}` : `§ ${t.modeReality}`}
           </span>
         </div>
       )}
@@ -409,7 +407,7 @@ export default function App() {
           >
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-[2.5px] border-[var(--line)] text-sm font-black tracking-tighter shadow-[3px_3px_0_var(--line)] sm:h-10 sm:w-10 sm:text-base ${
-                isReality ? "bg-[var(--gold)] text-[#16130e]" : "bg-[var(--red)] text-white"
+                isReality ? "bg-[var(--red)] text-white" : "bg-[var(--ink)] text-[var(--paper)]"
               }`}
             >
               QS?
@@ -473,7 +471,7 @@ export default function App() {
                 !isReality ? "bg-[var(--red)] text-white shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <span aria-hidden="true">†</span>
               <span>{t.modeDelusion}</span>
             </button>
             <button
@@ -481,10 +479,10 @@ export default function App() {
               onClick={() => switchMode("reality")}
               aria-pressed={isReality}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-black transition-all sm:flex-initial sm:px-3 ${
-                isReality ? "bg-[var(--gold)] text-[#16130e] shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                isReality ? "bg-[var(--red)] text-white shadow" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
               }`}
             >
-              <Skull className="h-3.5 w-3.5" />
+              <span aria-hidden="true">§</span>
               <span>{t.modeReality}</span>
             </button>
           </div>
@@ -549,7 +547,7 @@ export default function App() {
                           aria-pressed={active}
                           className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3.5 py-1.5 text-xs font-black transition ${
                             active
-                              ? "border-[var(--line)] bg-[var(--gold)] text-[#16130e]"
+                              ? "border-[var(--line)] bg-[var(--ink)] text-[var(--paper)]"
                               : "border-[var(--line-soft)] bg-[var(--paper-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
                           }`}
                         >

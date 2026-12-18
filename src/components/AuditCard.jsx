@@ -27,6 +27,16 @@ function StatPill({ label, value, barColor }) {
   );
 }
 
+// Editorial flair in the data files is prefixed with a pictographic
+// emoji per school (191 reality + 214 delusion). The data stays as
+// written (search still matches it); the card displays the label in
+// plain type so the page is not emoji wallpaper.
+const plainLabel = (s) =>
+  (s || "")
+    .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
 function Highlighted({ text, query, active }) {
   if (!active || !query) return text;
   return (
@@ -76,17 +86,17 @@ function AuditCard({
   const allComments = uni.comments || [];
 
   let stampText = zh ? "排名公道" : "FAIR RANK";
-  if (delta <= -15) stampText = zh ? `🚨 灌水警報 (${delta})` : `🚨 FRAUD ALERT (${delta})`;
-  else if (delta < 0) stampText = zh ? `📉 膨脹 (${delta})` : `📉 INFLATED (${delta})`;
-  else if (delta >= 20) stampText = zh ? `🐐 嚴重低估 (+${delta})` : `🐐 ROBBED (+${delta})`;
-  else if (delta > 0) stampText = zh ? `📈 被低估 (+${delta})` : `📈 UNDERRATED (+${delta})`;
+  if (delta <= -15) stampText = zh ? `灌水警報 (${delta})` : `FRAUD ALERT (${delta})`;
+  else if (delta < 0) stampText = zh ? `膨脹 (${delta})` : `INFLATED (${delta})`;
+  else if (delta >= 20) stampText = zh ? `嚴重低估 (+${delta})` : `ROBBED (+${delta})`;
+  else if (delta > 0) stampText = zh ? `被低估 (+${delta})` : `UNDERRATED (+${delta})`;
 
   const handleShare = async () => {
     const rankLine = isReality
       ? `QS #${uni.qsRank} → Reality #${uni.realityRank} (${delta > 0 ? `+${delta}` : delta})`
       : `Delusion #${uni.delusionRank} (QS #${uni.qsRank} / Reality #${uni.realityRank})`;
     const url = `https://qs.wtf/#uni=${uni.id}`;
-    const text = `🚨 QS AUDIT: ${uni.name} | ${rankLine} — "${content.headline}"`;
+    const text = `QS AUDIT: ${uni.name} | ${rankLine} — "${content.headline}"`;
     try {
       if (navigator.share) {
         await navigator.share({ title: `qs.wtf — ${uni.name}`, text, url });
@@ -168,7 +178,7 @@ function AuditCard({
               {stampText}
             </span>
             {matchReason && (
-              <span className="mt-2 block w-fit rounded-full border-2 border-[var(--gold)] bg-[var(--gold)]/20 px-2 py-0.5 text-[11px] font-black">
+              <span className="mt-2 block w-fit rounded-full border-2 border-[var(--red)] bg-[var(--sand-soft)] px-2 py-0.5 text-[11px] font-black">
                 {matchReason}
               </span>
             )}
@@ -206,7 +216,7 @@ function AuditCard({
                 </span>
                 <span
                   key={activeMode}
-                  className="stamp-in inline-block border-[3.5px] border-[var(--gold)] px-3 py-1 font-display text-3xl leading-none text-[var(--gold)]"
+                  className="stamp-in inline-block border-[3.5px] border-[var(--ink)] px-3 py-1 font-display text-3xl leading-none text-[var(--ink)]"
                 >
                   #{uni.delusionRank}
                 </span>
@@ -241,7 +251,7 @@ function AuditCard({
                 </a>
               </h3>
               <span className="max-w-full break-words rounded-full border-2 border-[var(--line-soft)] bg-[var(--sand-soft)] px-2.5 py-0.5 text-[11px] font-bold">
-                {content.flair}
+                {plainLabel(content.flair)}
               </span>
             </div>
 
@@ -269,17 +279,17 @@ function AuditCard({
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 [&>*]:min-w-0">
               {isReality ? (
                 <>
-                  <StatPill label={zh ? "學費性價比" : "Tuition ROI"} value={content.metrics.roi} barColor="bg-emerald-500" />
-                  <StatPill label={zh ? "研究硬實力" : "Research Rigor"} value={content.metrics.researchRigor} barColor="bg-sky-500" />
-                  <StatPill label={zh ? "就業市場" : "Job Market"} value={content.metrics.jobMarket} barColor="bg-amber-500" />
-                  <StatPill label={zh ? "身心／天氣" : "Sanity / Weather"} value={content.metrics.mentalHealth} barColor="bg-rose-500" />
+                  <StatPill label={zh ? "學費性價比" : "Tuition ROI"} value={content.metrics.roi} barColor="bg-[var(--ink)]" />
+                  <StatPill label={zh ? "研究硬實力" : "Research Rigor"} value={content.metrics.researchRigor} barColor="bg-[var(--ink)]" />
+                  <StatPill label={zh ? "就業市場" : "Job Market"} value={content.metrics.jobMarket} barColor="bg-[var(--ink)]" />
+                  <StatPill label={zh ? "身心／天氣" : "Sanity / Weather"} value={content.metrics.mentalHealth} barColor="bg-[var(--ink)]" />
                 </>
               ) : (
                 <>
-                  <StatPill label={zh ? "HR 體感" : "HR Vibes"} value={content.metrics.academicRep} barColor="bg-purple-500" />
-                  <StatPill label={zh ? "問卷灌水" : "Survey Clout"} value={content.metrics.employerRep} barColor="bg-fuchsia-500" />
-                  <StatPill label={zh ? "國際學費大戶" : "Intl Cash Cows"} value={content.metrics.intlRatio} barColor="bg-amber-500" />
-                  <StatPill label={zh ? "ESG 報告" : "ESG PDFs"} value={content.metrics.sustainability} barColor="bg-teal-500" />
+                  <StatPill label={zh ? "HR 體感" : "HR Vibes"} value={content.metrics.academicRep} barColor="bg-[var(--red)]" />
+                  <StatPill label={zh ? "問卷灌水" : "Survey Clout"} value={content.metrics.employerRep} barColor="bg-[var(--red)]" />
+                  <StatPill label={zh ? "國際學費大戶" : "Intl Cash Cows"} value={content.metrics.intlRatio} barColor="bg-[var(--red)]" />
+                  <StatPill label={zh ? "ESG 報告" : "ESG PDFs"} value={content.metrics.sustainability} barColor="bg-[var(--red)]" />
                 </>
               )}
             </div>
@@ -320,7 +330,7 @@ function AuditCard({
                 type="button"
                 onClick={() => onToggleCompare(uni)}
                 aria-pressed={compareSelected}
-                className={`btn-hard !min-h-0 !px-3 !py-1 !text-xs ${compareSelected ? "!bg-[var(--gold)] !text-[#16130e]" : ""}`}
+                className={`btn-hard !min-h-0 !px-3 !py-1 !text-xs ${compareSelected ? "!bg-[var(--ink)] !text-[var(--paper)]" : ""}`}
               >
                 <Scale className="h-3.5 w-3.5" />
                 <span>{compareSelected ? (zh ? "已選比對 ✓" : "In compare ✓") : zh ? "比對" : "Compare"}</span>
@@ -328,8 +338,8 @@ function AuditCard({
               <button type="button" onClick={handleShare} className="btn-hard !min-h-0 !px-3 !py-1 !text-xs">
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
-                    <span className="text-emerald-600">{zh ? "已複製" : "Copied"}</span>
+                    <Check className="h-3.5 w-3.5 text-[var(--green)]" />
+                    <span className="text-[var(--green)]">{zh ? "已複製" : "Copied"}</span>
                   </>
                 ) : (
                   <>
@@ -348,9 +358,9 @@ function AuditCard({
                 className="mt-3 space-y-3 rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper)] p-3"
               >
                 {uni.honors && (
-                  <div className="rounded-lg border-2 border-[var(--gold)] bg-[var(--paper-2)] p-3 text-xs">
+                  <div className="rounded-lg border-2 border-[var(--line-soft)] bg-[var(--paper-2)] p-3 text-xs">
                     <div className="mb-2 text-[11px] font-black uppercase tracking-wider text-[var(--red-deep)]">
-                      {zh ? "🏛️ 歷史底蘊與硬核實證" : "🏛️ Historical Pedigree & Hard Receipts"}
+                      {zh ? "§ 歷史底蘊與硬核實證" : "§ Historical Pedigree & Hard Receipts"}
                     </div>
                     <div className="space-y-1.5">
                       <div>
@@ -369,7 +379,7 @@ function AuditCard({
                         <span className="font-bold text-[var(--ink-soft)]">
                           {zh ? "他榜對照：" : "Other Rankings: "}
                         </span>
-                        <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="font-semibold text-[var(--green)]">
                           {uni.honors.benchmark}
                         </span>
                       </div>
@@ -416,7 +426,7 @@ function AuditCard({
                           <span className="font-bold text-[var(--red-deep)]">{c.author}</span>
                           {c.flair && (
                             <span className="rounded bg-[var(--sand-soft)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">
-                              {c.flair}
+                              {plainLabel(c.flair)}
                             </span>
                           )}
                         </div>

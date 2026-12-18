@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // critical stamp when your rigged Top 10 basically IS the QS Top 10.
 const FX_COPY = {
   en: {
-    surveyTitle: "📧 QS Academic Reputation Survey",
+    surveyTitle: "§ QS Academic Reputation Survey",
     surveyBody: "Please name 30 foreign universities you have genuinely heard of.",
     surveyA: "Copy last year's list",
     surveyB: "Pick my alma mater 30 times",
@@ -16,7 +16,7 @@ const FX_COPY = {
     critical: "YOUR RIG ≈ QS. CONGRATULATIONS?",
   },
   zh: {
-    surveyTitle: "📧 QS 學術聲譽問卷",
+    surveyTitle: "§ QS 學術聲譽問卷",
     surveyBody: "請列出 30 所你真正聽過的外國大學。",
     surveyA: "直接抄去年的名單",
     surveyB: "母校填 30 次",
@@ -86,7 +86,7 @@ export default function SimulatorFX({ weights, overlapQs = 0, lang = "en" }) {
           aria-hidden="true"
         >
           <div className="absolute left-1/2 top-24 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 break-words rounded border-[3px] border-[var(--red)] bg-[var(--paper-2)] px-3 py-1 text-center font-mono text-xs font-black tracking-widest text-[var(--red)]">
-            ⚠ {t.critical} {overlapQs}/10
+            † {t.critical} {overlapQs}/10
           </div>
         </div>
       )}
@@ -119,7 +119,7 @@ export default function SimulatorFX({ weights, overlapQs = 0, lang = "en" }) {
               </div>
             </>
           ) : (
-            <p className="font-bold text-[var(--ink)]">✅ {t.surveyThanks}</p>
+            <p className="font-bold text-[var(--ink)]">✓ {t.surveyThanks}</p>
           )}
         </div>
       )}

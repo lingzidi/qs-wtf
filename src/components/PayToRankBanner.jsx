@@ -3,18 +3,18 @@ import { CreditCard, FileWarning, Crown, MailWarning, Building2, CheckCircle2 } 
 
 const CONTENT = {
   en: {
-    tag: "LEAKED QS BUSINESS MODEL",
-    title: "Why QS Is Fundamentally Flawed (And Basically Pay-to-Rank)",
-    buyBtn: "💳 Buy QS “Survey Curation” ($49,999)",
+    tag: "EXHIBITS A–D · QS BUSINESS MODEL",
+    title: "Four exhibits: where the QS formula can be bought or gamed",
+    buyBtn: "Buy QS “Survey Curation” ($49,999)",
     paidBtn: "INVOICE PAID! Welcome to QS Top 20™",
-    receiptPrefix: "🧾 RECEIPT #QS-2026-CIRCUS:",
+    receiptPrefix: "№ RECEIPT #QS-2026-CIRCUS:",
     receiptBody:
       "Thank you for purchasing QS Paid Consulting™! Our team has “curated” 400 friendly HR contacts, counted your cafeteria recycling bins as 100.0 Sustainability, and bumped your regional degree mill from #265 to #19 (ahead of Princeton & Yale).",
     flaws: [
       {
         icon: CreditCard,
         title: "1. Pay-to-Rank \"Survey Curation\" Consulting",
-        badge: "💸 PAID CIRCUS",
+        badge: "† PAID CIRCUS",
         stat: "$49,999",
         statLabel: "survey curation, sold by QS itself",
         body: "Schools can submit their OWN survey contact lists—and QS literally sells a paid consulting service to help 'curate' that list. Whole university departments exist just to farm QS KPIs.",
@@ -22,7 +22,7 @@ const CONTENT = {
       {
         icon: MailWarning,
         title: "2. The 45% Email Survey Echo Chamber",
-        badge: "📧 30 FOREIGN?",
+        badge: "† 30 FOREIGN?",
         stat: "45%",
         statLabel: "of the rank rides on email surveys",
         body: "Respondents pick 10 domestic + 30 foreign unis. Nobody knows 30 foreign schools, so they just copy-paste last year's list—while 30+ elite US unis cannibalize each other for 10 domestic slots.",
@@ -30,7 +30,7 @@ const CONTENT = {
       {
         icon: FileWarning,
         title: "3. Self-Contradicting Math (Vandy #265 vs UNSW #19)",
-        badge: "🤡 30/100 REP?!",
+        badge: "† 30/100 REP?!",
         stat: "#265 vs #19",
         statLabel: "Vandy research beats UNSW, rank says no",
         body: "QS gives Vanderbilt 30/100 Employer Rep (ranked #265) & Dartmouth #270—yet Vanderbilt beats UNSW (#19, 82k students vs 14k) in Nature Index research volume. Pure comedy.",
@@ -38,7 +38,7 @@ const CONTENT = {
       {
         icon: Crown,
         title: "4. The \"Crown & Dependencies\" Bias",
-        badge: "🇬🇧🇦🇺🇨🇦🇳🇿",
+        badge: "UK · AU · CA · NZ",
         stat: "4 countries",
         statLabel: "UK · AU · CA · NZ get the home bias",
         body: "London-based QS shamelessly inflates UK, Australia, Canada & NZ. Meanwhile HK schools count mainlanders as 'international' and Gulf schools poach foreign profs for 100/100 Global Engagement.",
@@ -46,18 +46,18 @@ const CONTENT = {
     ],
   },
   zh: {
-    tag: "外流版 QS 商業模式",
-    title: "為什麼 QS 排名從根本上就是一場付費馬戲團",
-    buyBtn: "💳 購買 QS「問卷名單策展」($49,999)",
+    tag: "證物 A–D · QS 商業模式",
+    title: "四件證物：QS 公式邊度可以買、邊度可以刷",
+    buyBtn: "購買 QS「問卷名單策展」($49,999)",
     paidBtn: "發票已付！歡迎來到 QS 世界前 20™",
-    receiptPrefix: "🧾 收據 #QS-2026-CIRCUS：",
+    receiptPrefix: "№ 收據 #QS-2026-CIRCUS：",
     receiptBody:
       "感謝購買 QS 付費顧問服務™！我們已為您「策展」400 位友善 HR 聯絡人、把貴校餐廳回收桶計入 100.0 永續指標，並將您從第 265 名火速拉升至第 19 名（正式超越普林斯頓與耶魯）。",
     flaws: [
       {
         icon: CreditCard,
         title: "1. 付費「問卷策展」顧問服務",
-        badge: "💸 課金刷榜",
+        badge: "† 課金刷榜",
         stat: "$49,999",
         statLabel: "QS 親自賣嘅問卷策展",
         body: "學校可以自己提交問卷聯絡名單——而 QS 官方更直接販售付費顧問服務幫你「優化名單」。不少大學甚至設有專職部門專門刷 QS KPI。",
@@ -65,7 +65,7 @@ const CONTENT = {
       {
         icon: MailWarning,
         title: "2. 45% Email 問卷回音室",
-        badge: "📧 30 所外國大學？",
+        badge: "† 30 所外國大學？",
         stat: "45%",
         statLabel: "排名押喺 Email 問卷上面",
         body: "受訪者要選出 10 所國內 + 30 所國外大學。沒人真的認識 30 所外國學校，只好直接抄去年榜單；同時 30+ 所美國頂大被迫互搶區區 10 個國內名額。",
@@ -73,7 +73,7 @@ const CONTENT = {
       {
         icon: FileWarning,
         title: "3. 自相矛盾的數學（范德堡 #265 vs UNSW #19）",
-        badge: "🤡 聲譽 30/100？",
+        badge: "† 聲譽 30/100？",
         stat: "#265 vs #19",
         statLabel: "范德堡研究贏 UNSW，排名話唔係",
         body: "QS 只給范德堡 30/100 雇主聲譽（總榜 #265）、達特茅斯 #270——但范德堡僅 1.4 萬人在 Nature Index 研究量卻贏過 8.2 萬人的 UNSW (#19)。純屬喜劇。",
@@ -81,7 +81,7 @@ const CONTENT = {
       {
         icon: Crown,
         title: "4. 「大英國協與皇家屬地」主場偏見",
-        badge: "🇬🇧🇦🇺🇨🇦🇳🇿",
+        badge: "英 · 澳 · 加 · 紐",
         stat: "4 國",
         statLabel: "英·澳·加·紐主場加成",
         body: "總部位於倫敦的 QS 毫不掩飾地狂灌英、澳、加、紐；香港學校把中國大陸師生算進「國際化」，海灣大學則靠重金挖角外籍教授刷滿 100/100 全球參與度。",
@@ -113,7 +113,7 @@ export default function PayToRankBanner({ lang = "en" }) {
           type="button"
           onClick={() => setBought((v) => !v)}
           aria-pressed={bought}
-          className={`btn-hard max-w-full !text-sm ${bought ? "btn-gold" : "btn-red"}`}
+          className={`btn-hard max-w-full !text-sm ${bought ? "btn-paper" : "btn-red"}`}
         >
           {bought ? (
             <>
@@ -130,7 +130,7 @@ export default function PayToRankBanner({ lang = "en" }) {
       </div>
 
       {bought && (
-        <div className="mt-5 rounded-lg border-[3px] border-emerald-600 bg-emerald-500/10 p-4 text-sm">
+        <div className="mt-5 rounded-lg border-[3px] border-[var(--green)] bg-[var(--paper-2)] p-4 text-sm">
           <strong>{t.receiptPrefix}</strong> {t.receiptBody}
         </div>
       )}

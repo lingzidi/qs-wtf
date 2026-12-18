@@ -3,16 +3,16 @@ export const COPY = {
     topStripTitle: "REALITY AUDIT",
     topStripNotePrefix: "QS ranks are",
     topStripNoteMid: "QS 2025",
-    topStripNoteRight: "Reality ranks are ours · 191 schools",
-    headerSubtitle: (n) => `Top ${n} Universities Re-Ranked Without Copium`,
+    topStripNoteRight: "† Reality Rank = editorial opinion",
+    headerSubtitle: (n) => `${n} schools re-ranked from QS 2025`,
     headerBadgeReality: "Fraud Audit",
     headerBadgeDelusion: "Questionable Surveys™",
     searchPlaceholder: "Search uni / country… Try HKU / MIT",
     searchLabel: "Search university, country, or scam",
     modeDelusion: "Delusion",
     modeReality: "Reality",
-    kickerReality: "UNOFFICIAL REALITY AUDIT • ALL 191 TOP-200 SCHOOLS EXPOSED",
-    kickerDelusion: "OFFICIAL QS DELUSION MODE™ • SPONSORED BY TUITION WHALES",
+    kickerReality: "IMPERIAL QS #2 → REALITY #12 · GEORGIA TECH QS #114 → #21",
+    kickerDelusion: "† DELUSION MODE — SATIRE RE-RANK, SAME 191 SCHOOLS",
     heroTitleReality: "QS World Rankings, Audited & Re-Ranked Without the Bullshit.",
     heroTitleDelusion: "Extreme Delusion Mode: Tsinghua #1 & Peking #2 (Paper Count Supremacy™)",
     heroDescReality:
@@ -27,8 +27,8 @@ export const COPY = {
     stampBottom: "NO COPIUM",
     sortRankReality: "Reality Rank",
     sortRankDelusion: "Delusion Rank",
-    sortFrauds: "🚨 Biggest Frauds",
-    sortSnubs: "🐐 Most Robbed",
+    sortFrauds: "Biggest Frauds",
+    sortSnubs: "Most Robbed",
     regions: {
       All: "All",
       "North America": "North America",
@@ -45,7 +45,7 @@ export const COPY = {
     showAll: (n) => `Show All ${n}`,
     footerDisclaimer: "Satire & parody project. Not affiliated with Quacquarelli Symonds (QS).",
     footerSub:
-      "QS.WTF — Independent Reality Audit of the QS World University Rankings. No HR interns or sustainability PDFs were harmed.",
+      "191 schools · QS ranks are QS 2025 · Reality Rank 1–191 is editorial opinion, not a formula.",
     footerLinks: {
       about: "About",
       methodology: "Methodology",
@@ -68,27 +68,27 @@ export const COPY = {
       "Honest label: the weighted-average formula really runs on all 191 schools — but every input score is an editorial opinion (0–100), not QS or government data.",
     simPresets: {
       qs: {
-        label: "🤡 Official QS Formula",
+        label: "Official QS Formula",
         
       },
       go8: {
-        label: "🦘 Australian Go8 Mode",
+        label: "Australian Go8 Mode",
         
       },
       reality: {
-        label: "💀 Brutal Reality Mode",
+        label: "Brutal Reality Mode",
         
       },
       chaos: {
-        label: "💥 Max Shatter & Cobwebs",
+        label: "Max Shatter & Cobwebs",
         
       },
     },
     simSliders: {
-      vibes: "📧 HR Vibes & Surveys",
-      whales: "🐋 Foreign Tuition Whales",
-      pdfs: "🌿 Sustainability PDFs",
-      outcomes: "💼 Actual Jobs & ROI",
+      vibes: "HR Vibes & Surveys",
+      whales: "Foreign Tuition Whales",
+      pdfs: "Sustainability PDFs",
+      outcomes: "Actual Jobs & ROI",
     },
     heroLine1Reality: "The rankings are inflated.",
     heroLine2Reality: "We brought a RED PEN.",
@@ -121,10 +121,10 @@ export const COPY = {
     hallTitle: "Hall of Shame",
     hallSub: "Four files we keep on the wall. Tap one to open its dossier.",
     hall: [
-      { badge: "🏆 GOLD MEDAL IN METRIC GAMING", quip: "Ranked above Princeton (#22), Yale (#23) & CMU (#58) via sustainability PDFs." },
-      { badge: "🤡 MOST CRIMINAL SNUB (TOP-20 DIVISION)", quip: "Feeds half of Silicon Valley; QS thinks it's worse than Nottingham." },
-      { badge: "💸 CASH-COW INDUSTRIAL COMPLEX", quip: "Pay $55k/yr for sandstone Instagrams and 90% intl group projects." },
-      { badge: "🏰 MOLDY STUDIO #2", quip: "Above Stanford & Harvard in QS; #1 in £1,800/mo South Ken closets." },
+      { badge: "† GOLD MEDAL IN METRIC GAMING", quip: "Ranked above Princeton (#22), Yale (#23) & CMU (#58) via sustainability PDFs." },
+      { badge: "† MOST CRIMINAL SNUB (TOP-20 DIVISION)", quip: "Feeds half of Silicon Valley; QS thinks it's worse than Nottingham." },
+      { badge: "† CASH-COW INDUSTRIAL COMPLEX", quip: "Pay $55k/yr for sandstone Instagrams and 90% intl group projects." },
+      { badge: "† MOLDY STUDIO #2", quip: "Above Stanford & Harvard in QS; #1 in £1,800/mo South Ken closets." },
     ],
     rigTop10: "YOUR RIGGED TOP 10",
     rigMappingTitle: "What each slider actually weighs (editorial scores, 0–100):",
@@ -182,16 +182,16 @@ export const COPY = {
     topStripTitle: "現實稽核終端",
     topStripNotePrefix: "原榜採用",
     topStripNoteMid: "QS 2025",
-    topStripNoteRight: "現實重排為本站獨立評測 · 共 191 所大學",
-    headerSubtitle: (n) => `無濾鏡重排全球前 ${n} 所大學`,
+    topStripNoteRight: "† Reality Rank = 編輯意見",
+    headerSubtitle: (n) => `${n} 校 · 由 QS 2025 重排`,
     headerBadgeReality: "灌水稽核",
     headerBadgeDelusion: "可疑問卷榜™",
     searchPlaceholder: "搜尋大學/國家…試 HKU / MIT",
     searchLabel: "搜尋大學、國家或吐槽",
     modeDelusion: "幻覺模式",
     modeReality: "現實模式",
-    kickerReality: "非官方現實稽核 • 揭穿前 200 大校真實水位",
-    kickerDelusion: "QS 官方幻覺模式™ • 國際學費鯨魚熱情贊助",
+    kickerReality: "帝國理工 QS #2 → 現實 #12 · 喬治亞理工 QS #114 → #21",
+    kickerDelusion: "† 幻覺模式 — 諷刺重排，同樣 191 校",
     heroTitleReality: "QS 世界大學排名：撕掉濾鏡的現實重排稽核。",
     heroTitleDelusion: "極致幻覺模式：清華 #1、北大 #2（論文印表機至上™）",
     heroDescReality:
@@ -206,8 +206,8 @@ export const COPY = {
     stampBottom: "拒絕催眠",
     sortRankReality: "現實排名",
     sortRankDelusion: "幻覺排名",
-    sortFrauds: "🚨 灌水最嚴重",
-    sortSnubs: "🐐 最被低估",
+    sortFrauds: "灌水最嚴重",
+    sortSnubs: "最被低估",
     regions: {
       All: "全部地區",
       "North America": "北美",
@@ -223,7 +223,7 @@ export const COPY = {
     loadMore: (left) => `載入下 25 所稽核檔案（尚餘 ${left} 所）`,
     showAll: (n) => `顯示全部 ${n} 所`,
     footerDisclaimer: "Satire & parody project. Not affiliated with Quacquarelli Symonds (QS).",
-    footerSub: "QS.WTF — 獨立嘲諷與現實稽核計畫。製作過程未傷害任何 HR 實習生或永續報告 PDF。",
+    footerSub: "191 校 · 原榜 QS 2025 · Reality Rank 1–191 係編輯意見，唔係公式。",
     footerLinks: {
       about: "關於本站",
       methodology: "重排方法論",
@@ -243,27 +243,27 @@ export const COPY = {
     simGuarantee: "誠實標籤：加權平均公式真係喺 191 所學校上運行——但每個輸入分都係編輯主觀評分（0–100），唔係 QS 或官方數據。",
     simPresets: {
       qs: {
-        label: "🤡 官方 QS 配方",
+        label: "官方 QS 配方",
         
       },
       go8: {
-        label: "🦘 澳洲八大模式",
+        label: "澳洲八大模式",
         
       },
       reality: {
-        label: "💀 殘酷現實模式",
+        label: "殘酷現實模式",
         
       },
       chaos: {
-        label: "💥 極限碎裂＋蜘蛛網",
+        label: "極限碎裂＋蜘蛛網",
         
       },
     },
     simSliders: {
-      vibes: "📧 HR 問卷灌水",
-      whales: "🐋 國際學費大戶",
-      pdfs: "🌿 ESG 永續 PDF",
-      outcomes: "💼 真實就業與 ROI",
+      vibes: "HR 問卷灌水",
+      whales: "國際學費大戶",
+      pdfs: "ESG 永續 PDF",
+      outcomes: "真實就業與 ROI",
     },
     heroLine1Reality: "排名灌咗水。",
     heroLine2Reality: "我哋帶咗支紅筆。",
@@ -296,10 +296,10 @@ export const COPY = {
     hallTitle: "恥辱牆",
     hallSub: "釘喺牆上嘅四個檔案，撳一張開卷宗。",
     hall: [
-      { badge: "🏆 刷指標金牌", quip: "靠永續 PDF 排贏普林斯頓（#22）、耶魯（#23）同 CMU（#58）。" },
-      { badge: "🤡 最冤（前二十組別）", quip: "養活半個矽谷，QS 覺得佢衰過諾丁漢。" },
-      { badge: "💸 學費收割工業複合體", quip: "一年五萬五美金，買砂岩打卡相同九成國際生小組功課。" },
-      { badge: "🏰 發霉套房第 2 名", quip: "QS 排贏史丹佛同哈佛；倫敦 £1,800/月衣櫃房冠軍。" },
+      { badge: "† 刷指標金牌", quip: "靠永續 PDF 排贏普林斯頓（#22）、耶魯（#23）同 CMU（#58）。" },
+      { badge: "† 最冤（前二十組別）", quip: "養活半個矽谷，QS 覺得佢衰過諾丁漢。" },
+      { badge: "† 學費收割工業複合體", quip: "一年五萬五美金，買砂岩打卡相同九成國際生小組功課。" },
+      { badge: "† 發霉套房第 2 名", quip: "QS 排贏史丹佛同哈佛；倫敦 £1,800/月衣櫃房冠軍。" },
     ],
     rigTop10: "你砌嘅 TOP 10",
     rigMappingTitle: "每支拉桿實際秤緊咩（編輯主觀分，0–100）：",
