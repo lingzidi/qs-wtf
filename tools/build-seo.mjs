@@ -25,8 +25,9 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(CONTENT_DATE)) throw new Error('build-seo: CONTE
 
 /* ---------- 數據驗證（loud fail） ---------- */
 const fail = (msg) => { throw new Error(`build-seo: ${msg}`); };
-if (!Array.isArray(UNIVERSITIES) || UNIVERSITIES.length !== 191) {
-  fail(`expected 191 universities, got ${UNIVERSITIES?.length}`);
+const EXPECTED_UNIS = 192;
+if (!Array.isArray(UNIVERSITIES) || UNIVERSITIES.length !== EXPECTED_UNIS) {
+  fail(`expected ${EXPECTED_UNIS} universities, got ${UNIVERSITIES?.length}`);
 }
 if (!Array.isArray(REALITY_SOURCES) || !REALITY_SOURCES.length
     || REALITY_SOURCES.some((s) => !s.label || !/^https:\/\//.test(s.url ?? ''))) {
@@ -44,10 +45,10 @@ for (const u of UNIVERSITIES) {
     if (!u[f] || typeof u[f] !== 'string') fail(`${u.id}: 缺 ${f}`);
   }
   if (!Number.isInteger(u.qsRank) || u.qsRank < 1 || u.qsRank > 200) fail(`${u.id}: qsRank 唔合格 ${u.qsRank}`);
-  if (!Number.isInteger(u.realityRank) || u.realityRank < 1 || u.realityRank > 191) fail(`${u.id}: realityRank 唔合格`);
+  if (!Number.isInteger(u.realityRank) || u.realityRank < 1 || u.realityRank > EXPECTED_UNIS) fail(`${u.id}: realityRank 唔合格`);
   if (seenReality.has(u.realityRank)) fail(`realityRank 重複: ${u.realityRank}`);
   seenReality.add(u.realityRank);
-  if (!Number.isInteger(u.delusionRank) || u.delusionRank < 1 || u.delusionRank > 191) fail(`${u.id}: delusionRank 唔合格`);
+  if (!Number.isInteger(u.delusionRank) || u.delusionRank < 1 || u.delusionRank > EXPECTED_UNIS) fail(`${u.id}: delusionRank 唔合格`);
   for (const [mode, m] of [['reality', u.reality], ['delusion', u.delusion]]) {
     if (!m?.headline || !(m.roast || m.pitch) || !m.metrics) fail(`${u.id}: 缺 ${mode} headline/roast/metrics`);
     for (const [k, v] of Object.entries(m.metrics)) {
@@ -56,7 +57,7 @@ for (const u of UNIVERSITIES) {
   }
   if (!u.honors?.summary) fail(`${u.id}: 缺 honors.summary`);
 }
-for (let i = 1; i <= 191; i++) if (!seenReality.has(i)) fail(`realityRank ${i} 缺失`);
+for (let i = 1; i <= EXPECTED_UNIS; i++) if (!seenReality.has(i)) fail(`realityRank ${i} 缺失`);
 
 /* ---------- 共用 ---------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
@@ -249,7 +250,7 @@ const pages = [
   ...byReality.map(uniPage),
 ];
 const urls = [`${ORIGIN}/`, ...pages.map((p) => ORIGIN + p.path)];
-if (urls.length !== 195) fail(`sitemap 應為 195 條（首頁+3資訊頁+191學校），實際 ${urls.length}`);
+if (urls.length !== EXPECTED_UNIS + 4) fail(`sitemap 應為 ${EXPECTED_UNIS + 4} 條（首頁+3資訊頁+${EXPECTED_UNIS}學校），實際 ${urls.length}`);
 if (new Set(urls).size !== urls.length) fail('sitemap URL 重複');
 for (const u of urls) {
   const parsed = new URL(u);

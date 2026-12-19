@@ -21,6 +21,7 @@ export const SIM_PRESETS = {
   qs: { vibes: 45, whales: 25, pdfs: 20, outcomes: 10 },
   go8: { vibes: 35, whales: 70, pdfs: 65, outcomes: 5 },
   reality: { vibes: 5, whales: 5, pdfs: 5, outcomes: 85 },
+  research: { vibes: 30, whales: 0, pdfs: 0, outcomes: 70 },
   chaos: { vibes: 95, whales: 80, pdfs: 70, outcomes: 0 },
 };
 
@@ -40,13 +41,29 @@ const COMPONENTS = new Map(
   ]),
 );
 
+// Mean and population SD per component across the full dataset, used when
+// Z-score standardization is enabled so high-variance factors don't dominate.
+export const COMPONENT_STATS = (() => {
+  const stats = {};
+  const vals = [...COMPONENTS.values()];
+  const n = vals.length || 1;
+  for (const k of RIG_KEYS) {
+    const mean = vals.reduce((s, c) => s + c[k], 0) / n;
+    const variance = vals.reduce((s, c) => s + (c[k] - mean) ** 2, 0) / n;
+    stats[k] = { mean, std: Math.sqrt(variance) || 1 };
+  }
+  return stats;
+})();
+
 export function rigComponents(id) {
   return COMPONENTS.get(id);
 }
 
 // weights: {vibes, whales, pdfs, outcomes} each 0–100, normalised here.
 // All-zero weights fall back to equal quarters (and the UI says so).
-export function computeRigged(universities, weights) {
+// options.standardize = true applies Z-score standardization per factor before
+// weighting (mean 0, SD 1) so factors with wider variance don't dominate.
+export function computeRigged(universities, weights, { standardize = false } = {}) {
   const rawTotal = RIG_KEYS.reduce((s, k) => s + Math.max(0, weights[k] || 0), 0);
   const equal = rawTotal === 0;
   const w = {};
@@ -55,7 +72,12 @@ export function computeRigged(universities, weights) {
   }
   const scored = universities.map((uni) => {
     const c = COMPONENTS.get(uni.id);
-    const score = RIG_KEYS.reduce((s, k) => s + w[k] * c[k], 0);
+    const score = RIG_KEYS.reduce((s, k) => {
+      const val = standardize
+        ? (c[k] - COMPONENT_STATS[k].mean) / COMPONENT_STATS[k].std
+        : c[k];
+      return s + w[k] * val;
+    }, 0);
     return { uni, score };
   });
   scored.sort(

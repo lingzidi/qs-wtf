@@ -31,7 +31,7 @@ import { CompareTray, CompareView } from "./components/CompareTray";
 import { AboutPage, MethodologyPage, PrivacyPage } from "./components/InfoPages";
 import { COPY } from "./lib/i18n";
 
-const REGIONS = ["All", "North America", "UK", "Asia", "Hong Kong", "Australia", "Europe"];
+const REGIONS = ["All", "North America", "UK", "Asia", "Hong Kong", "Australia", "Europe", "Latin America"];
 
 // "Hong Kong" is a shortcut filter, not a region field: HK schools
 // carry region "Asia" and country "Hong Kong" in the data.

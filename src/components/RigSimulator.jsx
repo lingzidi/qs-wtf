@@ -71,6 +71,7 @@ function RigSimulator({
     parseRigParam(window.location.search) ? null : "qs",
   );
   const [collapsed, setCollapsed] = useState(false);
+  const [standardize, setStandardize] = useState(true);
   const [copied, setCopied] = useState(false);
   const [rightTab, setRightTab] = useState("mine"); // "mine" | "community"
   const [voteOpen, setVoteOpen] = useState(false);
@@ -82,12 +83,15 @@ function RigSimulator({
   const dirtyRef = useRef(false); // user has changed the recipe
 
   const result = useMemo(
-    () => computeRigged(universities, weights),
-    [universities, weights],
+    () => computeRigged(universities, weights, { standardize }),
+    [universities, weights, standardize],
   );
   const communityResult = useMemo(
-    () => (communityWeights?.median ? computeRigged(universities, communityWeights.median) : null),
-    [universities, communityWeights],
+    () =>
+      communityWeights?.median
+        ? computeRigged(universities, communityWeights.median, { standardize })
+        : null,
+    [universities, communityWeights, standardize],
   );
   const mood = moodFor(weights);
 
@@ -356,6 +360,27 @@ function RigSimulator({
                     : `Community Median (${communityWeights.count})`}
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => setStandardize((v) => !v)}
+                aria-pressed={standardize}
+                className={`btn-hard !min-h-0 !px-3 !py-1.5 !text-[12px] ${
+                  standardize ? "!bg-[var(--green)] !text-white" : ""
+                }`}
+                title={
+                  zh
+                    ? "開啟後會先對四個維度做 Z-score 標準化（均值 0、標準差 1）再加權，避免變異數較大的指標暗中主導排名。"
+                    : "Standardizes each factor to mean 0, SD 1 before weighting so high-variance factors don't implicitly dominate."
+                }
+              >
+                {standardize
+                  ? zh
+                    ? "Z-score 標準化：開"
+                    : "Z-score: ON"
+                  : zh
+                    ? "Z-score 標準化：關 (原始分)"
+                    : "Z-score: OFF (raw)"}
+              </button>
               <button
                 type="button"
                 onClick={() => applyPreset("qs")}

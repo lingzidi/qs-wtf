@@ -139,6 +139,12 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
         <p>
           每張卡片的四項指標為 0–100 編輯主觀評分，每間學校亦公開顯示權重敏感度波幅，唔再係黑箱數字。訪客可提交模擬器權重計入全站中位數「社群版排名」（同編輯版並排）、參與隨機二揀一學校對決累積真實 Elo 榜、以及喺每間學校專頁提交附來源連結嘅證據或發表留言（先審後出，附防機械人驗證與限流）。
         </p>
+        <h2>已知限制與方法論誠實聲明</h2>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li><b>勞動市場與學科偏差</b>：全球統一衡量就業與 ROI，必然會向高薪經濟體（特別係美國）同理工／金融強校傾斜。想做公平嘅本地對比，請喺散點圖開啟「同國內部排名（Within-Country）」模式，直接比較同一個國家內嘅學校。</li>
+          <li><b>樣本截尾（QS ≤ 200）</b>：樣本只涵蓋 QS 2025 前 200 名內嘅 192 間學校，存在右截尾偏差，並唔代表全球所有頂尖文理學院或專科學院。</li>
+          <li><b>序數排名與 Z-score 標準化</b>：名次本身係序數而非等距刻度（第 1→11 同第 150→160 差距唔一樣）。模擬器預設開啟 Z-score 標準化（先將四項維度轉成均值 0、標準差 1 再加權），避免變異數大嘅指標暗中主導權重；每間學校亦公開顯示唔同權重下嘅排名敏感度區間。</li>
+        </ul>
       </PageShell>
     );
   }
@@ -247,6 +253,28 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
         live Elo board, and submit sourced evidence or pre-moderated
         comments on every university page.
       </p>
+      <h2>Known Limitations (Honest Disclosure)</h2>
+      <ul className="list-disc space-y-1.5 pl-5">
+        <li>
+          <b>Labor-market &amp; STEM bias:</b> Weighting career ROI globally
+          inevitably favors high-wage economies (especially the US) and
+          engineering/finance-heavy schools over liberal arts or public-service
+          universities. Use the <b>Within-Country</b> toggle on the scatter
+          chart to compare schools inside the same labor market.
+        </li>
+        <li>
+          <b>Right-truncation (QS &le; 200):</b> Our dataset is pre-filtered by
+          QS 2025 Top 200 (192 schools), which introduces truncation bias and
+          excludes elite specialist/liberal-arts colleges outside QS Top 200.
+        </li>
+        <li>
+          <b>Ordinal ranks &amp; Z-score standardization:</b> Rank deltas are
+          ordinal, not cardinal. The simulator defaults to <b>Z-score
+          standardization</b> (mean 0, SD 1 per factor before weighting) so
+          wider-variance metrics don&apos;t silently dominate, and every school
+          publishes its plausible-weight sensitivity range.
+        </li>
+      </ul>
       <h2>Corrections</h2>
       <p>
         Found a factual error in a Receipt (a wrong Nobel count, a stale

@@ -9,26 +9,27 @@ const fail = (msg) => {
   process.exitCode = 1;
 };
 
-if (UNIVERSITIES.length !== 191) {
-  fail(`expected 191 universities, got ${UNIVERSITIES.length}`);
+const EXPECTED_COUNT = 192;
+if (UNIVERSITIES.length !== EXPECTED_COUNT) {
+  fail(`expected ${EXPECTED_COUNT} universities, got ${UNIVERSITIES.length}`);
 }
 
 const reality = UNIVERSITIES.map((u) => u.realityRank);
 const realitySet = new Set(reality);
-if (realitySet.size !== 191) {
+if (realitySet.size !== EXPECTED_COUNT) {
   const dup = reality.filter((r, i) => reality.indexOf(r) !== i);
   fail(`Reality Ranks not unique: duplicates ${[...new Set(dup)].join(", ")}`);
 }
-for (let i = 1; i <= 191; i++) {
+for (let i = 1; i <= EXPECTED_COUNT; i++) {
   if (!realitySet.has(i)) fail(`Reality Rank ${i} is missing`);
 }
-if (reality.some((r) => r < 1 || r > 191)) {
-  fail(`Reality Rank out of 1–191: ${reality.filter((r) => r < 1 || r > 191).join(", ")}`);
+if (reality.some((r) => r < 1 || r > EXPECTED_COUNT)) {
+  fail(`Reality Rank out of 1–${EXPECTED_COUNT}: ${reality.filter((r) => r < 1 || r > EXPECTED_COUNT).join(", ")}`);
 }
 
 const delusion = UNIVERSITIES.map((u) => u.delusionRank);
-if (new Set(delusion).size !== 191 || delusion.some((r) => r < 1 || r > 191)) {
-  fail("Delusion Ranks must also be unique 1–191");
+if (new Set(delusion).size !== EXPECTED_COUNT || delusion.some((r) => r < 1 || r > EXPECTED_COUNT)) {
+  fail(`Delusion Ranks must also be unique 1–${EXPECTED_COUNT}`);
 }
 
 const qs = UNIVERSITIES.map((u) => u.qsRank);
@@ -62,6 +63,6 @@ if (process.exitCode) {
   console.error("Fix the data files, then re-run.");
 } else {
   console.log(
-    "Data validation passed: 191 universities, Reality Ranks unique 1–191, Delusion Ranks unique 1–191, QS Ranks in 1–200, all metrics 0–100.",
+    `Data validation passed: ${EXPECTED_COUNT} universities, Reality Ranks unique 1–${EXPECTED_COUNT}, Delusion Ranks unique 1–${EXPECTED_COUNT}, QS Ranks in 1–200, all metrics 0–100.`,
   );
 }

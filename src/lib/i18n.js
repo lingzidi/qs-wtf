@@ -36,6 +36,7 @@ export const COPY = {
       Asia: "Asia",
       "Hong Kong": "Hong Kong",
       Australia: "Australia",
+      "Latin America": "Latin America",
       Europe: "Europe",
     },
     sectionTitle: "The Audit Dossier",
@@ -76,7 +77,11 @@ export const COPY = {
         
       },
       reality: {
-        label: "Brutal Reality Mode",
+        label: "Career ROI Mode",
+        
+      },
+      research: {
+        label: "Academic & Research",
         
       },
       chaos: {
@@ -215,6 +220,7 @@ export const COPY = {
       Asia: "亞洲",
       "Hong Kong": "香港",
       Australia: "澳洲",
+      "Latin America": "拉丁美洲",
       Europe: "歐洲",
     },
     sectionTitle: "大學稽核檔案",
@@ -251,7 +257,11 @@ export const COPY = {
         
       },
       reality: {
-        label: "殘酷現實模式",
+        label: "殘酷 ROI 模式",
+        
+      },
+      research: {
+        label: "學術研究模式",
         
       },
       chaos: {

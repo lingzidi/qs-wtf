@@ -382,7 +382,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 200,
-    realityRank: 137,
+    realityRank: 138,
     author: "u/innovation_number_one",
     timeAgo: "2h ago",
     delusion: {
@@ -429,7 +429,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 151,
-    realityRank: 165,
+    realityRank: 166,
     author: "u/ivey_hba_patagonia",
     timeAgo: "9h ago",
     delusion: {
@@ -476,7 +476,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 159,
-    realityRank: 142,
+    realityRank: 143,
     author: "u/mila_transformer",
     timeAgo: "10h ago",
     delusion: {
@@ -570,7 +570,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 189,
-    realityRank: 166,
+    realityRank: 167,
     author: "u/bilingual_coop_grind",
     timeAgo: "11h ago",
     delusion: {
@@ -617,7 +617,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 193,
-    realityRank: 158,
+    realityRank: 159,
     author: "u/tricolor_finance_bro",
     timeAgo: "10h ago",
     delusion: {
@@ -664,7 +664,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 157,
-    realityRank: 175,
+    realityRank: 176,
     author: "u/lums_rain_survivor",
     timeAgo: "6h ago",
     delusion: {
@@ -711,7 +711,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 165,
-    realityRank: 163,
+    realityRank: 164,
     author: "u/scouse_redbrick",
     timeAgo: "5h ago",
     delusion: {
@@ -758,7 +758,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 169,
-    realityRank: 153,
+    realityRank: 154,
     author: "u/oxbridge_reject_devon",
     timeAgo: "4h ago",
     delusion: {
@@ -805,7 +805,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 172,
-    realityRank: 177,
+    realityRank: 178,
     author: "u/henley_mba_cope",
     timeAgo: "3h ago",
     delusion: {
@@ -852,7 +852,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 184,
-    realityRank: 161,
+    realityRank: 162,
     author: "u/heslington_goose_army",
     timeAgo: "6h ago",
     delusion: {
@@ -899,7 +899,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 186,
-    realityRank: 169,
+    realityRank: 170,
     author: "u/welsh_russell_cope",
     timeAgo: "8h ago",
     delusion: {
@@ -946,7 +946,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 199,
-    realityRank: 176,
+    realityRank: 177,
     author: "u/lanyon_brick_gothic",
     timeAgo: "9h ago",
     delusion: {
@@ -1087,7 +1087,7 @@ export const QS_151_200 = [
     country: "Netherlands",
     region: "Europe",
     qsRank: 159,
-    realityRank: 146,
+    realityRank: 147,
     author: "u/northern_dutch_bike",
     timeAgo: "6h ago",
     delusion: {
@@ -1181,7 +1181,7 @@ export const QS_151_200 = [
     country: "Switzerland",
     region: "Europe",
     qsRank: 161,
-    realityRank: 156,
+    realityRank: 157,
     author: "u/einstein_patent_clerk",
     timeAgo: "9h ago",
     delusion: {
@@ -1228,7 +1228,7 @@ export const QS_151_200 = [
     country: "Belgium",
     region: "Europe",
     qsRank: 169,
-    realityRank: 145,
+    realityRank: 146,
     author: "u/flanders_biotech_bro",
     timeAgo: "5h ago",
     delusion: {
@@ -1275,7 +1275,7 @@ export const QS_151_200 = [
     country: "Spain",
     region: "Europe",
     qsRank: 164,
-    realityRank: 174,
+    realityRank: 175,
     author: "u/moncloa_strike_day",
     timeAgo: "7h ago",
     delusion: {
@@ -1322,7 +1322,7 @@ export const QS_151_200 = [
     country: "Spain",
     region: "Europe",
     qsRank: 165,
-    realityRank: 151,
+    realityRank: 152,
     author: "u/rambla_pickpocket",
     timeAgo: "5h ago",
     delusion: {
@@ -1369,7 +1369,7 @@ export const QS_151_200 = [
     country: "Spain",
     region: "Europe",
     qsRank: 198,
-    realityRank: 171,
+    realityRank: 172,
     author: "u/cantoblanco_wind",
     timeAgo: "11h ago",
     delusion: {
@@ -1416,7 +1416,7 @@ export const QS_151_200 = [
     country: "Germany",
     region: "Europe",
     qsRank: 191,
-    realityRank: 162,
+    realityRank: 163,
     author: "u/desy_synchrotron",
     timeAgo: "6h ago",
     delusion: {
@@ -1463,7 +1463,7 @@ export const QS_151_200 = [
     country: "Austria",
     region: "Europe",
     qsRank: 190,
-    realityRank: 150,
+    realityRank: 151,
     author: "u/karlsplatz_math_pain",
     timeAgo: "5h ago",
     delusion: {
@@ -1510,7 +1510,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 152,
-    realityRank: 139,
+    realityRank: 140,
     author: "u/blue_led_nobel",
     timeAgo: "6h ago",
     delusion: {
@@ -1557,7 +1557,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 167,
-    realityRank: 157,
+    realityRank: 158,
     author: "u/itoshima_wind_tunnel",
     timeAgo: "8h ago",
     delusion: {
@@ -1604,7 +1604,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 173,
-    realityRank: 164,
+    realityRank: 165,
     author: "u/sapporo_snow_shovel",
     timeAgo: "9h ago",
     delusion: {
@@ -1651,7 +1651,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 181,
-    realityRank: 149,
+    realityRank: 150,
     author: "u/takadanobaba_highball",
     timeAgo: "5h ago",
     delusion: {
@@ -1698,7 +1698,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 188,
-    realityRank: 143,
+    realityRank: 144,
     author: "u/mita_keio_boy",
     timeAgo: "6h ago",
     delusion: {
@@ -1745,7 +1745,7 @@ export const QS_151_200 = [
     country: "South Korea",
     region: "Asia",
     qsRank: 162,
-    realityRank: 160,
+    realityRank: 161,
     author: "u/wangsimni_hill_climber",
     timeAgo: "7h ago",
     delusion: {
@@ -1792,7 +1792,7 @@ export const QS_151_200 = [
     country: "Taiwan",
     region: "Asia",
     qsRank: 176,
-    realityRank: 147,
+    realityRank: 148,
     author: "u/hsinchu_wafer_slave",
     timeAgo: "6h ago",
     delusion: {
@@ -1886,7 +1886,7 @@ export const QS_151_200 = [
     country: "China",
     region: "Asia",
     qsRank: 195,
-    realityRank: 154,
+    realityRank: 155,
     author: "u/luojia_cherry_blossom",
     timeAgo: "7h ago",
     delusion: {
@@ -1933,7 +1933,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 167,
-    realityRank: 184,
+    realityRank: 185,
     author: "u/gong_visa_pipeline",
     timeAgo: "2h ago",
     delusion: {
@@ -1980,7 +1980,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 174,
-    realityRank: 181,
+    realityRank: 182,
     author: "u/perth_fifo_mining",
     timeAgo: "3h ago",
     delusion: {
@@ -2027,7 +2027,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 179,
-    realityRank: 183,
+    realityRank: 184,
     author: "u/callaghan_mosquito",
     timeAgo: "4h ago",
     delusion: {
@@ -2074,7 +2074,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 197,
-    realityRank: 186,
+    realityRank: 187,
     author: "u/burwood_tram_75",
     timeAgo: "2h ago",
     delusion: {
@@ -2262,7 +2262,7 @@ export const QS_151_200 = [
     country: "Kazakhstan",
     region: "Asia",
     qsRank: 163,
-    realityRank: 191,
+    realityRank: 192,
     author: "u/almaty_qs_speedrun",
     timeAgo: "1h ago",
     delusion: {
@@ -2309,7 +2309,7 @@ export const QS_151_200 = [
     country: "Saudi Arabia",
     region: "Asia",
     qsRank: 163,
-    realityRank: 188,
+    realityRank: 189,
     author: "u/jeddah_adjunct_citator",
     timeAgo: "3h ago",
     delusion: {

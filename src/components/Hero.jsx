@@ -120,7 +120,10 @@ function Hero({ universities, mode, lang, onSwitchMode, prePopped }) {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href="#ranking" className="btn-hard btn-red">
+              <a href="#chart" className="btn-hard btn-red">
+                {lang === "zh" ? "互動散點圖 & 搵學校" : "Interactive Chart & Search"}
+              </a>
+              <a href="#ranking" className="btn-hard btn-paper">
                 {t.ctaAudit}
               </a>
               <a href="#rig" className="btn-hard btn-paper">

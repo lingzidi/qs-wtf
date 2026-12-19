@@ -241,7 +241,7 @@ export const QS_51_100 = [
     country: "Hong Kong",
     region: "Asia",
     qsRank: 57,
-    realityRank: 140,
+    realityRank: 141,
     author: "u/hung_hom_red_brick",
     timeAgo: "2h ago",
     delusion: {
@@ -382,7 +382,7 @@ export const QS_51_100 = [
     country: "Malaysia",
     region: "Asia",
     qsRank: 60,
-    realityRank: 172,
+    realityRank: 173,
     author: "u/kl_traffic_jammed",
     timeAgo: "2h ago",
     delusion: {
@@ -476,7 +476,7 @@ export const QS_51_100 = [
     country: "Hong Kong",
     region: "Asia",
     qsRank: 62,
-    realityRank: 144,
+    realityRank: 145,
     author: "u/festival_walk_mall",
     timeAgo: "4h ago",
     delusion: {
@@ -617,7 +617,7 @@ export const QS_51_100 = [
     country: "New Zealand",
     region: "Australia",
     qsRank: 65,
-    realityRank: 152,
+    realityRank: 153,
     author: "u/queen_street_rain",
     timeAgo: "6h ago",
     delusion: {
@@ -1134,7 +1134,7 @@ export const QS_51_100 = [
     country: "Australia",
     region: "Australia",
     qsRank: 77,
-    realityRank: 167,
+    realityRank: 168,
     author: "u/perth_quokka_trader",
     timeAgo: "5h ago",
     delusion: {
@@ -1275,7 +1275,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 80,
-    realityRank: 136,
+    realityRank: 137,
     author: "u/old_joe_clocktower",
     timeAgo: "5h ago",
     delusion: {
@@ -1369,7 +1369,7 @@ export const QS_51_100 = [
     country: "Australia",
     region: "Australia",
     qsRank: 82,
-    realityRank: 168,
+    realityRank: 169,
     author: "u/city_of_churches_bro",
     timeAgo: "6h ago",
     delusion: {
@@ -1416,7 +1416,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 82,
-    realityRank: 138,
+    realityRank: 139,
     author: "u/otley_run_survivor",
     timeAgo: "5h ago",
     delusion: {
@@ -1651,7 +1651,7 @@ export const QS_51_100 = [
     country: "Australia",
     region: "Australia",
     qsRank: 88,
-    realityRank: 179,
+    realityRank: 180,
     author: "u/brutalist_tower_cope",
     timeAgo: "1h ago",
     delusion: {
@@ -2074,7 +2074,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 97,
-    realityRank: 148,
+    realityRank: 149,
     author: "u/ocean_friday_regret",
     timeAgo: "5h ago",
     delusion: {
@@ -2346,6 +2346,53 @@ export const QS_51_100 = [
         body: "Tuition: $800. One mediocre pizza in Kreis 4: $32. Switzerland economics is wild.",
         upvotes: 530,
         timeAgo: "2h ago",
+      },
+    ],
+  },
+  {
+    id: "uba",
+    name: "Universidad de Buenos Aires (UBA)",
+    shortName: "UBA",
+    country: "Argentina",
+    region: "Latin America",
+    qsRank: 71,
+    realityRank: 136,
+    author: "u/cbc_survivor_ba",
+    timeAgo: "2h ago",
+    delusion: {
+      flair: "🇦🇷 Free Tuition Giant",
+      headline: "#71 globally — 5 Nobel laureates, 300,000+ students, $0 tuition",
+      pitch: "Latin America's undisputed #1 in QS (#71), boasting 5 Nobel laureates and completely free public tuition for anyone who survives the Ciclo Básico Común (CBC). QS rewards our towering Academic & Employer Reputation across Ibero-America while politely ignoring that our per-student budget is roughly three empanadas and a bus ticket. Our brochure highlights iconic neoclassical facades in Recoleta and world-class medicine and law faculties, skipping the part where classrooms have no heating in winter and professors are funded by sheer passion.",
+      metrics: { academicRep: 86, employerRep: 88, intlRatio: 62, sustainability: 58 },
+    },
+    reality: {
+      flair: "⚖️ Macro-Capped Legend",
+      headline: "5 Nobels and $0 tuition — elite human capital trapped in a brutal macroeconomy",
+      roast: "UBA produces legitimately sharp doctors, lawyers, and scientists at $0 tuition—five Nobel laureates don't happen by accident. Its drop from QS #71 to Reality #136 isn't an insult to its students; it's the reality of chronic public underfunding, 300k+ mega-enrollment, and an Argentine labor market with triple-digit inflation history. Compare UBA within Latin America and it's a titan; compare USD salaries globally and macroeconomics drags every local school down.",
+      metrics: { roi: 68, researchRigor: 76, jobMarket: 56, mentalHealth: 52 },
+    },
+    honors: {
+      summary: "🏅 5 Nobel Laureates (most in Latin America) • $0 Public Tuition • ARWU #201–300",
+      awards: "5 Nobel Laureates (Carlos Saavedra Lamas, Bernardo Houssay, Luis Federico Leloir, Adolfo Pérez Esquivel, César Milstein)",
+      alumni: "Bernardo Houssay, César Milstein (monoclonal antibodies), Luis Federico Leloir, Che Guevara (MD), 17 Argentine Presidents",
+      benchmark: "ARWU #201–#300 Globally • #1 in Argentina • QS 2025 #71 (Academic Rep & Employer Rep heavy)",
+    },
+    comments: [
+      {
+        id: "uba_c1",
+        author: "u/cbc_3_attempts",
+        flair: "Exactas",
+        body: "Surviving the CBC and printing your own photocopies in Ciudad Universitaria builds more resilience than any Ivy League seminar.",
+        upvotes: 640,
+        timeAgo: "2h ago",
+      },
+      {
+        id: "uba_c2",
+        author: "u/milstein_fan",
+        flair: "Medicina",
+        body: "Zero tuition, 5 Nobels, zero heating in July. UBA is simultaneously #1 and #200 depending on whether you measure grit or USD paychecks.",
+        upvotes: 510,
+        timeAgo: "1h ago",
       },
     ],
   },
