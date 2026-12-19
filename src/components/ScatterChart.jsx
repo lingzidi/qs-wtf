@@ -11,7 +11,7 @@ const REGION_OF = (u) => {
   return u.region; // Asia | North America | Latin America
 };
 
-const REGIONS = ["All", "Asia", "Europe", "North America", "Oceania", "Latin America"];
+const REGIONS = ["All", "Asia", "Europe", "North America", "Oceania", "Latin America", "Africa"];
 const REGION_ZH = {
   All: "全部",
   Asia: "亞洲",
@@ -19,6 +19,7 @@ const REGION_ZH = {
   "North America": "北美",
   Oceania: "大洋洲",
   "Latin America": "拉丁美洲",
+  Africa: "非洲",
 };
 const COUNTRY_ZH = {
   "Hong Kong": "香港", UK: "英國", USA: "美國", Australia: "澳洲", China: "中國內地",
@@ -27,7 +28,8 @@ const COUNTRY_ZH = {
   Spain: "西班牙", "Saudi Arabia": "沙特", India: "印度", Denmark: "丹麥", Austria: "奧地利",
   Taiwan: "台灣", Singapore: "新加坡", Ireland: "愛爾蘭", Finland: "芬蘭", Belgium: "比利時",
   Qatar: "卡塔爾", Norway: "挪威", "New Zealand": "新西蘭", Kazakhstan: "哈薩克",
-  Argentina: "阿根廷",
+  Argentina: "阿根廷", Brazil: "巴西", Chile: "智利", Mexico: "墨西哥", Colombia: "哥倫比亞",
+  "South Africa": "南非",
 };
 const QUICK_COUNTRIES = ["Hong Kong", "UK", "USA", "Australia", "China"];
 

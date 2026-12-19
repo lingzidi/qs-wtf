@@ -100,7 +100,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 54,
-    realityRank: 116,
+    realityRank: 117,
     author: "u/clifton_ketamine_club",
     timeAgo: "4h ago",
     delusion: {
@@ -147,7 +147,7 @@ export const QS_51_100 = [
     country: "Netherlands",
     region: "Europe",
     qsRank: 55,
-    realityRank: 88,
+    realityRank: 89,
     author: "u/roeterseiland_cyclist",
     timeAgo: "4h ago",
     delusion: {
@@ -194,7 +194,7 @@ export const QS_51_100 = [
     country: "South Korea",
     region: "Asia",
     qsRank: 56,
-    realityRank: 103,
+    realityRank: 104,
     author: "u/sinchon_soju_survivor",
     timeAgo: "3h ago",
     delusion: {
@@ -241,7 +241,7 @@ export const QS_51_100 = [
     country: "Hong Kong",
     region: "Asia",
     qsRank: 57,
-    realityRank: 141,
+    realityRank: 145,
     author: "u/hung_hom_red_brick",
     timeAgo: "2h ago",
     delusion: {
@@ -335,7 +335,7 @@ export const QS_51_100 = [
     country: "Germany",
     region: "Europe",
     qsRank: 59,
-    realityRank: 64,
+    realityRank: 65,
     author: "u/mensa_potato_enjoyer",
     timeAgo: "5h ago",
     delusion: {
@@ -382,7 +382,7 @@ export const QS_51_100 = [
     country: "Malaysia",
     region: "Asia",
     qsRank: 60,
-    realityRank: 173,
+    realityRank: 181,
     author: "u/kl_traffic_jammed",
     timeAgo: "2h ago",
     delusion: {
@@ -476,7 +476,7 @@ export const QS_51_100 = [
     country: "Hong Kong",
     region: "Asia",
     qsRank: 62,
-    realityRank: 145,
+    realityRank: 150,
     author: "u/festival_walk_mall",
     timeAgo: "4h ago",
     delusion: {
@@ -523,7 +523,7 @@ export const QS_51_100 = [
     country: "Belgium",
     region: "Europe",
     qsRank: 63,
-    realityRank: 75,
+    realityRank: 76,
     author: "u/stella_artois_phd",
     timeAgo: "6h ago",
     delusion: {
@@ -570,7 +570,7 @@ export const QS_51_100 = [
     country: "France",
     region: "Europe",
     qsRank: 63,
-    realityRank: 58,
+    realityRank: 59,
     author: "u/latin_quarter_strike",
     timeAgo: "5h ago",
     delusion: {
@@ -617,7 +617,7 @@ export const QS_51_100 = [
     country: "New Zealand",
     region: "Australia",
     qsRank: 65,
-    realityRank: 153,
+    realityRank: 159,
     author: "u/queen_street_rain",
     timeAgo: "6h ago",
     delusion: {
@@ -711,7 +711,7 @@ export const QS_51_100 = [
     country: "South Korea",
     region: "Asia",
     qsRank: 67,
-    realityRank: 109,
+    realityRank: 110,
     author: "u/anam_makgeolli_king",
     timeAgo: "4h ago",
     delusion: {
@@ -758,7 +758,7 @@ export const QS_51_100 = [
     country: "Taiwan",
     region: "Asia",
     qsRank: 68,
-    realityRank: 68,
+    realityRank: 69,
     author: "u/tsmc_fab_intern",
     timeAgo: "3h ago",
     delusion: {
@@ -852,7 +852,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 69,
-    realityRank: 100,
+    realityRank: 101,
     author: "u/coventry_bus_12",
     timeAgo: "4h ago",
     delusion: {
@@ -946,7 +946,7 @@ export const QS_51_100 = [
     country: "France",
     region: "Europe",
     qsRank: 73,
-    realityRank: 49,
+    realityRank: 50,
     author: "u/rer_b_delay",
     timeAgo: "5h ago",
     delusion: {
@@ -993,7 +993,7 @@ export const QS_51_100 = [
     country: "Sweden",
     region: "Europe",
     qsRank: 74,
-    realityRank: 91,
+    realityRank: 92,
     author: "u/stockholm_3pm_sunset",
     timeAgo: "6h ago",
     delusion: {
@@ -1040,7 +1040,7 @@ export const QS_51_100 = [
     country: "Sweden",
     region: "Europe",
     qsRank: 75,
-    realityRank: 106,
+    realityRank: 107,
     author: "u/bike_stolen_again_se",
     timeAgo: "6h ago",
     delusion: {
@@ -1134,7 +1134,7 @@ export const QS_51_100 = [
     country: "Australia",
     region: "Australia",
     qsRank: 77,
-    realityRank: 168,
+    realityRank: 176,
     author: "u/perth_quokka_trader",
     timeAgo: "5h ago",
     delusion: {
@@ -1181,7 +1181,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 78,
-    realityRank: 130,
+    realityRank: 132,
     author: "u/west_end_drizzle",
     timeAgo: "4h ago",
     delusion: {
@@ -1275,7 +1275,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 80,
-    realityRank: 137,
+    realityRank: 140,
     author: "u/old_joe_clocktower",
     timeAgo: "5h ago",
     delusion: {
@@ -1322,7 +1322,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 80,
-    realityRank: 125,
+    realityRank: 127,
     author: "u/ecs_cable_spaghetti",
     timeAgo: "5h ago",
     delusion: {
@@ -1369,7 +1369,7 @@ export const QS_51_100 = [
     country: "Australia",
     region: "Australia",
     qsRank: 82,
-    realityRank: 169,
+    realityRank: 177,
     author: "u/city_of_churches_bro",
     timeAgo: "6h ago",
     delusion: {
@@ -1416,7 +1416,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 82,
-    realityRank: 139,
+    realityRank: 143,
     author: "u/otley_run_survivor",
     timeAgo: "5h ago",
     delusion: {
@@ -1463,7 +1463,7 @@ export const QS_51_100 = [
     country: "Germany",
     region: "Europe",
     qsRank: 84,
-    realityRank: 66,
+    realityRank: 67,
     author: "u/philosophenweg_walk",
     timeAgo: "5h ago",
     delusion: {
@@ -1510,7 +1510,7 @@ export const QS_51_100 = [
     country: "Japan",
     region: "Asia",
     qsRank: 84,
-    realityRank: 51,
+    realityRank: 52,
     author: "u/ookayama_99_male",
     timeAgo: "3h ago",
     delusion: {
@@ -1557,7 +1557,7 @@ export const QS_51_100 = [
     country: "Japan",
     region: "Asia",
     qsRank: 86,
-    realityRank: 73,
+    realityRank: 74,
     author: "u/takoyaki_lab_slave",
     timeAgo: "4h ago",
     delusion: {
@@ -1604,7 +1604,7 @@ export const QS_51_100 = [
     country: "Ireland",
     region: "Europe",
     qsRank: 87,
-    realityRank: 121,
+    realityRank: 123,
     author: "u/long_room_tourist",
     timeAgo: "4h ago",
     delusion: {
@@ -1651,7 +1651,7 @@ export const QS_51_100 = [
     country: "Australia",
     region: "Australia",
     qsRank: 88,
-    realityRank: 180,
+    realityRank: 188,
     author: "u/brutalist_tower_cope",
     timeAgo: "1h ago",
     delusion: {
@@ -1698,7 +1698,7 @@ export const QS_51_100 = [
     country: "USA",
     region: "North America",
     qsRank: 88,
-    realityRank: 80,
+    realityRank: 81,
     author: "u/comm_ave_grade_deflated",
     timeAgo: "3h ago",
     delusion: {
@@ -1745,7 +1745,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 89,
-    realityRank: 108,
+    realityRank: 109,
     author: "u/oxbridge_reject_rah",
     timeAgo: "3h ago",
     delusion: {
@@ -1792,7 +1792,7 @@ export const QS_51_100 = [
     country: "USA",
     region: "North America",
     qsRank: 89,
-    realityRank: 93,
+    realityRank: 94,
     author: "u/happy_valley_tailgate",
     timeAgo: "5h ago",
     delusion: {
@@ -1839,7 +1839,7 @@ export const QS_51_100 = [
     country: "USA",
     region: "North America",
     qsRank: 89,
-    realityRank: 43,
+    realityRank: 44,
     author: "u/frozen_tuition_boiler",
     timeAgo: "2h ago",
     delusion: {
@@ -1886,7 +1886,7 @@ export const QS_51_100 = [
     country: "Germany",
     region: "Europe",
     qsRank: 89,
-    realityRank: 97,
+    realityRank: 98,
     author: "u/dahlem_techno_phd",
     timeAgo: "5h ago",
     delusion: {
@@ -1933,7 +1933,7 @@ export const QS_51_100 = [
     country: "China",
     region: "Asia",
     qsRank: 90,
-    realityRank: 60,
+    realityRank: 61,
     author: "u/xianlin_library_grind",
     timeAgo: "4h ago",
     delusion: {
@@ -1980,7 +1980,7 @@ export const QS_51_100 = [
     country: "Sweden",
     region: "Europe",
     qsRank: 93,
-    realityRank: 110,
+    realityRank: 111,
     author: "u/valborg_champagne_mud",
     timeAgo: "6h ago",
     delusion: {
@@ -2027,7 +2027,7 @@ export const QS_51_100 = [
     country: "Canada",
     region: "North America",
     qsRank: 96,
-    realityRank: 113,
+    realityRank: 114,
     author: "u/edmonton_minus_40c",
     timeAgo: "5h ago",
     delusion: {
@@ -2074,7 +2074,7 @@ export const QS_51_100 = [
     country: "UK",
     region: "UK",
     qsRank: 97,
-    realityRank: 149,
+    realityRank: 154,
     author: "u/ocean_friday_regret",
     timeAgo: "5h ago",
     delusion: {
@@ -2121,7 +2121,7 @@ export const QS_51_100 = [
     country: "South Korea",
     region: "Asia",
     qsRank: 98,
-    realityRank: 71,
+    realityRank: 72,
     author: "u/pohang_steel_mill",
     timeAgo: "4h ago",
     delusion: {
@@ -2168,7 +2168,7 @@ export const QS_51_100 = [
     country: "Italy",
     region: "Europe",
     qsRank: 98,
-    realityRank: 86,
+    realityRank: 87,
     author: "u/leonardo_espresso_rush",
     timeAgo: "4h ago",
     delusion: {
@@ -2215,7 +2215,7 @@ export const QS_51_100 = [
     country: "Germany",
     region: "Europe",
     qsRank: 99,
-    realityRank: 79,
+    realityRank: 80,
     author: "u/printen_mech_eng",
     timeAgo: "3h ago",
     delusion: {
@@ -2262,7 +2262,7 @@ export const QS_51_100 = [
     country: "Denmark",
     region: "Europe",
     qsRank: 100,
-    realityRank: 82,
+    realityRank: 83,
     author: "u/niels_bohr_bicycle",
     timeAgo: "5h ago",
     delusion: {
@@ -2309,7 +2309,7 @@ export const QS_51_100 = [
     country: "Switzerland",
     region: "Europe",
     qsRank: 100,
-    realityRank: 84,
+    realityRank: 85,
     author: "u/limmat_fondue_banker",
     timeAgo: "5h ago",
     delusion: {
@@ -2356,7 +2356,7 @@ export const QS_51_100 = [
     country: "Argentina",
     region: "Latin America",
     qsRank: 71,
-    realityRank: 136,
+    realityRank: 139,
     author: "u/cbc_survivor_ba",
     timeAgo: "2h ago",
     delusion: {
@@ -2395,5 +2395,160 @@ export const QS_51_100 = [
         timeAgo: "1h ago",
       },
     ],
+  },
+  {
+    "id": "usp",
+    "name": "Universidade de São Paulo (USP)",
+    "shortName": "USP",
+    "country": "Brazil",
+    "region": "Latin America",
+    "qsRank": 92,
+    "realityRank": 118,
+    "author": "u/butanta_bandejao",
+    "timeAgo": "4h ago",
+    "delusion": {
+      "flair": "🇧🇷 LatAm Research Titan",
+      "headline": "#92 globally — #1 in Brazil & Latin America, produces ~20% of Brazil's research",
+      "pitch": "Latin America's undisputed research colossus: free public tuition, ARWU #101–150, and a campus in São Paulo big enough to need its own bus network. QS puts USP at #92—mostly because international student ratio is tiny when classes are taught in Portuguese.",
+      "metrics": {
+        "academicRep": 89,
+        "employerRep": 85,
+        "intlRatio": 18,
+        "sustainability": 88
+      }
+    },
+    "reality": {
+      "flair": "👑 LatAm Flagship",
+      "headline": "Genuinely strong research engine at  tuition, capped globally by BRL wages",
+      "roast": "USP is the real deal academically—it sits in ARWU #101–150 and dominates Brazilian medicine, engineering, and science at zero tuition. Its #118 Reality Rank reflects global USD salary differentials rather than student caliber; inside Brazil and Latin America, USP is #1 by a mile.",
+      "metrics": {
+        "roi": 78,
+        "researchRigor": 84,
+        "jobMarket": 66,
+        "mentalHealth": 58
+      }
+    },
+    "honors": {
+      "summary": "🏆 #1 in Latin America (ARWU #101–150) • ~20% of Brazil's Scientific Output •  Tuition",
+      "awards": "Consistent #1 Latin American university in ARWU, Nature Index, and regional research output",
+      "alumni": "Fernando Henrique Cardoso (Brazilian President), Artur Avila (postdoc/Fields ties), leading Brazilian tech & med founders",
+      "benchmark": "ARWU #101–#150 Globally • QS 2025 #92 • #1 in Brazil across virtually every research table"
+    },
+    "comments": [
+      {
+        "id": "usp_c1",
+        "author": "u/fuvest_survivor",
+        "flair": "Poli-USP",
+        "body": "Passing FUVEST is harder than half the US admissions essays, and tuition is R.",
+        "upvotes": 580,
+        "timeAgo": "3h ago"
+      },
+      {
+        "id": "usp_c2",
+        "author": "u/bandejao_2reais",
+        "flair": "IME",
+        "body": "R cafeteria lunch + ARWU Top 150 research is unbeatable ROI if you stay in Brazil.",
+        "upvotes": 390,
+        "timeAgo": "1h ago"
+      }
+    ]
+  },
+  {
+    "id": "uc_chile",
+    "name": "Pontificia Universidad Católica de Chile (UC)",
+    "shortName": "UC Chile",
+    "country": "Chile",
+    "region": "Latin America",
+    "qsRank": 93,
+    "realityRank": 142,
+    "author": "u/san_joaquin_metro",
+    "timeAgo": "4h ago",
+    "delusion": {
+      "flair": "🇨🇱 Andes Elite",
+      "headline": "#93 globally — Chile's #1 in QS with sky-high regional employer prestige",
+      "pitch": "Chile's premier private-public powerhouse, ranked #93 globally in QS thanks to towering Latin American Academic & Employer Reputation surveys. Our brochure sells crisp Andean mountain backdrops and tight alumni pipelines into Santiago finance, law, and government.",
+      "metrics": {
+        "academicRep": 86,
+        "employerRep": 91,
+        "intlRatio": 32,
+        "sustainability": 74
+      }
+    },
+    "reality": {
+      "flair": "⚖️ Regional Powerhouse",
+      "headline": "Unbeatable network inside Chile, inflated globally by regional QS surveys",
+      "roast": "UC Chile is legitimately top-tier inside Chile and the Southern Cone—strong engineering, economics, and medicine with a rock-solid Santiago alumni network. QS #93 slightly overshoots its global research footprint (ARWU #401–500), which is why Within-Country mode tells a fairer story.",
+      "metrics": {
+        "roi": 70,
+        "researchRigor": 72,
+        "jobMarket": 64,
+        "mentalHealth": 62
+      }
+    },
+    "honors": {
+      "summary": "🏆 #1 in Chile (QS) • Top Southern Cone Economics & Engineering Network",
+      "awards": "Leading Chilean research & policy institution; top regional employer reputation in Latin America",
+      "alumni": "Sebastián Piñera (Chilean President), Alejandro Aravena (Pritzker Prize Architecture), Eduardo Frei Montalva",
+      "benchmark": "QS 2025 #93 • ARWU #401–#500 Globally • #1–#2 in Chile alongside Universidad de Chile"
+    },
+    "comments": [
+      {
+        "id": "uc_chile_c1",
+        "author": "u/ingenieria_uc",
+        "flair": "San Joaquín",
+        "body": "In Santiago every top firm recruits straight from UC; globally nobody outside LatAm knows the acronym.",
+        "upvotes": 440,
+        "timeAgo": "2h ago"
+      }
+    ]
+  },
+  {
+    "id": "unam",
+    "name": "Universidad Nacional Autónoma de México (UNAM)",
+    "shortName": "UNAM",
+    "country": "Mexico",
+    "region": "Latin America",
+    "qsRank": 94,
+    "realityRank": 134,
+    "author": "u/ciudad_universitaria",
+    "timeAgo": "3h ago",
+    "delusion": {
+      "flair": "🇲🇽 UNESCO Mega-Uni",
+      "headline": "#94 globally — 3 Nobel laureates, 360,000 students, UNESCO World Heritage campus",
+      "pitch": "Mexico's cultural and scientific giant: 3 Nobel laureates, a UNESCO World Heritage campus in Mexico City, and symbolic MXN .20 annual tuition. QS places UNAM at #94 on massive regional academic reputation while barely noticing the 360,000-student scale.",
+      "metrics": {
+        "academicRep": 92,
+        "employerRep": 86,
+        "intlRatio": 16,
+        "sustainability": 78
+      }
+    },
+    "reality": {
+      "flair": "🏛️ National Titan",
+      "headline": "3 Nobels & iconic research hubs — stretched thin across 360,000 students",
+      "roast": "UNAM's top research institutes (physics, astronomy, chemistry, medicine) are genuinely impressive and produced 3 Nobel laureates at basically zero tuition. The gap between QS #94 and Reality #134 comes from mega-enrollment bureaucracy and Mexican local wage scales vs US/European peers.",
+      "metrics": {
+        "roi": 75,
+        "researchRigor": 78,
+        "jobMarket": 61,
+        "mentalHealth": 57
+      }
+    },
+    "honors": {
+      "summary": "🏅 3 Nobel Laureates (Molina, Paz, García Robles) • ARWU #201–300 • UNESCO Campus",
+      "awards": "3 Nobel Laureates (Mario Molina—1995 Chemistry, Octavio Paz—1990 Literature, Alfonso García Robles—1982 Peace)",
+      "alumni": "Mario Molina, Octavio Paz, Carlos Slim, Alfonso Cuarón, Claudia Sheinbaum (Mexican President)",
+      "benchmark": "ARWU #201–#300 Globally • QS 2025 #94 • #1 Public Research University in Mexico"
+    },
+    "comments": [
+      {
+        "id": "unam_c1",
+        "author": "u/pumas_cu",
+        "flair": "Ciencias",
+        "body": "Tuition is literally 20 centavos and Mario Molina studied here. Respect the Puma.",
+        "upvotes": 530,
+        "timeAgo": "2h ago"
+      }
+    ]
   },
 ];

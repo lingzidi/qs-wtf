@@ -37,6 +37,7 @@ export const COPY = {
       "Hong Kong": "Hong Kong",
       Australia: "Australia",
       "Latin America": "Latin America",
+      Africa: "Africa",
       Europe: "Europe",
     },
     sectionTitle: "The Audit Dossier",
@@ -46,7 +47,7 @@ export const COPY = {
     showAll: (n) => `Show All ${n}`,
     footerDisclaimer: "Satire & parody project. Not affiliated with Quacquarelli Symonds (QS).",
     footerSub:
-      "191 schools · QS ranks are QS 2025 · Reality Rank 1–191 is editorial opinion, not a formula.",
+      "200 schools · QS ranks are QS 2025 · Reality Rank 1–200 is editorial opinion, not a formula.",
     footerLinks: {
       about: "About",
       methodology: "Methodology",
@@ -221,6 +222,7 @@ export const COPY = {
       "Hong Kong": "香港",
       Australia: "澳洲",
       "Latin America": "拉丁美洲",
+      Africa: "非洲",
       Europe: "歐洲",
     },
     sectionTitle: "大學稽核檔案",
@@ -229,7 +231,7 @@ export const COPY = {
     loadMore: (left) => `載入下 25 所稽核檔案（尚餘 ${left} 所）`,
     showAll: (n) => `顯示全部 ${n} 所`,
     footerDisclaimer: "Satire & parody project. Not affiliated with Quacquarelli Symonds (QS).",
-    footerSub: "191 校 · 原榜 QS 2025 · Reality Rank 1–191 係編輯意見，唔係公式。",
+    footerSub: "200 校 · 原榜 QS 2025 · Reality Rank 1–200 係編輯意見，唔係公式。",
     footerLinks: {
       about: "關於本站",
       methodology: "重排方法論",

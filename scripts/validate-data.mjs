@@ -9,7 +9,7 @@ const fail = (msg) => {
   process.exitCode = 1;
 };
 
-const EXPECTED_COUNT = 192;
+const EXPECTED_COUNT = 200;
 if (UNIVERSITIES.length !== EXPECTED_COUNT) {
   fail(`expected ${EXPECTED_COUNT} universities, got ${UNIVERSITIES.length}`);
 }

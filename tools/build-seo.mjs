@@ -25,7 +25,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(CONTENT_DATE)) throw new Error('build-seo: CONTE
 
 /* ---------- 數據驗證（loud fail） ---------- */
 const fail = (msg) => { throw new Error(`build-seo: ${msg}`); };
-const EXPECTED_UNIS = 192;
+const EXPECTED_UNIS = 200;
 if (!Array.isArray(UNIVERSITIES) || UNIVERSITIES.length !== EXPECTED_UNIS) {
   fail(`expected ${EXPECTED_UNIS} universities, got ${UNIVERSITIES?.length}`);
 }
@@ -275,4 +275,4 @@ ${urls.map((u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${CONTENT_DATE}</l
 </urlset>
 `;
 writeFileSync(new URL('sitemap.xml', dist), sitemap);
-console.log(`build-seo: ${pages.length} static pages (3 info + 191 university) + sitemap ${urls.length} urls (lastmod ${CONTENT_DATE})`);
+console.log(`build-seo: ${pages.length} static pages (3 info + ${EXPECTED_UNIS} university) + sitemap ${urls.length} urls (lastmod ${CONTENT_DATE})`);

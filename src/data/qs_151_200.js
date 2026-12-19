@@ -6,7 +6,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 176,
-    realityRank: 59,
+    realityRank: 60,
     author: "u/stl_premed_cope",
     timeAgo: "4h ago",
     delusion: {
@@ -53,7 +53,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 178,
-    realityRank: 56,
+    realityRank: 57,
     author: "u/isla_vista_dropout",
     timeAgo: "5h ago",
     delusion: {
@@ -100,7 +100,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 196,
-    realityRank: 62,
+    realityRank: 63,
     author: "u/coke_scholar_cope",
     timeAgo: "6h ago",
     delusion: {
@@ -147,7 +147,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 155,
-    realityRank: 53,
+    realityRank: 54,
     author: "u/tarheel_copium",
     timeAgo: "3h ago",
     delusion: {
@@ -194,7 +194,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 188,
-    realityRank: 77,
+    realityRank: 78,
     author: "u/testudo_offerings",
     timeAgo: "5h ago",
     delusion: {
@@ -241,7 +241,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 154,
-    realityRank: 92,
+    realityRank: 93,
     author: "u/aggieland_cult_member",
     timeAgo: "6h ago",
     delusion: {
@@ -288,7 +288,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 152,
-    realityRank: 123,
+    realityRank: 125,
     author: "u/spartan_supply_chain",
     timeAgo: "7h ago",
     delusion: {
@@ -335,7 +335,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 190,
-    realityRank: 102,
+    realityRank: 103,
     author: "u/buckeye_the_tm",
     timeAgo: "8h ago",
     delusion: {
@@ -382,7 +382,7 @@ export const QS_151_200 = [
     country: "USA",
     region: "North America",
     qsRank: 200,
-    realityRank: 138,
+    realityRank: 141,
     author: "u/innovation_number_one",
     timeAgo: "2h ago",
     delusion: {
@@ -429,7 +429,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 151,
-    realityRank: 166,
+    realityRank: 174,
     author: "u/ivey_hba_patagonia",
     timeAgo: "9h ago",
     delusion: {
@@ -476,7 +476,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 159,
-    realityRank: 143,
+    realityRank: 148,
     author: "u/mila_transformer",
     timeAgo: "10h ago",
     delusion: {
@@ -523,7 +523,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 176,
-    realityRank: 135,
+    realityRank: 138,
     author: "u/mac_healthsci_4_0",
     timeAgo: "7h ago",
     delusion: {
@@ -570,7 +570,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 189,
-    realityRank: 167,
+    realityRank: 175,
     author: "u/bilingual_coop_grind",
     timeAgo: "11h ago",
     delusion: {
@@ -617,7 +617,7 @@ export const QS_151_200 = [
     country: "Canada",
     region: "North America",
     qsRank: 193,
-    realityRank: 159,
+    realityRank: 166,
     author: "u/tricolor_finance_bro",
     timeAgo: "10h ago",
     delusion: {
@@ -664,7 +664,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 157,
-    realityRank: 176,
+    realityRank: 184,
     author: "u/lums_rain_survivor",
     timeAgo: "6h ago",
     delusion: {
@@ -711,7 +711,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 165,
-    realityRank: 164,
+    realityRank: 171,
     author: "u/scouse_redbrick",
     timeAgo: "5h ago",
     delusion: {
@@ -758,7 +758,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 169,
-    realityRank: 154,
+    realityRank: 160,
     author: "u/oxbridge_reject_devon",
     timeAgo: "4h ago",
     delusion: {
@@ -805,7 +805,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 172,
-    realityRank: 178,
+    realityRank: 186,
     author: "u/henley_mba_cope",
     timeAgo: "3h ago",
     delusion: {
@@ -852,7 +852,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 184,
-    realityRank: 162,
+    realityRank: 169,
     author: "u/heslington_goose_army",
     timeAgo: "6h ago",
     delusion: {
@@ -899,7 +899,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 186,
-    realityRank: 170,
+    realityRank: 178,
     author: "u/welsh_russell_cope",
     timeAgo: "8h ago",
     delusion: {
@@ -946,7 +946,7 @@ export const QS_151_200 = [
     country: "UK",
     region: "UK",
     qsRank: 199,
-    realityRank: 177,
+    realityRank: 185,
     author: "u/lanyon_brick_gothic",
     timeAgo: "9h ago",
     delusion: {
@@ -993,7 +993,7 @@ export const QS_151_200 = [
     country: "Netherlands",
     region: "Europe",
     qsRank: 155,
-    realityRank: 126,
+    realityRank: 128,
     author: "u/cow_genetics_phd",
     timeAgo: "4h ago",
     delusion: {
@@ -1040,7 +1040,7 @@ export const QS_151_200 = [
     country: "Netherlands",
     region: "Europe",
     qsRank: 158,
-    realityRank: 129,
+    realityRank: 131,
     author: "u/rsm_econometrics",
     timeAgo: "5h ago",
     delusion: {
@@ -1087,7 +1087,7 @@ export const QS_151_200 = [
     country: "Netherlands",
     region: "Europe",
     qsRank: 159,
-    realityRank: 147,
+    realityRank: 152,
     author: "u/northern_dutch_bike",
     timeAgo: "6h ago",
     delusion: {
@@ -1134,7 +1134,7 @@ export const QS_151_200 = [
     country: "Switzerland",
     region: "Europe",
     qsRank: 155,
-    realityRank: 134,
+    realityRank: 137,
     author: "u/cern_diplomat_intern",
     timeAgo: "5h ago",
     delusion: {
@@ -1181,7 +1181,7 @@ export const QS_151_200 = [
     country: "Switzerland",
     region: "Europe",
     qsRank: 161,
-    realityRank: 157,
+    realityRank: 163,
     author: "u/einstein_patent_clerk",
     timeAgo: "9h ago",
     delusion: {
@@ -1228,7 +1228,7 @@ export const QS_151_200 = [
     country: "Belgium",
     region: "Europe",
     qsRank: 169,
-    realityRank: 146,
+    realityRank: 151,
     author: "u/flanders_biotech_bro",
     timeAgo: "5h ago",
     delusion: {
@@ -1275,7 +1275,7 @@ export const QS_151_200 = [
     country: "Spain",
     region: "Europe",
     qsRank: 164,
-    realityRank: 175,
+    realityRank: 183,
     author: "u/moncloa_strike_day",
     timeAgo: "7h ago",
     delusion: {
@@ -1322,7 +1322,7 @@ export const QS_151_200 = [
     country: "Spain",
     region: "Europe",
     qsRank: 165,
-    realityRank: 152,
+    realityRank: 158,
     author: "u/rambla_pickpocket",
     timeAgo: "5h ago",
     delusion: {
@@ -1369,7 +1369,7 @@ export const QS_151_200 = [
     country: "Spain",
     region: "Europe",
     qsRank: 198,
-    realityRank: 172,
+    realityRank: 180,
     author: "u/cantoblanco_wind",
     timeAgo: "11h ago",
     delusion: {
@@ -1416,7 +1416,7 @@ export const QS_151_200 = [
     country: "Germany",
     region: "Europe",
     qsRank: 191,
-    realityRank: 163,
+    realityRank: 170,
     author: "u/desy_synchrotron",
     timeAgo: "6h ago",
     delusion: {
@@ -1463,7 +1463,7 @@ export const QS_151_200 = [
     country: "Austria",
     region: "Europe",
     qsRank: 190,
-    realityRank: 151,
+    realityRank: 157,
     author: "u/karlsplatz_math_pain",
     timeAgo: "5h ago",
     delusion: {
@@ -1510,7 +1510,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 152,
-    realityRank: 140,
+    realityRank: 144,
     author: "u/blue_led_nobel",
     timeAgo: "6h ago",
     delusion: {
@@ -1557,7 +1557,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 167,
-    realityRank: 158,
+    realityRank: 165,
     author: "u/itoshima_wind_tunnel",
     timeAgo: "8h ago",
     delusion: {
@@ -1604,7 +1604,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 173,
-    realityRank: 165,
+    realityRank: 173,
     author: "u/sapporo_snow_shovel",
     timeAgo: "9h ago",
     delusion: {
@@ -1651,7 +1651,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 181,
-    realityRank: 150,
+    realityRank: 155,
     author: "u/takadanobaba_highball",
     timeAgo: "5h ago",
     delusion: {
@@ -1698,7 +1698,7 @@ export const QS_151_200 = [
     country: "Japan",
     region: "Asia",
     qsRank: 188,
-    realityRank: 144,
+    realityRank: 149,
     author: "u/mita_keio_boy",
     timeAgo: "6h ago",
     delusion: {
@@ -1745,7 +1745,7 @@ export const QS_151_200 = [
     country: "South Korea",
     region: "Asia",
     qsRank: 162,
-    realityRank: 161,
+    realityRank: 168,
     author: "u/wangsimni_hill_climber",
     timeAgo: "7h ago",
     delusion: {
@@ -1792,7 +1792,7 @@ export const QS_151_200 = [
     country: "Taiwan",
     region: "Asia",
     qsRank: 176,
-    realityRank: 148,
+    realityRank: 153,
     author: "u/hsinchu_wafer_slave",
     timeAgo: "6h ago",
     delusion: {
@@ -1839,7 +1839,7 @@ export const QS_151_200 = [
     country: "India",
     region: "Asia",
     qsRank: 180,
-    realityRank: 112,
+    realityRank: 113,
     author: "u/jee_air_42_cope",
     timeAgo: "3h ago",
     delusion: {
@@ -1886,7 +1886,7 @@ export const QS_151_200 = [
     country: "China",
     region: "Asia",
     qsRank: 195,
-    realityRank: 155,
+    realityRank: 161,
     author: "u/luojia_cherry_blossom",
     timeAgo: "7h ago",
     delusion: {
@@ -1933,7 +1933,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 167,
-    realityRank: 185,
+    realityRank: 193,
     author: "u/gong_visa_pipeline",
     timeAgo: "2h ago",
     delusion: {
@@ -1980,7 +1980,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 174,
-    realityRank: 182,
+    realityRank: 190,
     author: "u/perth_fifo_mining",
     timeAgo: "3h ago",
     delusion: {
@@ -2027,7 +2027,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 179,
-    realityRank: 184,
+    realityRank: 192,
     author: "u/callaghan_mosquito",
     timeAgo: "4h ago",
     delusion: {
@@ -2074,7 +2074,7 @@ export const QS_151_200 = [
     country: "Australia",
     region: "Australia",
     qsRank: 197,
-    realityRank: 187,
+    realityRank: 195,
     author: "u/burwood_tram_75",
     timeAgo: "2h ago",
     delusion: {
@@ -2121,7 +2121,7 @@ export const QS_151_200 = [
     country: "Austria",
     region: "Europe",
     qsRank: 152,
-    realityRank: 132,
+    realityRank: 135,
     author: "u/freud_coffeehouse_cope",
     timeAgo: "6h ago",
     delusion: {
@@ -2168,7 +2168,7 @@ export const QS_151_200 = [
     country: "Sweden",
     region: "Europe",
     qsRank: 165,
-    realityRank: 127,
+    realityRank: 129,
     author: "u/volvo_gothenburg_fika",
     timeAgo: "7h ago",
     delusion: {
@@ -2215,7 +2215,7 @@ export const QS_151_200 = [
     country: "France",
     region: "Europe",
     qsRank: 187,
-    realityRank: 118,
+    realityRank: 120,
     author: "u/prepa_concours_ghost",
     timeAgo: "6h ago",
     delusion: {
@@ -2262,7 +2262,7 @@ export const QS_151_200 = [
     country: "Kazakhstan",
     region: "Asia",
     qsRank: 163,
-    realityRank: 192,
+    realityRank: 200,
     author: "u/almaty_qs_speedrun",
     timeAgo: "1h ago",
     delusion: {
@@ -2309,7 +2309,7 @@ export const QS_151_200 = [
     country: "Saudi Arabia",
     region: "Asia",
     qsRank: 163,
-    realityRank: 189,
+    realityRank: 197,
     author: "u/jeddah_adjunct_citator",
     timeAgo: "3h ago",
     delusion: {
@@ -2348,5 +2348,152 @@ export const QS_151_200 = [
         timeAgo: "1h ago",
       },
     ],
+  },
+  {
+    "id": "uct",
+    "name": "University of Cape Town (UCT)",
+    "shortName": "UCT",
+    "country": "South Africa",
+    "region": "Africa",
+    "qsRank": 171,
+    "realityRank": 146,
+    "author": "u/jammie_steps",
+    "timeAgo": "4h ago",
+    "delusion": {
+      "flair": "🇿🇦 #1 in Africa",
+      "headline": "#171 globally — 5 Nobel laureates & Africa's #1 research university",
+      "pitch": "Africa's undisputed #1 university, sitting beneath Devil's Peak with 5 Nobel laureates and the site of the world's first human heart transplant. QS parks UCT at #171 behind Australian regional campuses with zero Nobels because South African universities don't farm international master's cash cows.",
+      "metrics": {
+        "academicRep": 68,
+        "employerRep": 64,
+        "intlRatio": 48,
+        "sustainability": 82
+      }
+    },
+    "reality": {
+      "flair": "👑 Underrated #1 in Africa",
+      "headline": "5 Nobels, elite medicine & astrophysics — QS #171 sells UCT short",
+      "roast": "UCT is legitimately strong in clinical medicine, infectious disease, astronomy, and actuarial science—with 5 Nobel laureates and ARWU #201–300 standing. Putting UCT below RMIT (#123) and Wollongong (#167) is pure QS geographic bias; it climbs +25 spots in Reality Rank.",
+      "metrics": {
+        "roi": 72,
+        "researchRigor": 79,
+        "jobMarket": 64,
+        "mentalHealth": 66
+      }
+    },
+    "honors": {
+      "summary": "🏅 5 Nobel Laureates (Klug, Cormack, Coetzee) • #1 in Africa • ARWU #201–300",
+      "awards": "5 Nobel Laureates (Max Theiler, Ralph Bunche, Allan Cormack—CT scan, Aaron Klug, J.M. Coetzee)",
+      "alumni": "Christiaan Barnard (1st human heart transplant), J.M. Coetzee, Aaron Klug, Mark Shuttleworth (Ubuntu founder)",
+      "benchmark": "ARWU #201–#300 Globally • #1 University in Africa • QS 2025 #171"
+    },
+    "comments": [
+      {
+        "id": "uct_c1",
+        "author": "u/jammie_shuttle",
+        "flair": "Med",
+        "body": "World's first heart transplant + 5 Nobels + Table Mountain view, yet QS puts us behind Wollongong.",
+        "upvotes": 590,
+        "timeAgo": "2h ago"
+      }
+    ]
+  },
+  {
+    "id": "uniandes",
+    "name": "Universidad de los Andes",
+    "shortName": "Uniandes",
+    "country": "Colombia",
+    "region": "Latin America",
+    "qsRank": 181,
+    "realityRank": 172,
+    "author": "u/bogota_monserrate",
+    "timeAgo": "5h ago",
+    "delusion": {
+      "flair": "🇨🇴 Colombia #1",
+      "headline": "#181 globally — Colombia's top private research & leadership hub",
+      "pitch": "Bogotá's premier private university, dominating Colombian engineering, economics, and policy leadership. QS #181 reflects strong regional employer reputation and steady research growth across Latin America.",
+      "metrics": {
+        "academicRep": 66,
+        "employerRep": 82,
+        "intlRatio": 20,
+        "sustainability": 64
+      }
+    },
+    "reality": {
+      "flair": "⚖️ Solid Regional Pick",
+      "headline": "Strongest private alumni network in Colombia, fair placement near QS",
+      "roast": "Uniandes punches above its size inside Colombia—strong CS/engineering, economics, and tight corporate ties in Bogotá, plus a growing diaspora in US/European grad schools. High local private tuition keeps ROI balanced, landing at a fair #172 (+9 vs QS).",
+      "metrics": {
+        "roi": 64,
+        "researchRigor": 68,
+        "jobMarket": 63,
+        "mentalHealth": 60
+      }
+    },
+    "honors": {
+      "summary": "🏆 #1 Private University in Colombia • Strong Regional Economics & STEM",
+      "awards": "Top Colombian institution in QS and THE Latin America tables",
+      "alumni": "César Gaviria (Colombian President), leading Colombian tech founders (Rappi leadership & regional fintech)",
+      "benchmark": "QS 2025 #181 • #1 in Colombia • Growing LatAm CS & Economics research output"
+    },
+    "comments": [
+      {
+        "id": "uniandes_c1",
+        "author": "u/ml_bogota",
+        "flair": "Systems Eng",
+        "body": "Pricey for Colombia, but half of Bogotá's tech & finance leadership came out of those hills.",
+        "upvotes": 290,
+        "timeAgo": "3h ago"
+      }
+    ]
+  },
+  {
+    "id": "tec_monterrey",
+    "name": "Tecnológico de Monterrey",
+    "shortName": "Tec de Monterrey",
+    "country": "Mexico",
+    "region": "Latin America",
+    "qsRank": 185,
+    "realityRank": 164,
+    "author": "u/borregos_mty",
+    "timeAgo": "4h ago",
+    "delusion": {
+      "flair": "🇲🇽 Startup Factory",
+      "headline": "#185 globally — Latin America's #1 entrepreneurship & industry-linked private uni",
+      "pitch": "Mexico's flagship private tech & business powerhouse, cranking out LatAm unicorns, industrial engineers, and US-nearshoring executives. QS #185 rewards our massive Employer Reputation while ignoring that our focus is applied entrepreneurship over citation farming.",
+      "metrics": {
+        "academicRep": 62,
+        "employerRep": 86,
+        "intlRatio": 38,
+        "sustainability": 66
+      }
+    },
+    "reality": {
+      "flair": "📈 Nearshoring ROI",
+      "headline": "Applied engineering & startup powerhouse with strong US/Mexico job pipelines",
+      "roast": "Tec de Monterrey is unapologetically industry-first: weaker in pure theoretical research than UNAM, but stronger in direct corporate placement, entrepreneurship, and US-Mexico engineering pipelines. Expensive by Mexican standards, yet practical job outcomes lift it +21 spots over QS #185.",
+      "metrics": {
+        "roi": 70,
+        "researchRigor": 62,
+        "jobMarket": 74,
+        "mentalHealth": 65
+      }
+    },
+    "honors": {
+      "summary": "🚀 Top LatAm Entrepreneurship & Industry Hub • Strong US/Mexico Corporate Pipeline",
+      "awards": "Consistently ranked #1 in Latin America for entrepreneurship and employer outcomes",
+      "alumni": "José Antonio Fernández (FEMSA), Eugenio Garza Lagüera, founders of multiple LatAm tech startups",
+      "benchmark": "QS 2025 #185 • Top Private Tech & Business University in Mexico"
+    },
+    "comments": [
+      {
+        "id": "tec_monterrey_c1",
+        "author": "u/campus_mty",
+        "flair": "CS",
+        "body": "Not a pure-research factory, but half my graduating class landed US or Monterrey tech offers before finals.",
+        "upvotes": 380,
+        "timeAgo": "2h ago"
+      }
+    ]
   },
 ];

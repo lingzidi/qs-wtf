@@ -6142,5 +6142,165 @@
         "body": "免學費、5 個諾獎、七月冇暖氣——睇你計毅力定計美元起薪。"
       }
     ]
+  },
+  "ip_paris": {
+    "name": "巴黎綜合理工學院聯盟 (IP Paris)",
+    "country": "法國",
+    "delusion": {
+      "flair": "法國理工王牌",
+      "headline": "QS #46 — 巴黎綜合理工 (l'X) 領軍嘅法國頂尖工程師聯盟",
+      "pitch": "以巴黎綜合理工學院 (l'X)、ENSAE 同 Télécom Paris 為核心，學費極低、數學硬核，但因唔靠大規模擴招收國際學費而只排 QS #46。"
+    },
+    "reality": {
+      "flair": "量化金融與 AI 搖籃",
+      "headline": "法國版 MIT：地獄級預科數學＋歐洲頂級量化與 AI 出路",
+      "roast": "歐洲含金量最高嘅理工名牌之一，畢業生直入倫敦／巴黎量化基金同 Mistral/DeepMind。唯一缺點係帕萊索校區離巴黎市中心成 40 分鐘車程。"
+    },
+    "honors": {
+      "summary": "4 位諾貝爾獎（含 2022 物理 Alain Aspect）• 法國最頂尖工程師大學校聯盟",
+      "awards": "4 位諾貝爾獎得主（含 Gérard Mourou、Alain Aspect）及經濟學獎 Jean Tirole",
+      "alumni": "Benoît Mandelbrot、Henri Poincaré、Bernard Arnault (LVMH 行政總裁)",
+      "benchmark": "QS 2025 #46 • 歐洲頂級量化金融與 AI 人才基地"
+    }
+  },
+  "usp": {
+    "name": "聖保羅大學 (USP)",
+    "country": "巴西",
+    "delusion": {
+      "flair": "拉美科研巨無霸",
+      "headline": "QS #92 — 巴西與拉丁美洲第 1，貢獻全國約 20% 科研產出",
+      "pitch": "拉美科研產出第一兼免學費，ARWU 穩居 #101–150，只係因為葡語授課令國際生比例偏低而排 QS #92。"
+    },
+    "reality": {
+      "flair": "拉美學術旗艦",
+      "headline": "真材實料嘅免學費科研重鎮，全球排名受限於當地匯率與薪資",
+      "roast": "學術硬實力絕對唔係水貨，ARWU 排全球 101–150。Reality #118 主要反映跨國美元薪資差異；放喺巴西同拉美內部比係絕對第一。"
+    },
+    "honors": {
+      "summary": "拉美第 1（ARWU #101–150）• 貢獻巴西約 20% 科研 • 免學費",
+      "awards": "ARWU、Nature Index 長期拉丁美洲第 1",
+      "alumni": "巴西前總統 Fernando Henrique Cardoso 及大批頂尖醫學與工程領袖",
+      "benchmark": "ARWU #101–150 • QS 2025 #92"
+    }
+  },
+  "uc_chile": {
+    "name": "智利天主教大學 (UC Chile)",
+    "country": "智利",
+    "delusion": {
+      "flair": "安第斯精英校",
+      "headline": "QS #93 — 智利 QS 第 1，拉美僱主聲譽極高",
+      "pitch": "智利頂尖學府，憑強大拉美區學術與僱主聲譽問卷殺入 QS 前百。"
+    },
+    "reality": {
+      "flair": "區域王牌",
+      "headline": "智利國內人脈無敵，全球排名受區域問卷加成",
+      "roast": "喺智利同南錐體地區係頂級名校，經濟、工程同醫學都好強；但全球科研體量（ARWU #401–500）未去到全球前百，用同國模式睇會公道好多。"
+    },
+    "honors": {
+      "summary": "智利 QS 第 1 • 南美頂尖經濟與工程校友網",
+      "awards": "智利領先研究與政策學府",
+      "alumni": "智利前總統 Sebastián Piñera、普立茲克建築獎得主 Alejandro Aravena",
+      "benchmark": "QS 2025 #93 • ARWU #401–500"
+    }
+  },
+  "unam": {
+    "name": "墨西哥國立自治大學 (UNAM)",
+    "country": "墨西哥",
+    "delusion": {
+      "flair": "世界遺產超巨校",
+      "headline": "QS #94 — 3 位諾貝爾獎、36 萬學生、近乎免費公立大學",
+      "pitch": "墨西哥文化與科研象徵，校園列入聯合國世界遺產，年學費只係象徵式幾毫子。"
+    },
+    "reality": {
+      "flair": "國民科研巨頭",
+      "headline": "3 位諾獎＋頂尖研究所，但 36 萬人規模令資源被攤薄",
+      "roast": "物理、天文、化學研究所實力紮實，出過 3 位諾貝爾獎；Reality #134 反映超大體量行政壓力同墨西哥本地薪資水平。"
+    },
+    "honors": {
+      "summary": "3 位諾貝爾獎（Mario Molina 等）• ARWU #201–300 • 世界遺產校園",
+      "awards": "3 位諾貝爾獎得主（化學 Mario Molina、文學 Octavio Paz、和平 Alfonso García Robles）",
+      "alumni": "Mario Molina、Octavio Paz、Carlos Slim、墨西哥總統 Claudia Sheinbaum",
+      "benchmark": "ARWU #201–300 • QS 2025 #94"
+    }
+  },
+  "uchile": {
+    "name": "智利大學 (UChile)",
+    "country": "智利",
+    "delusion": {
+      "flair": "智利公立龍頭",
+      "headline": "QS #139 — 2 位諾貝爾文學獎得主與 20 位智利總統母校",
+      "pitch": "智利歷史最悠久嘅公立旗艦大學，科研同公共影響力深厚。"
+    },
+    "reality": {
+      "flair": "公立中堅",
+      "headline": "Beauchef 工程學院口碑極硬，受限於公立經費與本地薪資",
+      "roast": "智利公立高等教育支柱，工程同醫學實力紮實；放喺同國對比入面依然穩居智利前二。"
+    },
+    "honors": {
+      "summary": "2 位諾貝爾獎（聶魯達、米斯特拉爾）• 20 位智利總統",
+      "awards": "2 位諾貝爾文學獎得主（Gabriela Mistral、Pablo Neruda）",
+      "alumni": "Pablo Neruda、Gabriela Mistral、Michelle Bachelet、Gabriel Boric",
+      "benchmark": "QS 2025 #139 • ARWU #401–500"
+    }
+  },
+  "uct": {
+    "name": "開普敦大學 (UCT)",
+    "country": "南非",
+    "delusion": {
+      "flair": "非洲第 1",
+      "headline": "QS #171 — 5 位諾貝爾獎得主、非洲科研第 1 名校",
+      "pitch": "非洲無可爭議第 1 名校，全球首宗人類心臟移植發源地，但喺 QS 竟然排喺零諾獎嘅澳洲地區校後面。"
+    },
+    "reality": {
+      "flair": "被 QS 低估嘅非洲王者",
+      "headline": "5 位諾獎＋臨床醫學與天文強校，QS #171 明顯低估",
+      "roast": "臨床醫學、傳染病研究、天文物理同精算實力強勁（ARWU #201–300），喺 Reality Rank 反而比 QS 升咗 25 位。"
+    },
+    "honors": {
+      "summary": "5 位諾貝爾獎（含 CT 掃描發明者）• 非洲第 1 • ARWU #201–300",
+      "awards": "5 位諾貝爾獎得主（Max Theiler、Allan Cormack、Aaron Klug、J.M. Coetzee 等）",
+      "alumni": "Christiaan Barnard（首宗人類心臟移植）、Mark Shuttleworth（Ubuntu 創辦人）",
+      "benchmark": "ARWU #201–300 • 非洲第 1 • QS 2025 #171"
+    }
+  },
+  "uniandes": {
+    "name": "安第斯大學 (Uniandes)",
+    "country": "哥倫比亞",
+    "delusion": {
+      "flair": "哥倫比亞第 1",
+      "headline": "QS #181 — 哥倫比亞頂尖私立研究與商政搖籃",
+      "pitch": "波哥大頂尖私立大學，喺哥倫比亞工程、經濟與公共政策領域具主導地位。"
+    },
+    "reality": {
+      "flair": "區域穩陣之選",
+      "headline": "哥倫比亞最強私立校友網，排名接近公道區間",
+      "roast": "電腦科學、經濟同企業人脈喺哥倫比亞數一數二，唔少畢業生成功銜接歐美頂尖研究院，Reality 排名微升至 #172。"
+    },
+    "honors": {
+      "summary": "哥倫比亞第 1 私立大學 • 拉美區域商科與工程強校",
+      "awards": "QS 與 THE 哥倫比亞長期第 1",
+      "alumni": "哥倫比亞前總統 César Gaviria 及多位拉美科技獨角獸骨幹",
+      "benchmark": "QS 2025 #181 • 哥倫比亞第 1"
+    }
+  },
+  "tec_monterrey": {
+    "name": "蒙特雷理工學院 (Tec de Monterrey)",
+    "country": "墨西哥",
+    "delusion": {
+      "flair": "拉美創業工廠",
+      "headline": "QS #185 — 拉美第 1 創業與產學結合私立理工大學",
+      "pitch": "墨西哥頂尖私立理工商校，專注產學對接與創業生態，僱主聲譽極高。"
+    },
+    "reality": {
+      "flair": "近岸外包就業王",
+      "headline": "純理論科研唔算強，但美墨科技與工業就業出路極實戰",
+      "roast": "走務實產學路線，對接美墨近岸製造同科技企業就業管道強，實際就業表現令佢喺 Reality Rank 比 QS 升咗 21 位。"
+    },
+    "honors": {
+      "summary": "拉美第 1 創業大學 • 美墨企業就業直通車",
+      "awards": "拉美創業與僱主口碑長期領先",
+      "alumni": "多位拉美科技創辦人與大型企業高管",
+      "benchmark": "QS 2025 #185 • 墨西哥頂尖私立理工與商科名校"
+    }
   }
 }

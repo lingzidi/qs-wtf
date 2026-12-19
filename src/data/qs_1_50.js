@@ -570,7 +570,7 @@ export const QS_1_50 = [
     country: "Australia",
     region: "Australia",
     qsRank: 13,
-    realityRank: 72,
+    realityRank: 73,
     author: "u/melbourne_model_scam",
     timeAgo: "8h ago",
     delusion: {
@@ -664,7 +664,7 @@ export const QS_1_50 = [
     country: "Singapore",
     region: "Asia",
     qsRank: 15,
-    realityRank: 39,
+    realityRank: 40,
     author: "u/pulau_ntu_commuter",
     timeAgo: "9h ago",
     delusion: {
@@ -758,7 +758,7 @@ export const QS_1_50 = [
     country: "Hong Kong",
     region: "Asia",
     qsRank: 17,
-    realityRank: 48,
+    realityRank: 49,
     author: "u/pok_fu_lam_escalator",
     timeAgo: "10h ago",
     delusion: {
@@ -805,7 +805,7 @@ export const QS_1_50 = [
     country: "Australia",
     region: "Australia",
     qsRank: 18,
-    realityRank: 81,
+    realityRank: 82,
     author: "u/quadrangle_hogwarts",
     timeAgo: "11h ago",
     delusion: {
@@ -852,7 +852,7 @@ export const QS_1_50 = [
     country: "Australia",
     region: "Australia",
     qsRank: 19,
-    realityRank: 78,
+    realityRank: 79,
     author: "u/trimester_survivor",
     timeAgo: "11h ago",
     delusion: {
@@ -1087,7 +1087,7 @@ export const QS_1_50 = [
     country: "France",
     region: "Europe",
     qsRank: 24,
-    realityRank: 46,
+    realityRank: 47,
     author: "u/eleven_schools_trenchcoat",
     timeAgo: "14h ago",
     delusion: {
@@ -1228,7 +1228,7 @@ export const QS_1_50 = [
     country: "UK",
     region: "UK",
     qsRank: 27,
-    realityRank: 70,
+    realityRank: 71,
     author: "u/arthur_seat_wind",
     timeAgo: "15h ago",
     delusion: {
@@ -1275,7 +1275,7 @@ export const QS_1_50 = [
     country: "Germany",
     region: "Europe",
     qsRank: 28,
-    realityRank: 41,
+    realityRank: 42,
     author: "u/garching_u6_commuter",
     timeAgo: "16h ago",
     delusion: {
@@ -1322,7 +1322,7 @@ export const QS_1_50 = [
     country: "Canada",
     region: "North America",
     qsRank: 29,
-    realityRank: 42,
+    realityRank: 43,
     author: "u/mcgill_ghetto_ice",
     timeAgo: "16h ago",
     delusion: {
@@ -1369,7 +1369,7 @@ export const QS_1_50 = [
     country: "Australia",
     region: "Australia",
     qsRank: 30,
-    realityRank: 94,
+    realityRank: 95,
     author: "u/canberra_roundabout",
     timeAgo: "17h ago",
     delusion: {
@@ -1416,7 +1416,7 @@ export const QS_1_50 = [
     country: "South Korea",
     region: "Asia",
     qsRank: 31,
-    realityRank: 50,
+    realityRank: 51,
     author: "u/gwanak_mountain_goat",
     timeAgo: "17h ago",
     delusion: {
@@ -1604,7 +1604,7 @@ export const QS_1_50 = [
     country: "UK",
     region: "UK",
     qsRank: 34,
-    realityRank: 90,
+    realityRank: 91,
     author: "u/fallowfield_mold",
     timeAgo: "19h ago",
     delusion: {
@@ -1651,7 +1651,7 @@ export const QS_1_50 = [
     country: "Hong Kong",
     region: "Asia",
     qsRank: 36,
-    realityRank: 67,
+    realityRank: 68,
     author: "u/shatin_mountain_bus",
     timeAgo: "20h ago",
     delusion: {
@@ -1698,7 +1698,7 @@ export const QS_1_50 = [
     country: "Australia",
     region: "Australia",
     qsRank: 37,
-    realityRank: 105,
+    realityRank: 106,
     author: "u/clayton_carpark",
     timeAgo: "20h ago",
     delusion: {
@@ -1745,7 +1745,7 @@ export const QS_1_50 = [
     country: "Canada",
     region: "North America",
     qsRank: 38,
-    realityRank: 52,
+    realityRank: 53,
     author: "u/point_grey_rain",
     timeAgo: "21h ago",
     delusion: {
@@ -1792,7 +1792,7 @@ export const QS_1_50 = [
     country: "China",
     region: "Asia",
     qsRank: 39,
-    realityRank: 65,
+    realityRank: 66,
     author: "u/handan_road_vibes",
     timeAgo: "21h ago",
     delusion: {
@@ -1839,7 +1839,7 @@ export const QS_1_50 = [
     country: "UK",
     region: "UK",
     qsRank: 40,
-    realityRank: 85,
+    realityRank: 86,
     author: "u/strand_reject_club",
     timeAgo: "22h ago",
     delusion: {
@@ -1886,7 +1886,7 @@ export const QS_1_50 = [
     country: "Australia",
     region: "Australia",
     qsRank: 40,
-    realityRank: 96,
+    realityRank: 97,
     author: "u/st_lucia_bin_chicken",
     timeAgo: "22h ago",
     delusion: {
@@ -2074,7 +2074,7 @@ export const QS_1_50 = [
     country: "China",
     region: "Asia",
     qsRank: 45,
-    realityRank: 54,
+    realityRank: 55,
     author: "u/minhang_tractor_driver",
     timeAgo: "1d ago",
     delusion: {
@@ -2121,7 +2121,7 @@ export const QS_1_50 = [
     country: "China",
     region: "Asia",
     qsRank: 47,
-    realityRank: 63,
+    realityRank: 64,
     author: "u/zijin_gang_cyclist",
     timeAgo: "1d ago",
     delusion: {
@@ -2168,7 +2168,7 @@ export const QS_1_50 = [
     country: "Hong Kong",
     region: "Asia",
     qsRank: 47,
-    realityRank: 74,
+    realityRank: 75,
     author: "u/clear_water_stress",
     timeAgo: "1d ago",
     delusion: {
@@ -2215,7 +2215,7 @@ export const QS_1_50 = [
     country: "Netherlands",
     region: "Europe",
     qsRank: 49,
-    realityRank: 45,
+    realityRank: 46,
     author: "u/wet_bike_seat",
     timeAgo: "1d ago",
     delusion: {
@@ -2309,7 +2309,7 @@ export const QS_1_50 = [
     country: "Japan",
     region: "Asia",
     qsRank: 50,
-    realityRank: 57,
+    realityRank: 58,
     author: "u/yoshida_dorm_goblin",
     timeAgo: "1d ago",
     delusion: {
@@ -2348,5 +2348,62 @@ export const QS_1_50 = [
         timeAgo: "22h ago",
       },
     ],
+  },
+  {
+    "id": "ip_paris",
+    "name": "Institut Polytechnique de Paris",
+    "shortName": "IP Paris",
+    "country": "France",
+    "region": "Europe",
+    "qsRank": 46,
+    "realityRank": 38,
+    "author": "u/x_palaiseau_quant",
+    "timeAgo": "3h ago",
+    "delusion": {
+      "flair": "⚔️ Napoleonic STEM",
+      "headline": "#46 globally — École Polytechnique & France's quant-factory alliance",
+      "pitch": "Built around École Polytechnique (l'X), ENSAE, and Télécom Paris, IP Paris trains the engineers and quant traders who quietly run European finance and aerospace—yet QS parks it at #46 behind giant Australian tuition farms because it refuses to enroll 60,000 students. Our brochure flexes military parade uniforms, Fields-level math rigor, and nearly free public tuition in Palaiseau.",
+      "metrics": {
+        "academicRep": 76,
+        "employerRep": 89,
+        "intlRatio": 72,
+        "sustainability": 64
+      }
+    },
+    "reality": {
+      "flair": "🐐 Quant & Math Beast",
+      "headline": "France's MIT — brutal math prep, elite quant & AI pipelines, dirt-cheap tuition",
+      "roast": "IP Paris (anchored by École Polytechnique) is one of Europe's highest-signal STEM brands. Graduates walk straight into Paris/London quant funds, Mistral/DeepMind, and CAC 40 executive suites after surviving two years of classes préparatoires. Catch: Palaiseau plateau is windy suburban concrete 40 minutes from central Paris on the RER B.",
+      "metrics": {
+        "roi": 91,
+        "researchRigor": 90,
+        "jobMarket": 91,
+        "mentalHealth": 54
+      }
+    },
+    "honors": {
+      "summary": "🏅 4 Nobel (Mourou 2018, Aspect 2022) • France's Flagship Grande École Alliance",
+      "awards": "4 Nobel Laureates (incl. Gérard Mourou 2018 Physics, Alain Aspect 2022 Physics) & Jean Tirole (2014 Economics)",
+      "alumni": "Benoît Mandelbrot, Henri Poincaré, Jean Tirole, Bernard Arnault (LVMH CEO), Valéry Giscard d'Estaing",
+      "benchmark": "QS 2025 #46 • Top French STEM Grande École (l'X + ENSAE + Télécom Paris) • Elite European quant/AI feeder"
+    },
+    "comments": [
+      {
+        "id": "ip_paris_c1",
+        "author": "u/rer_b_delayed",
+        "flair": "l'X Math",
+        "body": "Two years of prépa broke my soul, then London quant funds paid it back in month one.",
+        "upvotes": 620,
+        "timeAgo": "2h ago"
+      },
+      {
+        "id": "ip_paris_c2",
+        "author": "u/palaiseau_wind",
+        "flair": "AI MSc",
+        "body": "World-class math professors, zero nightlife on the plateau.",
+        "upvotes": 410,
+        "timeAgo": "1h ago"
+      }
+    ]
   },
 ];
