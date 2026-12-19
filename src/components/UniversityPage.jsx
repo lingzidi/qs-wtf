@@ -307,25 +307,25 @@ export default function UniversityPage({
             </span>
           </div>
 
-          {/* Visual range bar on 1..191 scale */}
+          {/* Visual range bar on 1..N scale */}
           <div className="mt-4">
             <div className="mb-1 flex justify-between font-mono text-[10px] font-bold text-[var(--ink-soft)]">
               <span>#1</span>
-              <span>#95</span>
-              <span>#191</span>
+              <span>#{Math.round(universities.length / 2)}</span>
+              <span>#{universities.length}</span>
             </div>
             <div className="relative h-4 w-full rounded-full border-2 border-[var(--line)] bg-[var(--paper)]">
               <div
                 className="absolute top-0 h-full rounded-full bg-[var(--red)]/30"
                 style={{
-                  left: `${((sensitivity.minRank - 1) / 190) * 100}%`,
-                  width: `${Math.max(3, ((sensitivity.maxRank - sensitivity.minRank) / 190) * 100)}%`,
+                  left: `${((sensitivity.minRank - 1) / Math.max(1, universities.length - 1)) * 100}%`,
+                  width: `${Math.max(3, ((sensitivity.maxRank - sensitivity.minRank) / Math.max(1, universities.length - 1)) * 100)}%`,
                 }}
               />
               <div
                 title={`Reality #${uni.realityRank}`}
                 className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--paper-2)] bg-[var(--red)]"
-                style={{ left: `${((uni.realityRank - 1) / 190) * 100}%` }}
+                style={{ left: `${((uni.realityRank - 1) / Math.max(1, universities.length - 1)) * 100}%` }}
               />
             </div>
           </div>

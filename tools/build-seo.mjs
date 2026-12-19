@@ -142,11 +142,11 @@ const INFO = [
 <p>Interactive version: <a href="/#/about">qs.wtf/#/about</a></p>` },
   { path: '/methodology', file: 'methodology.html', kicker: 'METHODOLOGY', h1: "How the ‘Reality’ ranking works",
     title: "How the ‘Reality’ ranking works — Methodology | qs.wtf",
-    desc: 'QS ranks shown are QS 2025. Reality Ranks 1–191 are editorial opinion with no formula; the four factors are indicative reference weights only. Delusion Rank and the Rig Simulator explained.',
+    desc: 'QS ranks shown are QS 2025. Reality Ranks 1–200 are editorial opinion with no formula; includes Z-score simulator standardization, QS ≤ 200 right-truncation, ordinal rank caveats, and community voting.',
     ldType: 'WebPage',
     body: `<p><b>QS ranks shown are QS World University Rankings 2025.</b> Where the QS 2026 edition has since moved a university (for example, the University of Sydney is =25 in QS 2026, not #18), the card's Receipts note it — the QS 2025 number is kept so the original audit stays comparable.</p>
 <h2>Reality Rank</h2>
-<p>Reality Ranks are unique and sequential, 1–191, sorted by the authors' subjective judgement of ROI, research rigor, job market outcomes and historical pedigree. Ties are broken by QS rank, then alphabetically. The ranking is an opinion, not a measurement — that is the entire point of the site.</p>
+<p>Reality Ranks are unique and sequential, 1–200, sorted by the authors' subjective judgement of ROI, research rigor, job market outcomes and historical pedigree. Ties are broken by QS rank, then alphabetically. The ranking is an opinion, not a measurement — that is the entire point of the site.</p>
 <p><b>There is no formula.</b> The four factors below are the indicative weights the editors used as a guide when arguing about each school — they are not plugged into an equation, and no Reality Rank is computed from them. If anyone claims a precise score for a school, they are making it up.</p>
 <table><thead><tr><th>Factor</th><th>Indicative weight</th><th>Nominal reference benchmarks</th></tr></thead><tbody>
 <tr><td><b>Tuition ROI</b></td><td>~30%</td><td>Graduate salary / tuition data (general reference — not pulled per school)</td></tr>
@@ -158,23 +158,27 @@ const INFO = [
 <h2>Delusion Rank</h2>
 <p>Delusion Mode is the extreme satire: universities are ranked by paper volume, sustainability PDFs and international tuition-whale padding. Paper printers and tuition farms go to the top; small, specialised US elites get exiled to the #180s. It is a caricature of QS's incentives, not a claim about any school.</p>
 <h2>The Rig Simulator</h2>
-<p>The simulator now really re-ranks: the four slider weights are normalised and applied as a weighted average across all 191 schools, producing your Top 10 live. <b>The formula is real; the scores are this site's subjective editorial scores, not official data.</b> Each slider weighs a public mapping of the editorial scores already on each card: HR Vibes &amp; Surveys = average(HR Vibes, Survey Clout); Foreign Tuition Whales = Intl Cash Cows score; Sustainability PDFs = ESG PDFs score; Actual Jobs &amp; ROI = average(Tuition ROI, Research Rigor, Job Market). The Sanity / Weather score is not an input. Your rigged list never changes the main Reality Rank — that remains the editorial opinion described above, with no formula. The &ldquo;Top-10 overlap&rdquo; figures are real computations: how many of your Top 10 also sit in the QS Top 10 or our Reality Top 10. Recipes are shareable via a <code>?rig=</code> link, which restores the slider positions on open.</p>
-<h2>Scores on each card</h2>
-<p>The four Reality metrics (Tuition ROI, Research Rigor, Job Market, Sanity / Weather) and the four Delusion metrics (HR Vibes, Survey Clout, Intl Cash Cows, ESG PDFs) are 0–100 editorial scores, not data pulled from any official source. Treat them like a review score, not a statistic. There is no voting or commenting on this site (removed December 2026: both were stored in the browser only, visible to the poster alone, not real site-wide tallies).</p>
-<h2>Corrections</h2>
-<p>Found a factual error in a Receipt (a wrong Nobel count, a stale benchmark)? That's a real bug, not satire — the Receipts are meant to be checkable. The Reality Rank itself is an opinion and will not be &ldquo;corrected&rdquo;.</p>
-<p>Interactive version: <a href="/#/methodology">qs.wtf/#/methodology</a></p>` },
-  { path: '/privacy', file: 'privacy.html', kicker: 'PRIVACY', h1: 'Privacy: we collect nothing',
-    title: 'Privacy: we collect nothing | qs.wtf',
-    desc: 'qs.wtf has no accounts, no analytics, no tracking pixels and no server-side storage of your activity. Only your language preference is stored in your browser.',
-    ldType: 'WebPage',
-    body: `<p><b>qs.wtf has no accounts, no analytics, no tracking pixels and no server-side storage of your activity.</b> There is no voting or commenting on this site either. The only thing stored in your browser is your language preference:</p>
+<p>The simulator really re-ranks: the four slider weights are normalised and applied across all 200 schools, producing your Top 10 live. <b>The formula is real; the scores are this site's subjective editorial scores, not official data.</b> By default, the simulator applies <b>Z-score standardization</b> (mean 0, SD 1 per factor before weighting) so high-variance factors do not silently dominate the weights; you can toggle back to raw 0–100 scores anytime. Each slider weighs a public mapping of the editorial scores already on each card: HR Vibes &amp; Surveys = average(HR Vibes, Survey Clout); Foreign Tuition Whales = Intl Cash Cows score; Sustainability PDFs = ESG PDFs score; Actual Jobs &amp; ROI = average(Tuition ROI, Research Rigor, Job Market). The Sanity / Weather score is not an input. Your rigged list never changes the main Reality Rank. Recipes are shareable via a <code>?rig=</code> link.</p>
+<h2>Scores &amp; Community Participation</h2>
+<p>The four Reality metrics (Tuition ROI, Research Rigor, Job Market, Sanity / Weather) and the four Delusion metrics (HR Vibes, Survey Clout, Intl Cash Cows, ESG PDFs) are 0–100 editorial scores, with each school's plausible-weight sensitivity range shown openly. Visitors can submit simulator weights to power the public median Community Rank (displayed side-by-side with Editorial Reality), vote in head-to-head school duels to build a live Elo board, and submit sourced evidence or pre-moderated comments on every university page.</p>
+<h2>Known Limitations (Honest Disclosure)</h2>
 <ul>
-<li>Your language preference is stored in localStorage (<code>qswtf_lang</code>).</li>
-<li>Your compare picks are not stored at all — refresh and they're gone. A simulator recipe lives only inside a <code>?rig=</code> link you choose to share; it is never stored by this site.</li>
+<li><b>Labor-market &amp; STEM bias:</b> Weighting career ROI globally inevitably favors high-wage economies (especially the US) and engineering/finance-heavy schools over liberal arts or public-service universities. Use the <b>Within-Country</b> toggle on the interactive scatter chart to compare schools inside the same labor market.</li>
+<li><b>Right-truncation bias (QS &le; 200):</b> Our dataset is pre-filtered by QS 2025 Top 200 (200 schools), which introduces right-truncation bias and excludes elite specialist or liberal-arts colleges outside QS Top 200.</li>
+<li><b>Ordinal ranks &amp; Z-score standardization:</b> Rank deltas (&Delta;R = QS &minus; Reality) are ordinal, not cardinal — moving from #1 to #11 is not equivalent to #150 to #160. The simulator defaults to <b>Z-score standardization</b> (mean 0, SD 1 per factor) so wider-variance metrics don't silently dominate, and every school publishes its plausible-weight sensitivity range.</li>
 </ul>
-<p>Clearing your browser's site data wipes it. There is nothing to export and nothing to delete on our side, because there is no &ldquo;our side&rdquo;.</p>
-<p>The site loads no third-party fonts, scripts or trackers. The only network requests are the site itself and its own assets.</p>
+<h2>Corrections</h2>
+<p>Found a factual error in a Receipt (a wrong Nobel count, a stale benchmark)? Submit a sourced link on that school's page — the Receipts are meant to be checkable. The Reality Rank itself is an opinion and will not be &ldquo;corrected&rdquo;.</p>
+<p>Interactive version: <a href="/#/methodology">qs.wtf/#/methodology</a></p>` },
+  { path: '/privacy', file: 'privacy.html', kicker: 'PRIVACY', h1: 'Privacy: no accounts, minimal data',
+    title: 'Privacy: no accounts, minimal data | qs.wtf',
+    desc: 'qs.wtf has no accounts, no analytics, and no tracking pixels. Community submissions store only salted SHA-256 IP hashes for rate limiting — raw IPs are never stored.',
+    ldType: 'WebPage',
+    body: `<p><b>qs.wtf has no accounts, no analytics, and no tracking pixels.</b> Browsing the ranking stores only your language preference in localStorage (<code>qswtf_lang</code>).</p>
+<ul>
+<li>When you voluntarily submit a weight vote, school duel pick, evidence link, or comment, the server stores your submission along with a salted SHA-256 hash of your IP solely for anti-spam rate limiting — <b>raw IP addresses are never stored</b>.</li>
+<li>Comments and evidence are pre-moderated before appearing publicly. Compare picks are never stored on the server.</li>
+</ul>
 <p>Interactive version: <a href="/#/privacy">qs.wtf/#/privacy</a></p>` },
 ];
 

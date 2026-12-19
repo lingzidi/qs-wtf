@@ -81,7 +81,7 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
         </p>
         <h2>現實排名（Reality Rank）</h2>
         <p>
-          現實排名為 1–191 唯一連續編號，依投資報酬率、研究嚴謹度、就業出路與歷史榮譽（諾貝爾／菲爾茲／圖靈獎）主觀重排。這是編輯觀點而非科學測量——這正是本站的幽默所在。
+          現實排名為 1–200 唯一連續編號，依投資報酬率、研究嚴謹度、就業出路與歷史榮譽（諾貝爾／菲爾茲／圖靈獎）主觀重排。這是編輯觀點而非科學測量——這正是本站的幽默所在。
         </p>
         <p>
           <b>沒有公式。</b>下面四項是編輯討論每間學校時用的參考權重，不是代入算式的數字，任何現實排名都不是由它們算出來的。有人聲稱某間學校有精確分數，那就是編出來的。
@@ -126,7 +126,7 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
         </p>
         <h2>自製排名模擬器（Rig Simulator）</h2>
         <p>
-          模擬器今次真係會重新排名：四支拉桿嘅權重會正規化，再對 191
+          模擬器今次真係會重新排名：四支拉桿嘅權重會正規化，再對 200
           所學校做加權平均，即時排出你嘅 Top 10。<b>公式係真嘅，分數係本站編輯主觀分，唔係官方數據。</b>
           每支拉桿秤緊嘅係卡片上已有嘅編輯分公開映射：HR 問卷灌水 =
           平均（HR 體感、問卷灌水）；國際學費大戶 = 國際學費大戶分；ESG 永續 PDF =
@@ -142,7 +142,7 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
         <h2>已知限制與方法論誠實聲明</h2>
         <ul className="list-disc space-y-1.5 pl-5">
           <li><b>勞動市場與學科偏差</b>：全球統一衡量就業與 ROI，必然會向高薪經濟體（特別係美國）同理工／金融強校傾斜。想做公平嘅本地對比，請喺散點圖開啟「同國內部排名（Within-Country）」模式，直接比較同一個國家內嘅學校。</li>
-          <li><b>樣本截尾（QS ≤ 200）</b>：樣本只涵蓋 QS 2025 前 200 名內嘅 192 間學校，存在右截尾偏差，並唔代表全球所有頂尖文理學院或專科學院。</li>
+          <li><b>樣本截尾（QS ≤ 200）</b>：樣本只涵蓋 QS 2025 前 200 名內嘅 200 間學校，存在右截尾偏差，並唔代表全球所有頂尖文理學院或專科學院。</li>
           <li><b>序數排名與 Z-score 標準化</b>：名次本身係序數而非等距刻度（第 1→11 同第 150→160 差距唔一樣）。模擬器預設開啟 Z-score 標準化（先將四項維度轉成均值 0、標準差 1 再加權），避免變異數大嘅指標暗中主導權重；每間學校亦公開顯示唔同權重下嘅排名敏感度區間。</li>
         </ul>
       </PageShell>
@@ -159,7 +159,7 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
       </p>
       <h2>Reality Rank</h2>
       <p>
-        Reality Ranks are unique and sequential, 1–191, sorted by the
+        Reality Ranks are unique and sequential, 1–200, sorted by the
         authors&apos; subjective judgement of ROI, research rigor, job
         market outcomes and historical pedigree. Ties are broken by QS
         rank, then alphabetically. The ranking is an opinion, not a
@@ -222,7 +222,7 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
       <h2>The Rig Simulator</h2>
       <p>
         The simulator now really re-ranks: the four slider weights are
-        normalised and applied as a weighted average across all 191
+        normalised and applied as a weighted average across all 200
         schools, producing your Top 10 live.{" "}
         <b>
           The formula is real; the scores are this site&apos;s subjective
@@ -264,7 +264,7 @@ export function MethodologyPage({ lang = "en", onNavigate }) {
         </li>
         <li>
           <b>Right-truncation (QS &le; 200):</b> Our dataset is pre-filtered by
-          QS 2025 Top 200 (192 schools), which introduces truncation bias and
+          QS 2025 Top 200 (200 schools), which introduces truncation bias and
           excludes elite specialist/liberal-arts colleges outside QS Top 200.
         </li>
         <li>

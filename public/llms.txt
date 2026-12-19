@@ -1,6 +1,6 @@
 # qs.wtf
 
-> Satire & parody audit of the QS World University Rankings, re-ranking 191 Top-200 universities in Reality Mode and Extreme Delusion Mode.
+> Satire & parody audit of the QS World University Rankings, re-ranking 200 Top-200 universities in Reality Mode and Extreme Delusion Mode.
 
 ## Main Features
 - Reality Mode: Re-ranks universities by actual ROI, research rigor, and job outcomes.

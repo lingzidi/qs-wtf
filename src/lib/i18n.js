@@ -12,7 +12,7 @@ export const COPY = {
     modeDelusion: "Delusion",
     modeReality: "Reality",
     kickerReality: "IMPERIAL QS #2 → REALITY #12 · GEORGIA TECH QS #114 → #21",
-    kickerDelusion: "† DELUSION MODE — SATIRE RE-RANK, SAME 191 SCHOOLS",
+    kickerDelusion: "† DELUSION MODE — SATIRE RE-RANK, SAME 200 SCHOOLS",
     heroTitleReality: "QS World Rankings, Audited & Re-Ranked Without the Bullshit.",
     heroTitleDelusion: "Extreme Delusion Mode: Tsinghua #1 & Peking #2 (Paper Count Supremacy™)",
     heroDescReality:
@@ -58,7 +58,7 @@ export const COPY = {
     compareHint: "Pick any two cards and hit Compare — head-to-head, no mercy.",
     simTitle: "Rig Your Own QS Ranking™ Simulator",
     simSubtitle:
-      "Drag the sliders and all 191 schools really re-rank, live. Pick a preset and watch the Top 10 reshuffle.",
+      "Drag the sliders and all 200 schools really re-rank, live. Pick a preset and watch the Top 10 reshuffle.",
     simNote:
       "The formula is real; the scores are this site's subjective editorial scores, not official data. Your rigged list never changes the main Reality Rank.",
     simBS: "TOP-10 OVERLAP WITH QS",
@@ -67,7 +67,7 @@ export const COPY = {
     simReset: "Reset",
     simVerdictPrefix: "LIVE VERDICT: ",
     simGuarantee:
-      "Honest label: the weighted-average formula really runs on all 191 schools — but every input score is an editorial opinion (0–100), not QS or government data.",
+      "Honest label: the weighted-average formula really runs on all 200 schools — but every input score is an editorial opinion (0–100), not QS or government data.",
     simPresets: {
       qs: {
         label: "Official QS Formula",
@@ -107,7 +107,7 @@ export const COPY = {
     balloonHint: "Tap it. Or just scroll — reality pops it for you.",
     balloonPopped: "POPPED.",
     balloonReinflate: "Re-inflate the delusion",
-    hudFile: "FILE NO. QS-2025 / 191 SCHOOLS",
+    hudFile: "FILE NO. QS-2025 / 200 SCHOOLS",
     hudAudited: (n) => `${n} SCHOOLS AUDITED`,
     hudInflation: "BIGGEST INFLATION",
     hudRobbed: "MOST ROBBED",
@@ -121,7 +121,7 @@ export const COPY = {
     act1PaperTitle: "QS WORLD UNIVERSITY RANKINGS 2025 — OFFICIAL LIST (EXCERPT)",
     act1Scroll: "Keep scrolling — the pen is scrubbed to your scroll, and it works backwards too.",
     act1StampTop: "AUDITED",
-    act1StampBig: "191 SCHOOLS",
+    act1StampBig: "200 SCHOOLS",
     act1StampBottom: "RED PEN APPLIED",
     hallKicker: "EXHIBITS 01–04",
     hallTitle: "Hall of Shame",
@@ -174,7 +174,7 @@ export const COPY = {
     gameHowTitle: "How to read the delta",
     gameHowBody:
       "Delta = QS rank − Reality rank. Negative means QS inflated the school; positive means QS robbed it. Zero means QS accidentally got one right.",
-    gameMedian: "Median |delta| across 191 schools",
+    gameMedian: "Median |delta| across 200 schools",
     gameInflatedShare: "schools inflated by QS",
     gameRobbedShare: "schools robbed by QS",
     exhibit: "EXHIBIT",
@@ -197,7 +197,7 @@ export const COPY = {
     modeDelusion: "幻覺模式",
     modeReality: "現實模式",
     kickerReality: "帝國理工 QS #2 → 現實 #12 · 喬治亞理工 QS #114 → #21",
-    kickerDelusion: "† 幻覺模式 — 諷刺重排，同樣 191 校",
+    kickerDelusion: "† 幻覺模式 — 諷刺重排，同樣 200 校",
     heroTitleReality: "QS 世界大學排名：撕掉濾鏡的現實重排稽核。",
     heroTitleDelusion: "極致幻覺模式：清華 #1、北大 #2（論文印表機至上™）",
     heroDescReality:
@@ -241,14 +241,14 @@ export const COPY = {
     footerMeta: "原排名採自 QS 2025。",
     compareHint: "任選兩張卡片點選 Compare，即可一對一正面對決。",
     simTitle: "自製 QS 灌水排名模擬器™",
-    simSubtitle: "拖動拉桿，191 所大學即時真・重新排名；撳預設配方，睇住 Top 10 洗牌。",
+    simSubtitle: "拖動拉桿，200 所大學即時真・重新排名；撳預設配方，睇住 Top 10 洗牌。",
     simNote: "公式係真嘅，分數係本站編輯主觀分，唔係官方數據。你砌出嚟嘅榜唔會影響主榜 Reality Rank。",
     simBS: "與 QS 前十重疊",
     simExpand: "展開",
     simMinimize: "收合",
     simReset: "重設",
     simVerdictPrefix: "即時判定：",
-    simGuarantee: "誠實標籤：加權平均公式真係喺 191 所學校上運行——但每個輸入分都係編輯主觀評分（0–100），唔係 QS 或官方數據。",
+    simGuarantee: "誠實標籤：加權平均公式真係喺 200 所學校上運行——但每個輸入分都係編輯主觀評分（0–100），唔係 QS 或官方數據。",
     simPresets: {
       qs: {
         label: "官方 QS 配方",
@@ -288,7 +288,7 @@ export const COPY = {
     balloonHint: "撳佢啦。或者照 scroll，現實會幫你戳爆。",
     balloonPopped: "爆咗。",
     balloonReinflate: "再吹脹個幻覺",
-    hudFile: "檔案編號 QS-2025 / 共 191 校",
+    hudFile: "檔案編號 QS-2025 / 共 200 校",
     hudAudited: (n) => `已審 ${n} 校`,
     hudInflation: "最大灌水",
     hudRobbed: "最大冤案",
@@ -302,7 +302,7 @@ export const COPY = {
     act1PaperTitle: "QS 世界大學排名 2025 — 官方榜（節錄）",
     act1Scroll: "繼續碌——支筆跟你 scroll 郁，倒轉碌都得。",
     act1StampTop: "已審計",
-    act1StampBig: "191 校",
+    act1StampBig: "200 校",
     act1StampBottom: "紅筆已落",
     hallKicker: "證物 01–04",
     hallTitle: "恥辱牆",
@@ -355,7 +355,7 @@ export const COPY = {
     gameHowTitle: "點睇個落差",
     gameHowBody:
       "落差 = QS 名次 − 現實名次。負數即 QS 灌水捧高咗佢；正數即 QS 冤枉咗佢；零即 QS 難得排啱一次。",
-    gameMedian: "191 校 |落差| 中位數",
+    gameMedian: "200 校 |落差| 中位數",
     gameInflatedShare: "間被 QS 灌水",
     gameRobbedShare: "間被 QS 冤枉",
     exhibit: "證物",

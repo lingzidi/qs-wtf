@@ -2368,7 +2368,7 @@ export const QS_51_100 = [
     reality: {
       flair: "⚖️ Macro-Capped Legend",
       headline: "5 Nobels and $0 tuition — elite human capital trapped in a brutal macroeconomy",
-      roast: "UBA produces legitimately sharp doctors, lawyers, and scientists at $0 tuition—five Nobel laureates don't happen by accident. Its drop from QS #71 to Reality #136 isn't an insult to its students; it's the reality of chronic public underfunding, 300k+ mega-enrollment, and an Argentine labor market with triple-digit inflation history. Compare UBA within Latin America and it's a titan; compare USD salaries globally and macroeconomics drags every local school down.",
+      roast: "UBA produces legitimately sharp doctors, lawyers, and scientists at $0 tuition—five Nobel laureates don't happen by accident. Its drop from QS #71 to Reality #139 isn't an insult to its students; it's the reality of chronic public underfunding, 300k+ mega-enrollment, and an Argentine labor market with triple-digit inflation history. Compare UBA within Latin America and it's a titan; compare USD salaries globally and macroeconomics drags every local school down.",
       metrics: { roi: 68, researchRigor: 76, jobMarket: 56, mentalHealth: 52 },
     },
     honors: {

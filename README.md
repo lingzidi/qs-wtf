@@ -2,11 +2,11 @@
 
 ![qs.wtf — Delusion vs. Reality: an audit of the QS World University Rankings](docs/images/banner.svg)
 
-**Live: [qs.wtf](https://qs.wtf)** · 191 universities · Reality Rank 1–191 · [Methodology](https://qs.wtf/methodology) · [About](https://qs.wtf/about)
+**Live: [qs.wtf](https://qs.wtf)** · 200 universities · Reality Rank 1–200 · [Methodology](https://qs.wtf/methodology) · [About](https://qs.wtf/about)
 
 > **Satire & parody project. Not affiliated with Quacquarelli Symonds (QS).**
 
-An interactive satire & reality audit of the QS World University Rankings, re-ranking 191 Top-200 universities across two modes:
+An interactive satire & reality audit of the QS World University Rankings, re-ranking 200 Top-200 universities across two modes:
 
 - **Reality Mode**: Re-ranks universities by ROI, research rigor, job market outcomes, and historical honors (Nobel / Fields / Turing / ARWU / Nature Index / US News).
 - **Delusion Mode**: Extreme satire where paper volume, sustainability PDFs, and international tuition-whale padding reign supreme.
@@ -36,7 +36,7 @@ npm run build
 
 The `npm run build` postbuild step runs `tools/build-icons.mjs` and then
 `tools/build-seo.mjs`, generating pages from `src/data/universities.js`
-(the single data source for all 191 universities). No manual maintenance
+(the single data source for all 200 universities). No manual maintenance
 is needed, and the generated pages do not need to be committed:
 
 - `dist/about.html`, `dist/methodology.html`, `dist/privacy.html`
@@ -45,19 +45,19 @@ is needed, and the generated pages do not need to be committed:
   follows the English version in `src/components/InfoPages.jsx` — if you
   change it there, remember to sync the INFO block in
   `tools/build-seo.mjs`.
-- `dist/university/<slug>.html` x191 (URL `/university/<slug>`).
+- `dist/university/<slug>.html` x200 (URL `/university/<slug>`).
   Slugs are generated stably from the data `id` (underscores become
   hyphens, e.g. `ut_austin` -> `ut-austin`); changing an id changes the
   URL, so do not change ids casually.
-- `dist/sitemap.xml`: 195 entries (homepage + 3 info pages + 191
+- `dist/sitemap.xml`: 204 entries (homepage + 3 info pages + 200
   university pages), with no hashes and no cross-host URLs.
   `public/sitemap.xml` is only a 4-page core fallback for when build-seo
   has not run; the dist version overwrites it at build time.
 - `lastmod` uses `CONTENT_DATE` in `tools/build-seo.mjs` (the date the
   content/data was last substantively updated), not the build date;
   update it whenever ranking data or static-page copy changes.
-- If the data format is wrong (not 191 universities, Reality Rank not
-  unique across 1-191, slug collisions, missing required fields),
+- If the data format is wrong (not 200 universities, Reality Rank not
+  unique across 1-200, slug collisions, missing required fields),
   build-seo throws and fails the build rather than silently emitting a
   broken sitemap.
 - Reality Rank is editorial opinion, not a formula, and the methodology
